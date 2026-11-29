@@ -900,7 +900,7 @@ function renderDraft(){
  document.getElementById('dropGrace').value=String(rules.grace);
  for(const sel of els.picks.querySelectorAll('select'))sel.disabled=locked();
  renderRegistrationDesk();
- document.getElementById('sourceAudit').textContent=`W01–W${String(WEEKS.length).padStart(2,'0')}は確認済みのランキングを使用。対象外決定 ${Object.keys(DROP_DECISION_WEEK).length}件（JSON記録）。休止は個別に確認済みの作品だけを指定。補欠 ${rules.subs?'ON':'OFF'}。`;
+ document.getElementById('sourceAudit').textContent=`W01–W${String(WEEKS.length).padStart(2,'0')}は確認済みのランキングを使用。対象外決定 ${Object.keys(DROP_DECISION_WEEK).length}件（JSON記録）。休止は週間JSONの作品別記録と確認済みの過去記録から判定。補欠 ${rules.subs?'ON':'OFF'}。`;
 }
 
 // One authoritative calculation engine shared by all rounds and future screens.
@@ -1176,10 +1176,24 @@ async function refreshPublishedRounds(){
    const url=SEASON_CONFIG.rankingUrl(week);
    const weekResponse=await fetch(url,{cache:'no-cache'});
    if(!weekResponse.ok)throw Error('W'+week+' HTTP '+weekResponse.status);
-   const parsed=window.SOWFantasyCoreR25.normalizePublishedWeek(await weekResponse.json(),week);
+   const raw=await weekResponse.json();
+   const parsed=window.SOWFantasyCoreR25.normalizePublishedWeek(raw,week);
+   // Explicit title-level evidence only; an absent ranking or a count alone is not a hiatus.
+   const broadcast=raw.meta?.broadcast_status;
+   const ratedIds=new Set(parsed.week.entries.map(e=>e.id));
+   const noAirIds=new Set();
+   if(broadcast?.schema==='animeb-broadcast-status-v1' && Array.isArray(broadcast.items)){
+    for(const row of broadcast.items){
+     if(row?.status==='no_air' && typeof row.kv==='string' && /^[\w-]+$/.test(row.kv) && !ratedIds.has(row.kv))noAirIds.add(row.kv);
+    }
+   }
    // No retroactive overwrite of existing historical drop decisions.
    for(const id of parsed.drops){if(DROP_DECISION_WEEK[id]!==undefined&&DROP_DECISION_WEEK[id]!==week)throw Error('Conflicting drop decision '+id);}
    for(const id of parsed.drops)DROP_DECISION_WEEK[id]=week;
+   for(const id of noAirIds){
+    if(!Object.prototype.hasOwnProperty.call(KNOWN_STATUS,id))Object.defineProperty(KNOWN_STATUS,id,{value:{},enumerable:true,writable:true,configurable:true});
+    KNOWN_STATUS[id][week]='noair';
+   }
    for(const entry of parsed.week.entries)names[entry.id]=entry.ja||entry.title||entry.id;
    const wasLatest=chosenWeek===WEEKS.length;
    WEEKS.push(parsed.week);added++;

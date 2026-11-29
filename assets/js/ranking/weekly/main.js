@@ -3292,7 +3292,7 @@ function animebDropPortrait(info, mini=false, stickerText="DROPPED"){
     img.addEventListener('error',()=>{img.remove();box.classList.add('animeb-drop-poster-missing');});
     box.append(img);
   }else box.classList.add('animeb-drop-poster-missing');
-  box.append(animebDropCross(stickerText));
+  if(stickerText)box.append(animebDropCross(stickerText));
   const ep=String(info.episode||'').trim();
   if(!mini && ep){const badge=document.createElement('span');badge.className='animeb-drop-episode';badge.textContent=/^(?:ep\.?|episode\s*#?|第)/i.test(ep)?ep.toUpperCase():'EP.'+ep.toUpperCase();box.append(badge);}
   return box;
@@ -3384,6 +3384,34 @@ function animebMountDroppedTitles(data,clones){
     const helpbar=status.querySelector('.ws-modern-helpbar');if(helpbar)status.insertBefore(group,helpbar);else status.append(group);
   }
   // Language switching updates every new label without re-rendering the page.
+  animebRefreshDropLanguage();
+}
+// No-air titles are independent of drop decisions and retain their unmarked key visuals.
+function animebMountNoAirTitles(data){
+  const broadcast=data?.meta?.broadcast_status;
+  if(broadcast?.schema!=='animeb-broadcast-status-v1'||!Array.isArray(broadcast.items))return;
+  const status=document.querySelector('.ws-modern-details');
+  if(!status)return;
+  const seen=new Set();
+  const rows=broadcast.items.filter(row=>{
+    if(row?.status!=='no_air'||typeof row.title!=='string'||!row.title.trim())return false;
+    const key=String(row.kv||'').trim()||animebDropKey(row.title);
+    if(seen.has(key))return false;seen.add(key);return true;
+  });
+  if(!rows.length)return;
+  const group=document.createElement('section');group.className='ws-modern-group animeb-drop-status-group animeb-noair-status-group';
+  const head=document.createElement('div');head.className='animeb-drop-status-header';
+  const label=animebDropText('ON HIATUS THIS WEEK','今週の放送休止作品','ws-modern-group-title');
+  const count=document.createElement('strong');count.textContent=String(rows.length);
+  head.append(label,count);group.append(head);
+  const thumbs=document.createElement('div');thumbs.className='animeb-drop-status-thumbs';
+  rows.forEach(row=>{
+    const card=document.createElement('div');card.className='animeb-drop-status-link';
+    card.append(animebDropPortrait(row,true,''),animebDropText(row.title,row.jpTitle||row.title,'animeb-drop-status-name'));
+    thumbs.append(card);
+  });
+  group.append(thumbs);
+  const helpbar=status.querySelector('.ws-modern-helpbar');if(helpbar)status.insertBefore(group,helpbar);else status.append(group);
   animebRefreshDropLanguage();
 }
 function animebRefreshDropLanguage(){
@@ -3976,6 +4004,7 @@ if (reviewAnchor) {
     // only counters actually present in JSON receive labels and values.
     animebMountRankingCoverage(data.meta.status, Array.isArray(data.entries) ? data.entries.filter(e => typeof e.rank === "number").length : 0, data.meta.week);
     animebMountDroppedTitles(data, clones);
+    animebMountNoAirTitles(data);
     animebMountBottomOfWeek(data);
     animebSetupKeyVisualViewer();
     animebApplyWeeklyLanguage();
