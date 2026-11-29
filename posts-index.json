@@ -1,8 +1,120 @@
 {
   "schemaVersion": 1,
   "format": "OFFBEAT Post Index",
-  "updatedAt": "2026-11-22T18:28:53.683Z",
+  "updatedAt": "2026-11-29T06:43:31.779Z",
   "posts": [
+    {
+      "id": "post:ranking/2026/fall/week08/index.html",
+      "category": "ANIME",
+      "type": "ranking",
+      "year": 2026,
+      "season": "fall",
+      "week": "08",
+      "url": "ranking/2026/fall/week08/index.html",
+      "status": "published",
+      "published": {
+        "iso": "2026-11-29",
+        "display": "November 29, 2026"
+      },
+      "period": {
+        "display": "November 22–28",
+        "rawDuration": "11-22-Sun-11-28-Sat",
+        "sourceField": "meta.duration"
+      },
+      "topN": 10,
+      "stage": "mid",
+      "title": {
+        "display": "2026 FALL – Top 10 Weekly Anime Ranking Week 08 (November 22–28)",
+        "html": "2026 <span class=\"title-season fall\">FALL</span> – Top <span class=\"title-entry-number\">10</span> Weekly Anime Ranking <span class=\"post-week\">Week 08</span> <span class=\"post-ranking-period\">(November 22–28)</span>",
+        "en": "2026 FALL – Top 10 Weekly Anime Ranking Week 08 (November 22–28)",
+        "ja": ""
+      },
+      "intro": {
+        "en": "The <strong>Fall 2026 anime season</strong> has already reached <strong>Week 8</strong>, and before we know it, we'll be heading into <strong>the final stretch and toward the season's climax</strong>!\n\nPersonally, I feel that this cour as a whole lacks cohesion—or rather, is this cour even functioning as it should? Frankly, that's still how I feel. Some individual shows have been making steady progress or introducing significant turning points in their stories, but virtually none of them seem to be gaining much momentum. There's barely any sense of the gradual buildup you'd normally expect as a season progresses from its opening stretch through the middle and into the final stretch. So many shows leave me wondering, <em>Are we really approaching—or perhaps already in—the final stretch?</em> Maybe that's why this fall season feels so disconnected and why I barely feel like I'm experiencing it as a season at all. How about you?\n\nAnyway, with all that said, how did <strong>Week 8</strong> actually turn out? Let's take a good look at this week's rankings!",
+        "ja": "<strong>２０２６年秋アニメ</strong>も<strong>第８週目</strong>ということで、早いものでもうすぐ<strong>終盤～大詰め</strong>に差し掛かるまであとわずか！となりました。\n\n個人的にはクール全体としてまとまりに欠けた、というかこのクールは本当に機能しているのか？率直に言って未だにそんな感じなのです。個々の作品としては着実にストーリーに進展や転換をみせたりしている作品もあるのですが、どの作品も盛り上がりには欠け、通常の序盤～中盤～終盤という流れで積み上げていく・・・というものが、ほぼ一切感じられないので、<em>本当にそろそろ、いやもう終盤なのか？</em>と疑いたくなる状態の作品だらけです。とういわけで、\"秋アニメ\"としての一体感や実感が全く持って薄いのかも知れません。みなさんはどうですか？\n  \nまぁそんなこんなですが、この<strong>第８週</strong>、実際のところはどうだったでしょうか？とくとご覧ください！",
+        "html": "The <strong>Fall 2026 anime season</strong> has already reached <strong>Week 8</strong>, and before we know it, we'll be heading into <strong>the final stretch and toward the season's climax</strong>!\n\nPersonally, I feel that this cour as a whole lacks cohesion—or rather, is this cour even functioning as it should? Frankly, that's still how I feel. Some individual shows have been making steady progress or introducing significant turning points in their stories, but virtually none of them seem to be gaining much momentum. There's barely any sense of the gradual buildup you'd normally expect as a season progresses from its opening stretch through the middle and into the final stretch. So many shows leave me wondering, <em>Are we really approaching—or perhaps already in—the final stretch?</em> Maybe that's why this fall season feels so disconnected and why I barely feel like I'm experiencing it as a season at all. How about you?\n\nAnyway, with all that said, how did <strong>Week 8</strong> actually turn out? Let's take a good look at this week's rankings!"
+      },
+      "image": {
+        "src": "images/key-visuals/2026/fall/choujou.webp",
+        "alt": "Anime Thumbnail",
+        "wrapperClass": "post-image-mumu",
+        "wrapperStyle": ""
+      },
+      "labels": [
+        {
+          "text": "Ranking",
+          "className": "tag-label tag-ranking"
+        }
+      ],
+      "tags": [
+        "2026",
+        "fall",
+        "week8",
+        "top10",
+        "anime",
+        "review",
+        "ranking",
+        "weekly",
+        "The Ramparts of Ice Season 2",
+        "『氷の城壁』第2期",
+        "Koori no Jouheki 2nd Season",
+        "jouheki",
+        "Chitose Is in the Ramune Bottle Part 2",
+        "『千歳くんはラムネ瓶のなか』第2クール",
+        "Chitose-kun wa Ramune Bin no Naka Part 2",
+        "chitose",
+        "Hotel Inhumans Season 2",
+        "『ホテル・インヒューマンズ』第2期",
+        "Hotel Inhumans 2nd Season",
+        "hotel",
+        "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+        "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい",
+        "Mezametara Saikyou Soubi to Uchuusen-mochi datta node",
+        "Ikkodate Mezashite Youhei to shite Jiyuu ni Ikitai",
+        "mezametara",
+        "Blue Box Season 2",
+        "『アオのハコ』Season2",
+        "Ao no Hako Season 2",
+        "hako",
+        "Romelia War Chronicle",
+        "ロメリア戦記",
+        "Romelia Senki",
+        "romelia",
+        "The Apothecary Diaries Season 3",
+        "『薬屋のひとりごと』第3期",
+        "Kusuriya no Hitorigoto 3rd Season",
+        "kusuriya",
+        "#I'm Looking For a Zombie",
+        "#ゾンビさがしてます",
+        "#Zombie Sagashitemasu",
+        "zombie",
+        "Tokyo Revengers: War of the Three Titan Arc",
+        "『東京リベンジャーズ』三天戦争編",
+        "Tokyo Revengers: Santen Sensou-hen",
+        "tokyo",
+        "FX Fighter Kurumi-chan",
+        "FX戦士くるみちゃん",
+        "FX Senshi Kurumi-chan",
+        "fx",
+        "Tetsuryou! Meet with Tetsudou Musume",
+        "てつりょー！meet with 鉄道むすめ",
+        "tetsuryo",
+        "The Seven Knights of the Marronnier Kingdom",
+        "マロニエ王国の七人の騎士",
+        "Marronnier Oukoku no Shichinin no Kishi",
+        "oukoku"
+      ],
+      "tagsRaw": "2026,fall,week8,top10,anime,review,ranking,weekly,The Ramparts of Ice Season 2,『氷の城壁』第2期,Koori no Jouheki 2nd Season,jouheki,Chitose Is in the Ramune Bottle Part 2,『千歳くんはラムネ瓶のなか』第2クール,Chitose-kun wa Ramune Bin no Naka Part 2,chitose,Hotel Inhumans Season 2,『ホテル・インヒューマンズ』第2期,Hotel Inhumans 2nd Season,hotel,Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!,目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい,Mezametara Saikyou Soubi to Uchuusen-mochi datta node, Ikkodate Mezashite Youhei to shite Jiyuu ni Ikitai,mezametara,Blue Box Season 2,『アオのハコ』Season2,Ao no Hako Season 2,hako,Romelia War Chronicle,ロメリア戦記,Romelia Senki,romelia,The Apothecary Diaries Season 3,『薬屋のひとりごと』第3期,Kusuriya no Hitorigoto 3rd Season,kusuriya,#I'm Looking For a Zombie,#ゾンビさがしてます,#Zombie Sagashitemasu,zombie,Tokyo Revengers: War of the Three Titan Arc,『東京リベンジャーズ』三天戦争編,Tokyo Revengers: Santen Sensou-hen,tokyo,FX Fighter Kurumi-chan,FX戦士くるみちゃん,FX Senshi Kurumi-chan,fx,Tetsuryou! Meet with Tetsudou Musume,てつりょー！meet with 鉄道むすめ,tetsuryo,The Seven Knights of the Marronnier Kingdom,マロニエ王国の七人の騎士,Marronnier Oukoku no Shichinin no Kishi,oukoku",
+      "originalCardHtml": "<div class=\"post-card\" data-tags=\"2026,fall,week8,top10,anime,review,ranking,weekly,The Ramparts of Ice Season 2,『氷の城壁』第2期,Koori no Jouheki 2nd Season,jouheki,Chitose Is in the Ramune Bottle Part 2,『千歳くんはラムネ瓶のなか』第2クール,Chitose-kun wa Ramune Bin no Naka Part 2,chitose,Hotel Inhumans Season 2,『ホテル・インヒューマンズ』第2期,Hotel Inhumans 2nd Season,hotel,Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!,目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい,Mezametara Saikyou Soubi to Uchuusen-mochi datta node, Ikkodate Mezashite Youhei to shite Jiyuu ni Ikitai,mezametara,Blue Box Season 2,『アオのハコ』Season2,Ao no Hako Season 2,hako,Romelia War Chronicle,ロメリア戦記,Romelia Senki,romelia,The Apothecary Diaries Season 3,『薬屋のひとりごと』第3期,Kusuriya no Hitorigoto 3rd Season,kusuriya,#I'm Looking For a Zombie,#ゾンビさがしてます,#Zombie Sagashitemasu,zombie,Tokyo Revengers: War of the Three Titan Arc,『東京リベンジャーズ』三天戦争編,Tokyo Revengers: Santen Sensou-hen,tokyo,FX Fighter Kurumi-chan,FX戦士くるみちゃん,FX Senshi Kurumi-chan,fx,Tetsuryou! Meet with Tetsudou Musume,てつりょー！meet with 鉄道むすめ,tetsuryo,The Seven Knights of the Marronnier Kingdom,マロニエ王国の七人の騎士,Marronnier Oukoku no Shichinin no Kishi,oukoku\">\n  <div class=\"post-image-mumu\">\n    <a href=\"ranking/2026/fall/week08/index.html\">\n      <img src=\"images/key-visuals/2026/fall/choujou.webp\" alt=\"Anime Thumbnail\">\n    </a>\n  </div>\n  <div class=\"post-details\">\n    <span class=\"tag-label tag-ranking\">Ranking</span>\n    <h3 class=\"post-title\">2026 <span class=\"title-season fall\">FALL</span> – Top <span class=\"title-entry-number\">10</span> Weekly Anime Ranking <span class=\"post-week\">Week 08</span> <span class=\"post-ranking-period\">(November 22–28)</span></h3>\n    <p class=\"post-date\">November 29, 2026</p>\n    <p class=\"post-excerpt\">The <strong>Fall 2026 anime season</strong> has already reached <strong>Week 8</strong>, and before we know it, we'll be heading into <strong>the final stretch and toward the season's climax</strong>!\n\nPersonally, I feel that this cour as a whole lacks cohesion—or rather, is this cour even functioning as it should? Frankly, that's still how I feel. Some individual shows have been making steady progress or introducing significant turning points in their stories, but virtually none of them seem to be gaining much momentum. There's barely any sense of the gradual buildup you'd normally expect as a season progresses from its opening stretch through the middle and into the final stretch. So many shows leave me wondering, <em>Are we really approaching—or perhaps already in—the final stretch?</em> Maybe that's why this fall season feels so disconnected and why I barely feel like I'm experiencing it as a season at all. How about you?\n\nAnyway, with all that said, how did <strong>Week 8</strong> actually turn out? Let's take a good look at this week's rankings!</p>\n    <a href=\"ranking/2026/fall/week08/index.html\" class=\"read-more\">Read More →</a>\n  </div>\n</div>",
+      "source": {
+        "kind": "generator-v4.3"
+      },
+      "episodes": {
+        "display": "8–9",
+        "raw": "ep.8-9",
+        "sourceField": "meta.ep_range"
+      }
+    },
     {
       "id": "post:ranking/2026/fall/week07/index.html",
       "category": "ANIME",
