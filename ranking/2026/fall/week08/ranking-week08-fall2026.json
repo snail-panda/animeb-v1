@@ -34,8 +34,10 @@
     "drop_decisions": [
       {
         "title": "Fool Night",
-        "mode": "rated",
+        "jpTitle": "フールナイト",
+        "kv": "fool",
         "episode": "",
+        "mode": "unrated",
         "reason": {
           "en": "It finally premiered this week, but since it's a Netflix release with all episodes dropping at once, I see little point in adding it to the weekly rankings at this stage. I'll continue watching it without rating it.\n\n— Excluded from the Rankings (Watched, Unrated)",
           "ja": "今週ついに放送されたけど、Netflixだし全話一気出しでもあり、本ランキングに（今更）加える意義も見いだせないので視聴のみ続けます。ーランキング対象外（視聴済み・未評価）"
