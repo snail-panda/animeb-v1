@@ -23,6 +23,10 @@
       "notAiredYet": 1,
       "startedAiringThisWeek": 0
     },
+    "weekly_intro": {
+      "en": "With the <strong>Fall 2026 anime season</strong> now entering <strong>Week 7</strong>, we're finally moving well and truly into <strong>the second half of the season</strong>.\n\nI feel like I might have said something similar last week, but I went into <strong>Week 7</strong> still unable to shake the thought, \"What on earth is going on with anime this season? Is everything going to be okay?\" There was almost a sense of unease hanging over me. And, to put it simply, the week turned out pretty much as I'd expected—or at least very close to it. But how was it for all of you?\n\nAnyway, Week 7 used to be around the time when we'd often see a few lighthearted beach or swimsuit episodes popping up as shows transitioned into their second halves. So, how did the rankings actually turn out this week?\n\nWithout further ado, let's take a look!",
+      "ja": "<strong>２０２６年秋アニメ</strong>も<strong>第７週目</strong>ということで、いよいよ本格的に<strong>後半戦突入</strong>となってきました。\n\n先週もそうだったような気がしないでもありませんが、\"一体全体今季のアニメはどうなっているんだ？大丈夫か？\"という思いが拭えないまま、そんなどこか不安にも似た心持ちで臨んだ<strong>第７週</strong>でしたが、個人的には平たく言って予想していた通り、またそれにごく近い状態だったかな？、そんな週だったと思いますが皆様に置かれましては如何だったでしょうか？\n\nそんなこんなで、かつては後半戦への切り替え時期として\"息抜きの海回・水着回\"なんかもちらほら見かけることが多かったこの第7週、実際のランキングはどうだったのか？それではご覧ください！"
+    },
     "presentation": {
       "header": {
         "mode": "enhanced",
@@ -504,10 +508,6 @@
           "kv": "saikyou"
         }
       ]
-    },
-    "weekly_intro": {
-      "en": "With the <strong>Fall 2026 anime season</strong> now entering <strong>Week 7</strong>, we're finally moving well and truly into <strong>the second half of the season</strong>.\n\nI feel like I might have said something similar last week, but I went into <strong>Week 7</strong> still unable to shake the thought, \"What on earth is going on with anime this season? Is everything going to be okay?\" There was almost a sense of unease hanging over me. And, to put it simply, the week turned out pretty much as I'd expected—or at least very close to it. But how was it for all of you?\n\nAnyway, Week 7 used to be around the time when we'd often see a few lighthearted beach or swimsuit episodes popping up as shows transitioned into their second halves. So, how did the rankings actually turn out this week?\n\nWithout further ado, let's take a look!",
-      "ja": "<strong>２０２６年秋アニメ</strong>も<strong>第７週目</strong>ということで、いよいよ本格的に<strong>後半戦突入</strong>となってきました。\n\n先週もそうだったような気がしないでもありませんが、\"一体全体今季のアニメはどうなっているんだ？大丈夫か？\"という思いが拭えないまま、そんなどこか不安にも似た心持ちで臨んだ<strong>第７週</strong>でしたが、個人的には平たく言って予想していた通り、またそれにごく近い状態だったかな？、そんな週だったと思いますが皆様に置かれましては如何だったでしょうか？\n\nそんなこんなで、かつては後半戦への切り替え時期として\"息抜きの海回・水着回\"なんかもちらほら見かけることが多かったこの第7週、実際のランキングはどうだったのか？それではご覧ください！"
     }
   },
   "entries": [
@@ -527,7 +527,7 @@
       "wrp_score": 9.5,
       "score": 10,
       "review": {
-        "en": "<strong>Episode #8: (Total Ep. #22) : Turning Point</strong>\n<p>CW</p>",
+        "en": "<strong>Episode #8: (Total Ep. #22) : Turning Point</strong>\n<p>\"The shifting dynamics between two couples (?), their realizations and emotions... But Miki was absolutely fantastic, and even Momoka... That's this series for you.\"</p>\n<p>As usual, this isn't exactly a feel-good show, but the way everything unfolded and led to this point couldn't have been handled any better. The buildup to Minato and Momoka's breakup, their respective feelings, and what they came to realize about themselves were all wonderfully portrayed. And then there was Miki finally becoming aware of her previously unrecognized feelings for Yota and trying to come to terms with them—or rather, being an absolute emotional mess because she has no idea how to process them... Absolutely fantastic.</p>",
         "jp": "第8話: (通算第22話) : 移り目\n<p>\"二組のカップル?の関係の動き、気づきや想い、寧ろ美姫最高、そして桃香ですら…、流石です\"</p>\n<p>いつも通り、見ていて気持ちのいい作品ではないが、流れとしてそこへの持って生き方としてこれ以上無いくらい素晴らしかったと思う。湊と桃香の別れへの流れと本人たちの想いや自覚。また、美姫の陽太への無自覚な自分の気持ちへの気付きとその受け止め方・・・というか受け止め方のわからなさでどうにもヘロヘロになってる感じ・・・サイコーでした。</p>"
       },
       "wrp_breakdown": {
@@ -582,7 +582,7 @@
       "wrp_score": 9.1,
       "score": 9,
       "review": {
-        "en": "<strong>Episode #6: The Swing of Promise under the Starry Sky</strong>\n<p>CW</p>",
+        "en": "<strong>Episode #6: The Swing of Promise under the Starry Sky</strong>\n<p>\"That signature feel. style strikes again! The overly poetic title had me worried, but Haru-chan being such an amazing woman left me absolutely delighted.\"</p>\n<p>Right from the title, which was 100% pure poetry, I had my concerns. But man, Haru-chan is such a wonderful woman—and seriously cool, too. The way she's portrayed, her interactions with Chitose, and practically everything surrounding them just screams feel. Is this Summer Pockets all over again? At this point, it's almost unfair! The lady running the okonomiyaki restaurant was a fantastic touch, too.<br><br>Now, will Chitose finally open up to Haru-chan about his true feelings next time? Or are we in for another barrage of poetic dialogue? I do like how the episodes feel more focused when there aren't too many girls competing for screen time. It's almost like playing through each girl's individual route in a dating sim.</p>",
         "jp": "第6話: ː 星空に近い場所、ふたりの約束ブランコ\n<p>\"またしてもfeel.節炸裂、ポエミータイトルに不安つのるがハルちゃんのいい女ぶりに感無量\"</p>\n<p>まずは、タイトルから完全にポエミー100％炸裂で危ぶまれたが、とにかくハルちゃんがいい女、そしてかっこいい女。そしてその見せ方、千歳との関わり方など至るところに\"feel.節\"を感じずには居られない。またしても「サマーポケッツ」か?もはや反則でしょうな。お好み焼き屋のおばちゃんも最高にいい味出してた。さて、次回は千歳はハルちゃんに本音を漏らすのでしょうかね。またポエム攻めでしょうか?女子キャラが出すぎない回は締まりがあっていい。各女子の攻略パートみたいで。</p>"
       },
       "wrp_breakdown": {
@@ -638,8 +638,8 @@
       "wrp_score": 9.05,
       "score": 9,
       "review": {
-        "en": "<strong>Episode #8: A Day in Satomi's Life / Cleanup Duty and Boobs / Get Well Soon! / Ume's Playboy Allegations / Tan's Scheme / Cold Alone, Warm together</strong>\n<p>CW</p>",
-        "jp": "第8話: ː さとみの世界 / おそうじとおっぱい / 痛いの痛いのとんでいけ! / 梅のチャラ男疑惑 / たんのたくらみ / みんなで集えば"
+        "en": "<strong>Episode #8: A Day in Satomi's Life / Cleanup Duty and Boobs / Get Well Soon! / Ume's Playboy Allegations / Tan's Scheme / Cold Alone, Warm together</strong>\n<p>\"Who would've thought I'd end up watching this show with such warm feelings, completely unbothered by all the raunchy distractions? (Okay, they DO get distracting!)\"</p>\n<p>Never in a million years would I have expected a chaotic comedy that goes so ridiculously far and throws around this much outrageous sexual humor to make me feel this way. Yet here I am, looking past all that, watching the student council members enjoy each other's company, appreciating the warmth of their relationships, and actually getting a little emotional about it. I loved the oshikura manju (group pushing game) scene, too. And even then, the president still hesitates at first, huh? It's those little character details that I really appreciate.</p>",
+        "jp": "第8話: ː さとみの世界 / おそうじとおっぱい / 痛いの痛いのとんでいけ! / 梅のチャラ男疑惑 / たんのたくらみ / みんなで集えば\n<p>\"この作品をこんな想いで見る＝全くエロ要素のノイズが気にならない（イヤ、なる!）とは…\"</p>\n<p>まさかコレだけ無茶苦茶ぶちかましまくってる、エグいエロ要素をふんだんに撒き散らしてるドタバタ作品で、ここまでそれらの要素を一切気にせず、普通にほのぼのとこの生徒会の面々の仲の良さを、その関わり合いを温かく見つめ、そこにジーンとしてしまうようになるとは、当初予想だにしませんでした。おしくらまんじゅういいな。会長はそれでも最初躊躇するんだね、そういう所も良い。</p>"
       },
       "wrp_breakdown": {
         "base_score": 5,
@@ -694,7 +694,7 @@
       "wrp_score": 8.6,
       "score": 8,
       "review": {
-        "en": "<strong>Episode #7: 17 vs 1</strong>\n<p>CW</p>",
+        "en": "<strong>Episode #7: 17 vs 1</strong>\n<p>\"Has all that patience finally paid off? At last, an episode that made me feel it was worth sticking around, with some surprisingly charming characters.\"</p>\n<p>\"This episode was actually pretty good.\"</p>",
         "jp": "第7話: ː 17対1\n<p>\"今まで耐えてきたかいがあったか・・・やっとそう思える回だった、結構キャラたちがいい味出してる\"</p>\n<p>なんか今回良かった。やっとこれまでの我慢がペイオフ—報われた気がする。それでも作画クオリティが上がったわけじゃないけど、工夫とかなんか頑張りを感じた。それでいい。そういうのに弱いのです。ノリコとイザークの結びつきもやっと移入できる用になってきた・・・気がする。敵の中に居た意外といい奴やおばさん、能力者の娘の父親、捕らえられてたまともな王族のなどの登場人物たちにも好感持てるし、「ところであんた誰?」「なんか色々あってこっちにいることになったやつだよ」みたいなちょっとしたやり取りも面白かったし、まぁもうちょっと見てみよう。少しだけ、原作は愛されてるんだろうなってのが分かった気がした。</p>"
       },
       "wrp_breakdown": {
@@ -749,7 +749,7 @@
       "wrp_score": 8.55,
       "score": 8,
       "review": {
-        "en": "<strong>Episode #7: Transform! Police Sergeant</strong>\n<p>CW</p>",
+        "en": "<strong>Episode #7: Transform! Police Sergeant</strong>\n<p>\"It may not be for everyone, but everything clicks beautifully and it's genuinely hilarious. A parody episode geared toward fans of the Showa and Heisei eras.\"</p>\n<p>The parodies, the gags, the flow and structure of the story, the pacing, and even the punchline at the end—everything clicked perfectly, making this an absolutely hilarious episode. Every character played their part brilliantly in all this absurdity. Throwing together everything from Super Sentai to Gundam and who knows what else made for a thoroughly entertaining experience. They absolutely nailed it.</p>",
         "jp": "第7話: ː 変身!巡査長\n<p>\"人は選ぶかも知れないが、全てがバッチリハマってて面白いと思います、昭和・平成向けパロ回ですね\"</p>\n<p>パロディはもちろんのことギャグも話の流れ、構成、テンポ完、オチまで全てハマっていて最高に面白かった。すべてのキャラがナンセンス的にうまいこと機能していた。戦隊モノやらガンダムやらなんやら混ぜまくってて楽しませて頂きました。バッチリです。</p>"
       },
       "wrp_breakdown": {
@@ -804,7 +804,7 @@
       "wrp_score": 8.5,
       "score": 8,
       "review": {
-        "en": "<strong>Episode #7: (request 20.): Motorcycle Diaries 1</strong>\n<p>CW</p>",
+        "en": "<strong>Episode #7: (request 20.): Motorcycle Diaries 1</strong>\n<p>\"The story of two people developing a bond that's almost impossible to put into words, amid an ever-present undercurrent of sadness and loneliness.\"</p>\n<p>Until now, I'd found virtually nothing appealing about Koshiba, but I have a feeling that's about to change dramatically. His encounter with Hikaru at the convenience store checkout, his fondness for cute things, and Hikaru being the artist behind the promotional illustrations—all these little details, their interactions, and the circumstances surrounding them were wonderful. There's an indescribable sense of loneliness and melancholy throughout the episode, reminiscent of movies and TV dramas from the '80s, '90s, early 2000s, or perhaps even earlier. And within that atmosphere, the connection and conversations between Hikaru and Koshiba feel particularly special.<br><br>Hmm... I have nothing but good feelings about where this is going. I even wonder whether Koshiba being an accomplished motorcyclist was established specifically for this story. With its echoes of the film of the same name, and scenes like the two riding together late at night to a parking area along the coast (the Seisho Bypass, perhaps?), the episode evoked a strangely nostalgic feeling. I'm really looking forward to the conclusion next time... though I'm also a little afraid to watch it, given how heartbreaking it might turn out to be.</p>",
         "jp": "第7話: (request 20.): モーターサイクル・ダイアリーズ1\n<p>\"常にどこか悲しさや寂しさを漂わせる中に芽生えるなんとも表現できない関係を築く2人のストーリー\"</p>\n<p>これまでのエピソードでほぼ全くと言っていい程、魅力を感じることが出来なかったコシバが化けそうな予感。コンビニのレジでの出会い、かわいいもの好き、そしてそのポップの絵を描いたひかる。そのひかるとのやり取りや背景。80年代、90年代、2000年代初期、いやそれ以前の映画やドラマにあったようななんとも言えない寂しさや悲しさをどこかしら全体的に感じさせる展開や描写。その中でのひかるとコシバの関わりや会話。うーん…いい予感しかしない。コシバが（優れた）バイク乗りであるという設定はコレのためにあったのか?という気もする。同名映画をおもい起こさせる、（夜中のバイクニケツで海沿いのパーキングに行くとか、西湘バイパス?）なんとなく奇妙な懐かしさも感じる良い回で次の完結も楽しみである…というか悲しそうで見るのもこわい気もするけど。</p>"
       },
       "wrp_breakdown": {
@@ -861,7 +861,7 @@
       "wrp_score": 8.45,
       "score": 8,
       "review": {
-        "en": "<strong>Episode #7: The Pirate-Hunting Unit</strong>\n<p>CW</p>",
+        "en": "<strong>Episode #7: The Pirate-Hunting Unit</strong>\n<p>\"Serena, who's a bit of a mess outside of work and ends up getting wasted, is a delight, too. The subtle distances Hiro maintains in his relationships are also interesting.\"</p>\n<p>As entertaining as ever. I really like how Serena and Hiro are gradually growing closer while still maintaining a certain distance, as well as the interactions with Mimi and Elma, who seem to be watching it all unfold. Hiro's relationship with Shoko, who has now saved his life yet again, is intriguing, too. Seriously, she's saved your life TWICE! Surely that warrants a little more recognition or something...<br><br>Either way, this is a genuinely fun series. While I wouldn't dream of putting it on the same level as the legendary Cobra, I can't help but feel that there's something the two have in common. So, are we finally getting that vacation next time?</p>",
         "jp": "第7話: ː 対宙賊独立艦隊\n<p>\"酔いつぶれる仕事以外残念なセレナもよし、それぞれとの微妙な距離感を保つのも面白い\"</p>\n<p>相変わらず面白い。ある程度の距離は保ちながらもセレナとヒロの距離が微妙に縮まっていく様子、それを見守る?ミミやエルマとのやり取りもいい。そしてまたしても命を救ったショーコとの関係も興味深い。っていうかマジで命の恩人、しかも2回なんだからもっとなんか在るだろうに・・・。まぁいずれにしても楽しい作品。そして、あの偉大な「コブラ」と比較することは出来ないが、何かしら通じるものも感じざるを得ないのです。で、次はやっと休暇かな?</p>"
       },
       "wrp_breakdown": {
@@ -916,7 +916,7 @@
       "wrp_score": 8.4,
       "score": 8,
       "review": {
-        "en": "<strong>Episode #56: Hemp and Folk Religion</strong>\n<p>CW</p>",
+        "en": "<strong>Episode #56: Hemp and Folk Religion</strong>\n<p>\"Things are gradually building up, with more and more intriguing elements coming into play. I'm increasingly looking forward to what's ahead, but Jinshi and Maomao's little shopping trip? Unnecessary.\"</p>\n<p>It is entertaining, and it's gradually becoming even more interesting. That's where I stand right now. But what's the point of constantly showing Jinshi looking for any excuse to spend a little more time with Maomao or get involved with her? Is it supposed to delight the female audience or something? Seriously, spare me. It's getting excessive.<br><br>The connections between hemp (cannabis), the white snake worship (Pai Nyannyan... what a name!), and the bandits all seem intriguing. I also liked Ah-Duo's interactions with the Emperor and the way she showed concern for Jinshi, particularly regarding the selection of his future consort, perhaps? There's still plenty to look forward to.</p>",
         "jp": "第56話: ː 麻と民間信仰\n<p>\"じわじわ積み重ね、色々な要素が出てきて増々楽しみだが、壬氏とマオマオのお買いもの?余分\"</p>\n<p>いや、面白いですよ。そしてじわじわとさらに面白くなってきてます。そういう感じです。壬氏が事あるごとに少しでもマオマオと過ごそうとする、関わろうとするのを見せて、女性視聴者が喜ぶ・・・とかそういう事?マジいらねー、過剰だし。麻（大麻）と白蛇信仰（パイニャンニャン…すごい名前）とか盗賊とか面白そうだし、阿多と皇帝、また壬氏のこと（后選び?）を想う感じもいいんだけどね。まだまだこれからが楽しみ。</p>"
       },
       "wrp_breakdown": {
@@ -973,7 +973,7 @@
       "wrp_score": 8.1,
       "score": 8,
       "review": {
-        "en": "<strong>Episode #8: (Total Ep. #58): Give Back</strong>\n<p>UR1</p>",
+        "en": "<strong>Episode #8: (Total Ep. #58): Give Back</strong>\n<p>\"Draken... I guess it's goodbye for now, at least for a while. And Senju... What's with this girl?\"</p>\n<p>Oh, Draken... Though I imagine we'll eventually end up with a future where everyone's alive anyway, won't we? It's really a question of how the story takes us there. As far as characters in these kinds of delinquent anime go, Draken is, without a doubt, head and shoulders above the rest. I thought the portrayal of his final moments was well done, including the way his life flashed before his eyes. Senju, on the other hand... I'm really not sold on her. So, that's where my rating stands.</p>",
         "jp": "第8話: (通算第58話)ː Give Back\n<p>\"ドラケンよ・・・ひとまず暫くはサラバ…なのでしょう、千咒は…ナニ?このコ・・・\"</p>\n<p>ドラケンよ・・・、でもどうせ最後にはみんな生きてる未来になるんじゃないの?ただそこまでをどう見せるか次第でしょう。まぁこの手のヤンキー?不良?の作品でドラケンってどう考えても、ダントツにイイ存在で、その彼の死に際の見せ方としては良かったと思う。走馬灯の感じも良かった。ただ、千咒が相当微妙かなァ…。というわけで、この点です。</p>"
       },
       "wrp_breakdown": {
@@ -1030,7 +1030,7 @@
       "wrp_score": 7.8,
       "score": 7,
       "review": {
-        "en": "<strong>Episode #7: I'm Helping Out at a Zoo</strong>\n<p>CW</p>",
+        "en": "<strong>Episode #7: I'm Helping Out at a Zoo</strong>\n<p>\"Better than the previous episode. The interactions between Sakura and Saigo, as well as Natsuki and Takamo, weren't bad either... though the storytelling is still full of holes.\"</p>\n<p>Well... it was better than last time. The younger brother of the zoo's leader and the little girl whose personality changes whenever she gets her hands on a flamethrower are both essentially in the position of being protected by others. Despite their similar circumstances, their interactions reveal differences in their perspectives, ways of thinking, and levels of resolve. The growth that came through those exchanges wasn't bad at all.<br><br>There are still plenty of things that bother me, like when and where the zombies appear, how aggressively they attack, how many there are, and how help always conveniently arrives at precisely the right moment. But when the show focuses on human relationships, I tend to be a little more generous with my ratings. Still, our MC Aki's attitude continues to get on my nerves. And how much longer are they going to drag out this whole \"I'm going to kill my father\" business...?</p>",
         "jp": "第7話: ː 動物園おたすけします\n<p>\"前回よりはマシ、サクラとサイゴ、ナツキとタカモの関わり合い方なども悪くなかった…ズブズブだけど\"</p>\n<p>『何だかな…前回よりは良かった。動物園リーダーの弟くんと火炎放射器を持つと人格が変わるチビッコの基本守られる側にいる立ち位置近い同士でも、見方や考え方、覚悟の違いを感じるやり取りの中での成長は悪くはなかったかな。ゾンビの発生、襲いかかり具合や量、何故かドンピシャでいつも助けが来る…等色々気になるところはあるが、人間同士の関わり合いを中心に描いていると多少甘く評価してしまいたくなる。MCのアキの態度とかイライラするし、いつまで\"父親を◯すため\"…で引っ張るのか・・・?』ー点・視聴継続</p>"
       },
       "wrp_breakdown": {
