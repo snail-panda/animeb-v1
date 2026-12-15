@@ -1844,6 +1844,28 @@ button,a{color:inherit}button{cursor:pointer}a{text-decoration:none}a:hover{colo
 <link rel="stylesheet" href="assets/css/common/offbeat-anime-home-timeline-r36.css?v=36">
 <link rel="stylesheet" href="assets/css/common/offbeat-anime-home-timeline-r37.css?v=94e">
 <link rel="stylesheet" href="assets/css/common/offbeat-sow-fantasy-entry-r1.css?v=1">
+<style id="offbeat-language-dual-entry-v1">
+/* Language launch panel only. Keep the existing OFFBEAT header and other views. */
+main[data-view="language"] .offbeat-language-launch{padding:35px 36px 31px}
+main[data-view="language"] .offbeat-language-launch .offbeat-language-intro{font-size:20px;line-height:1.35;margin:12px 0 24px}
+main[data-view="language"] .offbeat-language-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;max-width:720px}
+main[data-view="language"] .offbeat-language-choice+.offbeat-language-choice{border-left:1px solid #cdd5c4;padding-left:30px}
+main[data-view="language"] .offbeat-language-label{font:400 12px/1.4 'Abel',sans-serif;letter-spacing:.13em;color:#768574;margin-bottom:9px}
+main[data-view="language"] .offbeat-language-badge{font-size:10px;letter-spacing:.06em;border:1px solid #8fa18a;padding:2px 6px;margin-left:7px;white-space:nowrap;color:#4c7256}
+main[data-view="language"] .offbeat-language-launch a.offbeat-language-button{display:inline-flex;box-sizing:border-box;align-items:center;justify-content:space-between;gap:23px;min-height:49px;padding:12px 21px;background:#4c7256;border:1px solid #4c7256;color:#fff;text-decoration:none;font:400 16px 'Abel',sans-serif;transition:background .15s}
+main[data-view="language"] .offbeat-language-launch a.offbeat-language-secondary{background:transparent;color:#355b3e}
+main[data-view="language"] .offbeat-language-launch a.offbeat-language-button:hover{background:#365b40;color:white}
+main[data-view="language"] .offbeat-language-launch a.offbeat-language-button:focus-visible{outline:2px solid #355b3e;outline-offset:3px}
+main[data-view="language"] .offbeat-language-launch .offbeat-language-description{font-size:17px;line-height:1.3;margin:10px 0 0;color:#677a6a}
+@media(max-width:600px){
+  main[data-view="language"] .offbeat-language-launch{padding:23px 20px}
+  main[data-view="language"] .offbeat-language-launch .offbeat-language-intro{font-size:18px;margin-bottom:22px}
+  main[data-view="language"] .offbeat-language-choices{grid-template-columns:1fr;gap:22px}
+  main[data-view="language"] .offbeat-language-choice+.offbeat-language-choice{padding:20px 0 0;border-left:0;border-top:1px solid #cdd5c4}
+  main[data-view="language"] .offbeat-language-launch a.offbeat-language-button{display:flex;width:100%}
+  main[data-view="language"] .offbeat-language-launch .offbeat-language-description{font-size:16px}
+}
+</style>
 </head>
 <body>
 <div class="site">
@@ -2038,8 +2060,24 @@ button,a{color:inherit}button{cursor:pointer}a{text-decoration:none}a:hover{colo
 
 </main>
 <main class="placeholder" data-view="language"><div class="eyebrow">OFFBEAT / LANGUAGE</div><section class="section-head" style="padding:10px 0 7px"><h1>LANGUAGE</h1><p>Words, expression, and the joy of discovering them.</p></section>
-<div class="launch-panel"><div class="eyebrow">CURRENT DESTINATION</div><h2>SECRET WORD LIST GARDEN</h2><p>The existing Flashcards entry page — not the unfinished Stage 7 WLP.</p><a href="https://swg-entry-page.netlify.app/" rel="noopener noreferrer" target="_blank">OPEN FLASHCARDS <span aria-hidden="true" class="nav-chevron"></span></a></div>
-<p class="callout">Flashcards opens in a separate browser tab so you can return here (or to OFFBEAT HOME) without losing your place. The Flashcards site itself has not been modified.</p>
+<div class="launch-panel offbeat-language-launch">
+  <div class="eyebrow">CURRENT DESTINATION</div>
+  <h2>SECRET WORD LIST GARDEN</h2>
+  <p class="offbeat-language-intro">Explore our collection of 7,038 words and expressions in two different learning experiences.</p>
+  <div class="offbeat-language-choices">
+    <div class="offbeat-language-choice">
+      <div class="offbeat-language-label">CLASSIC EDITION</div>
+      <a class="offbeat-language-button" href="https://swg-entry-page.netlify.app/" rel="noopener noreferrer" target="_blank">OPEN FLASHCARDS <span aria-hidden="true" class="nav-chevron"></span></a>
+      <p class="offbeat-language-description">The original flashcard experience.</p>
+    </div>
+    <div class="offbeat-language-choice">
+      <div class="offbeat-language-label">NEW PWA <span class="offbeat-language-badge">EARLY ACCESS</span></div>
+      <a class="offbeat-language-button offbeat-language-secondary" href="https://stage7-app-ui--secret-wlp-pwa.netlify.app/" rel="noopener noreferrer" target="_blank">TRY THE NEW PWA <span aria-hidden="true" class="nav-chevron"></span></a>
+      <p class="offbeat-language-description">Study, review, track your progress and try AI practice.</p>
+    </div>
+  </div>
+</div>
+<p class="callout">Both versions open in a separate browser tab. The new PWA is still in development.</p>
 <a class="utility-link" href="#home"><span aria-hidden="true" class="nav-chevron nav-chevron--left"></span>BACK TO OFFBEAT HOME</a>   <a class="utility-link" href="#anime">TO ANIME HOME <span aria-hidden="true" class="nav-chevron"></span></a></main><main class="placeholder" data-view="blog"><div class="eyebrow">OFFBEAT / BLOG</div><section class="section-head" style="padding:10px 0 7px"><h1>BLOG</h1><p>Small discoveries, short notes, and everything in between.</p></section>
 <p class="quiet">This section is intentionally a placeholder. No new blog feed or publishing system has been invented yet.</p>
 <div class="launch-panel"><h2>MORE TO COME.</h2><p>One possible home for quick posts, film, music, books, and occasional longer writing.</p><a href="#home"><span aria-hidden="true" class="nav-chevron nav-chevron--left"></span>BACK TO THE PATH</a></div></main>
