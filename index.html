@@ -2063,7 +2063,41 @@ main[data-view="language"] .offbeat-language-launch .offbeat-language-descriptio
 <div class="launch-panel offbeat-language-launch">
   <div class="eyebrow">CURRENT DESTINATION</div>
   <h2>SECRET WORD LIST GARDEN</h2>
-  <p class="offbeat-language-intro">Explore our collection of 7,038 words and expressions in two different learning experiences.</p>
+  <p class="offbeat-language-intro" id="offbeat-wlp-stats-intro">Explore our collection of words and expressions in two different learning experiences.</p>
+<script id="offbeat-wlp-stats-v1">
+(function () {
+  'use strict';
+  var intro = document.getElementById('offbeat-wlp-stats-intro');
+  var view = intro && intro.closest('main[data-view="language"]');
+  if (!view) return;
+  var fallback = 'Explore our collection of words and expressions in two different learning experiences.';
+  var endpoint = 'https://secretwordlistgarden.netlify.app/wlp-stats.json';
+  var wasVisible = false, run = 0;
+  async function refresh() {
+    var id = ++run;
+    intro.textContent = fallback;
+    var controller = new AbortController();
+    var timeout = setTimeout(function () { controller.abort(); }, 6000);
+    try {
+      var response = await fetch(endpoint, {cache:'no-store', credentials:'omit', signal:controller.signal});
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      var stats = await response.json();
+      if (!stats || stats.schemaVersion !== 1 || !Number.isSafeInteger(stats.cardCount) || stats.cardCount < 1) throw new Error('Invalid stats');
+      if (id === run) intro.textContent = 'Explore our collection of ' + stats.cardCount.toLocaleString('en-US') + ' words and expressions in two different learning experiences.';
+    } catch (error) {
+      if (id === run) intro.textContent = fallback;
+    } finally { clearTimeout(timeout); }
+  }
+  function checkView() {
+    var visible = view.classList.contains('current');
+    if (visible && !wasVisible) refresh();
+    if (!visible && wasVisible) ++run;
+    wasVisible = visible;
+  }
+  new MutationObserver(checkView).observe(view, {attributes:true, attributeFilter:['class']});
+  checkView();
+})();
+</script>
   <div class="offbeat-language-choices">
     <div class="offbeat-language-choice">
       <div class="offbeat-language-label">CLASSIC EDITION</div>
