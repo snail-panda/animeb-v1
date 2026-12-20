@@ -24,8 +24,8 @@
       "startedAiringThisWeek": 0
     },
     "weekly_intro": {
-      "en": "The <strong>Fall 2026 anime season</strong> has finally reached <strong>Week 11</strong>.\n\nWith most shows now on <strong>Episode 11</strong> or <strong>12</strong>, we've finally had <strong>one series</strong> reach its <strong>final episode</strong>. With most of the other shows in the midst of their climaxes, things should be getting pretty exciting... or so I'd like to say. Instead, there's virtually no excitement whatsoever, making for a rather bizarre closing stretch to this season.\n\nWell, all we can do is shake it off and take a look at this week's rankings!\nOh, but there were some good episodes, too! (Just a few, though.)",
-      "ja": "<strong>２０２６年秋アニメ</strong>もいよいよ<strong>第11週目</strong>となりました。\n\n話数としては各作品おおむね<strong>第11話</strong>から<strong>12話</strong>にあたり、ついに<strong>最終話</strong>を迎えた作品も<strong>１作品</strong>でました。その他の作品たちも軒並みクライマックス真っ只中ということで、大いに盛り上がったはずです…と言いたいところですが、全然そんな事無く一切盛り上がらないという、ある意味異様な様相の今期の終盤でございます。\n \nそんなこんなですが、気を取り直すしか無いのでとりあえず今週のランキングを見ていきましょう！\nあ、でもよかった作品もありましたよ！（ちょっとだけ）"
+      "en": "The <strong>Fall 2026 anime season</strong> has finally reached <strong>Week 11</strong>.\n\nWith most shows now on <strong>Episode 11</strong> or <strong>12</strong>, we've finally had <strong>one series</strong> reach its <strong>final episode</strong>. With most of the other shows in the midst of their climaxes, things should be getting pretty exciting... or so I'd like to say. Instead, there's virtually no excitement whatsoever, making for a rather bizarre closing stretch to this season.\n\nWell, all we can do is shake it off and take a look at this week's rankings!\nOh, but there were some good episodes, too (just a few), and the Top 5 wasn't bad at all!",
+      "ja": "<strong>２０２６年秋アニメ</strong>もいよいよ<strong>第11週目</strong>となりました。\n\n話数としては各作品おおむね<strong>第11話</strong>から<strong>12話</strong>にあたり、ついに<strong>最終話</strong>を迎えた作品も<strong>１作品</strong>でました。その他の作品たちも軒並みクライマックス真っ只中ということで、大いに盛り上がったはずです…と言いたいところですが、全然そんな事無く一切盛り上がらないという、ある意味異様な様相の今期の終盤でございます。\n \nそんなこんなですが、気を取り直すしか無いのでとりあえず今週のランキングを見ていきましょう！\nあ、でもよかった作品もあったし（ちょっとだけ）、TOP５は決して悪くはなかったですよ～！"
     },
     "presentation": {
       "header": {
@@ -42,7 +42,7 @@
         "midSeasonColor": "#91765c"
       },
       "satisfaction": {
-        "value10": 3,
+        "value10": 4,
         "displayScale": 5,
         "editorialLabelEn": "Not Looking Good",
         "editorialLabelJa": "だいぶ渋い"
