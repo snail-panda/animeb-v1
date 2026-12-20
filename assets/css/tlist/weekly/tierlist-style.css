@@ -1377,3 +1377,7 @@ body[data-tier-editorial="auto"] #contentText > .tier-movement-heading:has(+ .ti
 /* OFFBEAT R1: faint separators on colored tier labels; preserve the dark image-side separators. */
 .live-tier-row:not(:last-child) > .live-tier-label {box-shadow:inset 0 -1px 0 rgba(30,45,35,.16);}
 .live-tier-row:not(:last-child) > .live-tier-cards {border-bottom:1px solid #45483e;}
+
+/* Season performance: highlight distinct best/worst results, including ties. */
+.live-tier-detail-history td.ob-perf-best {color:#28623e;font-weight:600;background-color:#e3efdc;}
+.live-tier-detail-history td.ob-perf-worst {color:#a34540;font-weight:600;background-color:#f6e4df;}

@@ -100,6 +100,23 @@ async function loadPublishedSeason({baseUrl=document.baseURI,masterUrl=null,year
 const groups=['leading','contenders','chasing','struggling','lower','unrated','dropped','halted'];
 const tags=['in-form','rising','cooling','consistent','volatile','breakthrough','winner'];
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+// Extrema use recorded main-season ranks and native WRP, never missing values.
+function extremes(records){
+ const ranked=(records||[]).filter(r=>r.week>=1&&Number.isInteger(r.rank)&&r.rank>0);
+ const ranks=ranked.map(r=>r.rank);
+ const scores=ranked.map(r=>r.wrp_score).filter(Number.isFinite);
+ return {
+  bestRank:ranks.length?Math.min(...ranks):null,
+  worstRank:ranks.length?Math.max(...ranks):null,
+  highestWRP:scores.length?Math.max(...scores):null,
+  lowestWRP:scores.length?Math.min(...scores):null
+ };
+}
+// A single result or all-equal results have no contrasting extreme to highlight.
+function extremeClass(value,best,worst){
+ if(!Number.isFinite(value)||best==null||worst==null||best===worst)return '';
+ return value===best?'ob-perf-best':value===worst?'ob-perf-worst':'';
+}
 function analyze(history,week){
  const records=(history?.weeks||[]).filter(r=>r.week<=week).sort((a,b)=>a.week-b.week);
  const rated=records.filter(r=>Number.isFinite(r.wrp_score)&&r.rank!=null);
@@ -127,5 +144,5 @@ function analyze(history,week){
  if(wins)features.push('winner');
  return {records,rated,n,mean,recent,previous,change,sd,wins,top3,best:n?Math.min(...ranked):null,group,scoreGroup,features,current,comparison};
 }
-global.OFFBEAT_LINEUP_DATA_R52=Object.freeze({compileSeason,loadPublishedSeason,pathFor,analyze,groups,tags});
+global.OFFBEAT_LINEUP_DATA_R52=Object.freeze({compileSeason,loadPublishedSeason,pathFor,analyze,extremes,extremeClass,groups,tags});
 })(window);

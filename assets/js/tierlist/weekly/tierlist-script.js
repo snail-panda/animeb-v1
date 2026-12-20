@@ -152,7 +152,7 @@ function mountInteractiveTierBoard(data, year, season) {
       let weekly={},expected=[];
       try{const index=await readJSON('weekly-rankings.json');const list=index?.[year]?.[season[0].toUpperCase()+season.slice(1)]?.weeks||[];expected=[...new Set(list.map(x=>Number(String(x).match(/\d{1,2}/)?.[0])).filter(w=>Number.isInteger(w)&&w>=1&&w<=weekNumber))].sort((a,b)=>a-b);}catch(_){}
       let engine=window.OFFBEAT_LINEUP_DATA_R52;
-      if(!engine){try{await new Promise((resolve,reject)=>{const script=el('script');script.src=root+'assets/js/common/offbeat-lineup-data-r52.js';script.onload=resolve;script.onerror=reject;document.head.append(script);});engine=window.OFFBEAT_LINEUP_DATA_R52;}catch(_){}}
+      if(!engine){try{await new Promise((resolve,reject)=>{const script=el('script');script.src=root+'assets/js/common/offbeat-lineup-data-r52.js?v=20261220-extrema';script.onload=resolve;script.onerror=reject;document.head.append(script);});engine=window.OFFBEAT_LINEUP_DATA_R52;}catch(_){}}
       if(engine&&expected.length){await Promise.all(expected.map(async w=>{try{weekly[w]=await readJSON(engine.pathFor(year,season,w));}catch(_){}}));}
       const infos=(master?.entries||master?.items||[]).map(x=>x.info||x);
       // Reuse the Anime Home engine, with the broader Tier List catalog. Only
@@ -313,9 +313,9 @@ function mountInteractiveTierBoard(data, year, season) {
       box.append(dropLink(decision));perf.append(box);
     }
     if(a&&a.n){
-      const records=a.records;const prior=baseWeek?records.find(r=>r.week===baseWeek):null;const current=records.find(r=>r.week===weekNumber);
+      const records=a.records;const ex=d.engine.extremes(records);const prior=baseWeek?records.find(r=>r.week===baseWeek):null;const current=records.find(r=>r.week===weekNumber);
       const summary=[];if(baseWeek)summary.push([tl(`Week ${weekText(baseWeek)} rank / WRP`,`第${weekText(baseWeek)}週 順位 / WRP`),`${formatRank(prior)} · ${fmt(prior?.wrp_score)}`]);
-      summary.push([tl(`Week ${weekText(weekNumber)} rank / WRP`,`第${weekText(weekNumber)}週 順位 / WRP`),`${formatRank(current)} · ${fmt(current?.wrp_score)}`],[tl('Average WRP','平均WRP'),fmt(a.mean/10)],[tl('Best rank','最高順位'),a.best==null?'—':'#'+a.best]);
+      summary.push([tl(`Week ${weekText(weekNumber)} rank / WRP`,`第${weekText(weekNumber)}週 順位 / WRP`),`${formatRank(current)} · ${fmt(current?.wrp_score)}`],[tl('Average WRP','平均WRP'),fmt(a.mean/10)],[tl('Highest WRP','最高WRP'),fmt(ex.highestWRP)],[tl('Lowest WRP','最低WRP'),fmt(ex.lowestWRP)],[tl('Best rank','最高順位'),ex.bestRank==null?'—':'#'+ex.bestRank],[tl('Worst rank','最低順位'),ex.worstRank==null?'—':'#'+ex.worstRank]);
        const recordedRanks = records.filter(r => Number.isInteger(r?.rank) && r.rank > 0);
        const averageRank = recordedRanks.length ? recordedRanks.reduce((sum,r) => sum + r.rank, 0) / recordedRanks.length : null;
        summary.push([tl('Average rank','平均順位'),averageRank == null ? '—' : averageRank.toFixed(1)]);
@@ -323,7 +323,7 @@ function mountInteractiveTierBoard(data, year, season) {
       perf.append(el('p','live-tier-detail-note',tl('WRP = Weekly Ranking Points, on the usual weekly scale. Tier placement is a separate assessment.','WRP＝週間ランキングポイント（通常の週間評価尺度）。Tier評価とは別の指標です。')));
       perf.append(performanceCharts(records));
       const table=el('table','live-tier-detail-history');const head=el('thead'),tr=el('tr');for(const txt of [tl('Week','週'),tl('Rank / field','順位 / 評価数'),'WRP',tl('Status','状態')]){const th=el('th',null,txt);th.scope='col';tr.append(th);}head.append(tr);table.append(head);const tbody=el('tbody');
-      for(let w=1;w<=weekNumber;w++){const rec=records.find(r=>r.week===w),line=el('tr');const state=!rec?tl('Data unavailable','データなし'):rec.dropDecidedThisWeek?tl('Drop decided','ドロップ決定'):rec.rank!=null?tl('Rated','評価済み'):rec.droppedAfterWeek!=null?tl('Dropped','ドロップ'):rec.broadcast?.status==='no_air'?tl('No air','放送なし'):rec.broadcast?.status==='season_halted'?tl('Halted','放送中断'):rec.rankingCoverage==='full_reference'?tl('Not ranked','順位なし'):tl('Unconfirmed','未確認');line.append(el('td',null,'W'+weekText(w)),el('td',null,formatRank(rec)),el('td',null,fmt(rec?.wrp_score)),el('td',null,state));tbody.append(line);}table.append(tbody);perf.append(table);
+      for(let w=1;w<=weekNumber;w++){const rec=records.find(r=>r.week===w),line=el('tr');const state=!rec?tl('Data unavailable','データなし'):rec.dropDecidedThisWeek?tl('Drop decided','ドロップ決定'):rec.rank!=null?tl('Rated','評価済み'):rec.droppedAfterWeek!=null?tl('Dropped','ドロップ'):rec.broadcast?.status==='no_air'?tl('No air','放送なし'):rec.broadcast?.status==='season_halted'?tl('Halted','放送中断'):rec.rankingCoverage==='full_reference'?tl('Not ranked','順位なし'):tl('Unconfirmed','未確認');const rankClass=d.engine.extremeClass(rec?.rank,ex.bestRank,ex.worstRank),scoreClass=rec?.rank==null?'':d.engine.extremeClass(rec?.wrp_score,ex.highestWRP,ex.lowestWRP);line.append(el('td',null,'W'+weekText(w)),el('td',rankClass,formatRank(rec)),el('td',scoreClass,fmt(rec?.wrp_score)),el('td',null,state));tbody.append(line);}table.append(tbody);perf.append(table);
     }else perf.append(el('p','live-tier-detail-note',tl('No verified weekly ranking results for this title in the available data.','取得できたデータには、この作品の確認済み週間ランキング成績がありません。')));
     if(!d.compiled||d.expected.some(w=>!d.compiled.weeks.includes(w)))perf.append(el('p','live-tier-detail-note',tl('Some weekly data may be unavailable; no missing ratings are treated as zero.','一部の週間データを取得できていない可能性があります。欠損評価は0点として扱いません。')));
     if(d.compiled?.weeks.includes(weekNumber)){const link=el('a','live-tier-detail-ranking',tl(`View Week ${weekText(weekNumber)} Weekly Ranking`,`第${weekText(weekNumber)}週 ウィークリーランキングを見る`));link.href=root+`ranking/${year}/${season}/week${weekText(weekNumber)}/index.html`;perf.append(link);}

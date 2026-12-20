@@ -68,7 +68,7 @@
       (async()=>{
         if (window.OFFBEAT_LINEUP_DATA_R52) return window.OFFBEAT_LINEUP_DATA_R52;
         await new Promise((resolve,reject) => {
-          const s = create('script');s.src=`${root}assets/js/common/offbeat-lineup-data-r52.js`;
+          const s = create('script');s.src=`${root}assets/js/common/offbeat-lineup-data-r52.js?v=20261220-extrema`;
           s.onload=resolve;s.onerror=()=>reject(new Error('Season performance data engine could not load'));
           document.head.append(s);
         });
@@ -94,7 +94,7 @@
     }));
     const available = Object.fromEntries(fetched.filter(([,data])=>data&&Array.isArray(data.entries)));
     const compiled = engine.compileSeason({seasonYear:Number(year),season,items:[...unique.values()]},available);
-    return {rec,enjoyment,editions,compiled,missing:fetched.filter(([,v])=>!v).map(([w])=>w)};
+    return {rec,enjoyment,editions,compiled,engine,missing:fetched.filter(([,v])=>!v).map(([w])=>w)};
   }
   const getData = () => dataPromise ||= loadSeason().catch(err => {dataPromise=null;throw err;});
 
@@ -226,16 +226,18 @@
     const history=data.compiled?.histories?.[entry.kv] || Object.values(data.compiled?.histories||{}).find(h=>sameTitle(h.title,entry.title));
     const records=(history?.weeks || []).filter(r=>r.week<=lastWeek).sort((a,b)=>a.week-b.week);
     const rated=records.filter(r=>r.rank!=null);
+    const ex=data.engine.extremes(records);
     if(rated.length){
       const summary=create('div','ob-rp-summary');
-      const best=Math.min(...rated.map(r=>r.rank));
       const scores=rated.map(r=>r.wrp_score).filter(num);
       summary.append(
         infoRow(t('Rated weeks','評価週数'), String(rated.length), t('weeks','週')),
-        infoRow(t('Best rank','最高順位'), `#${best}`, t('', '位'))
+        infoRow(t('Best rank','最高順位'), ex.bestRank==null?'—':`#${ex.bestRank}`, t('', '位')),
+        infoRow(t('Worst rank','最低順位'), ex.worstRank==null?'—':`#${ex.worstRank}`, t('', '位'))
       );
       if(scores.length)summary.append(infoRow(t('Average weekly WRP','週間WRP平均'),
         (scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(2), t('pts','点')));
+      summary.append(infoRow(t('Highest WRP','最高WRP'), ex.highestWRP==null?'—':ex.highestWRP.toFixed(2),t('pts','点')),infoRow(t('Lowest WRP','最低WRP'), ex.lowestWRP==null?'—':ex.lowestWRP.toFixed(2),t('pts','点')));
       perf.append(summary);
       const charts=create('div','ob-rp-charts');
       for(const chart of [svgChart(records,'wrp_score',t('Weekly WRP','週間WRP'),false),svgChart(records,'rank',t('Weekly rank','週間順位'),true)]) if(chart)charts.append(chart);
@@ -250,8 +252,9 @@
       const tr=create('tr'),link=create('a','',`W${fmtWeek(r.week)}`);
       link.href=`${root}ranking/${year}/${season}/week${fmtWeek(r.week)}/index.html${r.dropDecidedThisWeek?'#animeb-dropped-titles':''}`;
       const weekCell=create('td');weekCell.append(link);tr.append(weekCell);
-      tr.append(create('td','ob-rp-rank',r.rank==null?'—':`#${r.rank}${r.participantCount?' / '+r.participantCount:''}`));
-      tr.append(create('td','',num(r.wrp_score)?r.wrp_score.toFixed(2):'—'));
+      const rankClass=data.engine.extremeClass(r.rank,ex.bestRank,ex.worstRank), scoreClass=r.rank==null?'':data.engine.extremeClass(r.wrp_score,ex.highestWRP,ex.lowestWRP);
+      tr.append(create('td',`ob-rp-rank ${rankClass}`,r.rank==null?'—':`#${r.rank}${r.participantCount?' / '+r.participantCount:''}`));
+      tr.append(create('td',scoreClass,num(r.wrp_score)?r.wrp_score.toFixed(2):'—'));
       tr.append(create('td',r.rank != null ? 'ob-rp-status-normal' : 'ob-rp-status-special',rankStatus(r)));
       tbody.append(tr);
     }

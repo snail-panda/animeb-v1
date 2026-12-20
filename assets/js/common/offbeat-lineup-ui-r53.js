@@ -268,10 +268,14 @@ function renderPerformance(){
  const w=String(currentWeek()).padStart(2,'0');
  panel.append(node('div','ob-r95-scale-note',l('WRP（Weekly Ranking Points）＝週間ランキングポイント。原則10点満点（最大11点）。','WRP = Weekly Ranking Points. Normally out of 10 (maximum 11).')));
  const summary=node('div','ob-r95-summary');
+ const ex=engine.extremes(a.records);
  const metrics=[
   [l('平均WRP','Average WRP'),nativeWRP(a.mean),a.mean==null?null:'×10: '+numeric(a.mean,2)],
+  [l('最高WRP','Highest WRP'),wrpText(ex.highestWRP)],
+  [l('最低WRP','Lowest WRP'),wrpText(ex.lowestWRP)],
   [l(`第${w}週の順位`,`Week ${w} Rank`),a.current?.rank==null?'—':'#'+a.current.rank+(a.current.participantCount?' / '+a.current.participantCount:'')],
-  [l('最高順位','Best Rank'),a.best==null?'—':'#'+a.best],
+  [l('最高順位','Best Rank'),ex.bestRank==null?'—':'#'+ex.bestRank],
+  [l('最低順位','Worst Rank'),ex.worstRank==null?'—':'#'+ex.worstRank],
   [l('TOP 3入り回数','Top 3 Finishes'),String(a.top3)],
   [l('直近2回の平均WRP','Last 2 WRP Avg.'),nativeWRP(a.recent)],
   [l('直近の平均WRPの変化','Recent Avg. WRP Change'),signedWRP(a.change)]
@@ -294,6 +298,8 @@ function renderPerformance(){
  const notes=node('dl','ob-r95-metric-definitions');
  for(const [term,definition] of [
   [l('平均WRP','Average WRP'),l('選択週までの本戦で、評価記録がある回のWRPの平均。予選や未評価の回は含みません。','Mean WRP of all rated main-season rounds through the selected week. PRELIM and unrated rounds are excluded.')],
+  [l('最高・最低WRP','Highest / Lowest WRP'),l('選択週までの本戦で記録されたWRPの最高値・最低値。未評価の週は含みません。','Highest and lowest recorded main-season WRP through the selected week. Unrated weeks are excluded.')],
+  [l('最高・最低順位','Best / Worst Rank'),l('選択週までの本戦で記録された順位の最上位・最下位。順位未記録の週は含みません。','Best and worst recorded main-season ranks through the selected week. Unranked weeks are excluded.')],
      [l('平均順位','Average Rank'),l('選択週までの本戦で順位が記録された回だけの単純平均。予選・順位未記録の週は含みません。','Arithmetic mean of recorded main-season ranks through the selected week. PRELIM and unranked weeks are excluded.')],
    [l('選択週の順位・評価数','Week rank / field'),l('第'+w+'週の順位と、その週のランキング評価作品数。順位の記録がなければ「—」を表示します。','Rank in Week '+w+' and the number of titles ranked that week. A dash means no rank was recorded.')],
   [l('直近2回の平均WRP','Last 2 WRP Avg.'),l('最後に評価した2回分のWRPの平均。放送休止などで評価がなかった週は数えません。','Mean WRP of the two most recent rated rounds, skipping weeks without a rating.')],
@@ -304,7 +310,7 @@ function renderPerformance(){
  help.append(notes);panel.append(help);
  if(a.n){const charts=node('div','ob-r95-charts');charts.append(chart(a,'score'),chart(a,'rank'));panel.append(charts);}
  const table=node('table','ob-r95-history');const thead=node('thead'),hr=node('tr');for(const name of [l('週','Week'),l('順位 / 評価数','Rank / field'),'WRP',l('状態','Status')])hr.append(node('th','',name));thead.append(hr);table.append(thead);const tbody=node('tbody');
- for(let w=1;w<=currentWeek();w++){const r=a.records.find(x=>x.week===w),tr=node('tr');const status=!r?l('データなし','Data missing'):r.dropDecidedThisWeek?l('ドロップ決定','Drop decided'):r.droppedAfterWeek!=null?l('ドロップ','Dropped'):r.broadcast?.status==='no_air'?l('放送なし','No air'):r.broadcast?.status==='season_halted'?l('中断','Halted'):r.rank!=null?l('評価済み','Rated'):l('評価記録なし','No rating recorded');for(const v of [weekName(w),r?.rank!=null?'#'+r.rank+(r.participantCount?' / '+r.participantCount:''):'—',wrpText(r?.wrp_score),status])tr.append(node('td','',v));tbody.append(tr);}table.append(tbody);panel.append(table);
+ for(let w=1;w<=currentWeek();w++){const r=a.records.find(x=>x.week===w),tr=node('tr');const status=!r?l('データなし','Data missing'):r.dropDecidedThisWeek?l('ドロップ決定','Drop decided'):r.droppedAfterWeek!=null?l('ドロップ','Dropped'):r.broadcast?.status==='no_air'?l('放送なし','No air'):r.broadcast?.status==='season_halted'?l('中断','Halted'):r.rank!=null?l('評価済み','Rated'):l('評価記録なし','No rating recorded');const rankClass=engine.extremeClass(r?.rank,ex.bestRank,ex.worstRank),scoreClass=engine.extremeClass(r?.wrp_score,ex.highestWRP,ex.lowestWRP);tr.append(node('td','',weekName(w)),node('td',rankClass,r?.rank!=null?'#'+r.rank+(r.participantCount?' / '+r.participantCount:''):'—'),node('td',r?.rank!=null?scoreClass:'',wrpText(r?.wrp_score)),node('td','',status));tbody.append(tr);}table.append(tbody);panel.append(table);
 }
 
 translate();

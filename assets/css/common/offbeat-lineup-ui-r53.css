@@ -77,3 +77,7 @@
  .ob-r95-metric{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:2px}
  .ob-r95-metric>span:first-child{min-height:0}
 }
+
+/* Season performance: highlight distinct best/worst results, including ties. */
+.ob-r95-history td.ob-perf-best {color:#28623e;font-weight:600;background-color:#e3efdc;}
+.ob-r95-history td.ob-perf-worst {color:#a34540;font-weight:600;background-color:#f6e4df;}

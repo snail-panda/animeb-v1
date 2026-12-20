@@ -196,7 +196,7 @@
   font: 400 10px/1.15 system-ui, -apple-system, sans-serif;
 }
 
-/* Three statistics remain a group; labels recede and numbers carry the emphasis. */
+/* Statistics remain a group; labels recede and numbers carry the emphasis. */
 .ob-rp-dialog .ob-rp-summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -335,3 +335,9 @@
     gap: 14px;
   }
 }
+/* Season performance: highlight distinct best/worst results, including ties. */
+.ob-rp-dialog .ob-rp-table td.ob-perf-best {color:#28623e;font-weight:600;background-color:#e3efdc;}
+.ob-rp-dialog .ob-rp-table td.ob-perf-worst {color:#a34540;font-weight:600;background-color:#f6e4df;}
+
+.ob-rp-dialog .ob-rp-summary .ob-rp-metric:nth-child(3n+1) {border-left:0;}
+.ob-rp-dialog .ob-rp-summary .ob-rp-metric:nth-child(n+4) {border-top:1px solid #e1dccf;}
