@@ -42,9 +42,15 @@
       },
       "satisfaction": {
         "value10": 3,
-        "displayScale": 10,
+        "displayScale": 5,
         "editorialLabelEn": "That Ain’t It",
         "editorialLabelJa": "期待外れ"
+      },
+      "seasonSatisfaction": {
+        "value10": 3,
+        "displayScale": 10,
+        "editorialLabelEn": "Total Disaster",
+        "editorialLabelJa": "大惨事"
       }
     },
     "weekly_ranking_reference": {
