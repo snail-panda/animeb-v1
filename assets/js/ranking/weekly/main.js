@@ -2551,6 +2551,12 @@ function animebApplyWeeklyLanguage() {
       if(text) text.textContent=label;
     } else if(headerScore.firstChild?.nodeType===3) headerScore.firstChild.textContent=label;
   }
+  document.querySelectorAll('.animeb-season-mood[data-en][data-ja]').forEach(node=>{
+    const mood=ja?node.dataset.ja:node.dataset.en;
+    if(node.textContent!==mood)node.textContent=mood;
+    if(node.hidden!==!mood)node.hidden=!mood;
+    node.style.setProperty('display',node.hidden?'none':'block');
+  });
   const intro=document.querySelector('.animeb-weekly-intro');
   if(intro) {
     const en=animebInfoValue(intro.dataset.en);
@@ -2558,7 +2564,8 @@ function animebApplyWeeklyLanguage() {
     const content=animebInfoFirst(ja && jp,en,jp);
     intro.hidden=!content;
     if(content) {
-      intro.querySelector('.animeb-intro-label').textContent=ja?'今週のひと言':'THIS WEEK';
+      intro.querySelector('.animeb-intro-label').textContent=intro.dataset.animebFinal==='true'
+        ? (ja?'シーズン総評':'SEASON REVIEW') : (ja?'今週のひと言':'THIS WEEK');
       animebRenderWeeklyIntro(intro.querySelector('.animeb-intro-text'),content);
     }
   }
@@ -2628,6 +2635,17 @@ function animebSatisfactionFace(value10) {
     + '<circle cx="17" cy="20" r="2.4" fill="#444"/><circle cx="33" cy="20" r="2.4" fill="#444"/>'
     + '<g stroke="#55432c" stroke-width="2.6" fill="none" stroke-linecap="round">'+mouths[tier]+'</g></svg>';
 }
+// Final articles have their own optional season rating. Never substitute the
+// last week's satisfaction for a missing season rating.
+function animebIsFinalRanking(week){return /\bfinal\b/i.test(String(week||''));}
+function animebArticleSatisfaction(meta){
+  const final=animebIsFinalRanking(meta?.week);
+  const sat=final?meta?.presentation?.seasonSatisfaction:meta?.presentation?.satisfaction;
+  // Preserve the existing weekly validation for archived data; season ratings
+  // are strictly the Converter's 0..10 scale, with a 5 or 10 display denominator.
+  if(!sat||!Number.isFinite(sat.value10)||sat.value10<0||sat.value10>(final?10:199.8)||![5,10].includes(sat.displayScale))return null;
+  return {final,sat};
+}
 function animebApplyWeeklyPresentation(meta) {
   const cfg = meta?.presentation;
   const header = cfg?.header;
@@ -2686,13 +2704,15 @@ function animebApplyWeeklyPresentation(meta) {
       }
     }
   }
-  const sat=cfg?.satisfaction;
-  if(!sat || !Number.isFinite(sat.value10) || sat.value10<0 || sat.value10>199.8 || ![5,10].includes(sat.displayScale))return;
+  const selection=animebArticleSatisfaction(meta);
+  if(!selection)return;
+  const {final,sat}=selection;
   const node=document.createElement('aside');
   node.className='animeb-weekly-satisfaction';
-  node.setAttribute('aria-label','今週の満足度 / Weekly Satisfaction');
-  const ja=document.createElement('span');ja.className='animeb-sat-label-ja';ja.textContent='今週の満足度';
-  const en=document.createElement('span');en.className='animeb-sat-label-en';en.textContent='Weekly Satisfaction';
+  if(final)node.classList.add('animeb-season-satisfaction');
+  node.setAttribute('aria-label',final?'シーズン満足度 / Season Satisfaction':'今週の満足度 / Weekly Satisfaction');
+  const ja=document.createElement('span');ja.className='animeb-sat-label-ja';ja.textContent=final?'シーズン満足度':'今週の満足度';
+  const en=document.createElement('span');en.className='animeb-sat-label-en';en.textContent=final?'Season Satisfaction':'Weekly Satisfaction';
   const row=document.createElement('div');row.className='animeb-sat-main';
   const number=document.createElement('strong');number.className='animeb-sat-score';
   number.textContent=String(sat.displayScale===5 ? sat.value10/2 : sat.value10);
@@ -2702,6 +2722,22 @@ function animebApplyWeeklyPresentation(meta) {
   // Safe: the SVG comes from a fixed internal set of five expressions, not JSON markup.
   row.innerHTML=animebSatisfactionFace(sat.value10);
   row.appendChild(number);node.append(ja,en,row);
+  // Display the optional Converter mood only for the season rating, in the
+  // selected language. Keep the approved ordinary-week header unchanged.
+  if(final){
+    const moodEn=typeof sat.editorialLabelEn==='string'?sat.editorialLabelEn.trim():'';
+    const moodJa=typeof sat.editorialLabelJa==='string'?sat.editorialLabelJa.trim():'';
+    if(moodEn||moodJa){
+      const mood=document.createElement('span');mood.className='animeb-sat-label-en animeb-season-mood';
+      mood.dataset.en=moodEn;mood.dataset.ja=moodJa;
+      mood.textContent=animebWeeklyLang==='ja'?moodJa:moodEn;
+      mood.hidden=!mood.textContent;
+      mood.style.marginTop='3px';mood.style.overflowWrap='anywhere';
+      // Inline display is intentional: the existing label rule sets display:block.
+      mood.style.setProperty('display',mood.hidden?'none':'block');
+      node.append(mood);
+    }
+  }
   // v4.27.1: Satisfaction belongs to the article header, independent of the intro.
   // This avoids narrow-screen text wrapping and works when weekly_intro is absent.
   const pageHeader=document.querySelector('.header');
@@ -2720,12 +2756,19 @@ function animebApplyWeeklyPresentation(meta) {
     const headerRight=(pageHeader.querySelector('.animeb-mid-stack') ||
       pageHeader.querySelector('.duration') || pageHeader.querySelector('.week-title'))?.getBoundingClientRect().right;
     const satLeft=node.getBoundingClientRect().left;
-    if(subHeader && Number.isFinite(headerRight) && headerRight + 10 > satLeft) {
+    const mood=node.querySelector('.animeb-season-mood:not([hidden])');
+    const satRect=node.getBoundingClientRect(), subRect=subHeader?.getBoundingClientRect();
+    const moodOverlap=!!(mood&&subRect&&satRect.bottom>subRect.top-3&&satRect.left<subRect.right&&satRect.right>subRect.left);
+    if(subHeader && ((Number.isFinite(headerRight) && headerRight + 10 > satLeft)||moodOverlap)) {
       subHeader.after(node);
       node.classList.add('animeb-sat-inline-fallback');
     }
   }
   placeSatisfaction();
+  if(final){
+    const mood=node.querySelector('.animeb-season-mood');
+    if(mood)new MutationObserver(placeSatisfaction).observe(mood,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+  }
   window.addEventListener('resize',placeSatisfaction,{passive:true});
   if(document.fonts?.ready)document.fonts.ready.then(placeSatisfaction).catch(()=>{});
 }
@@ -2762,7 +2805,8 @@ function animebMountRankingCoverage(status, publishedCount, weekLabel) {
     rated!==null && lineup!==null;
   // Final rankings summarize a completed season. A historical Watching field
   // (sometimes 0, sometimes another archival value) is NOT an active lineup.
-  const isLegacyFinal=rated===null && lineup===null && /\bfinal\b/i.test(String(weekLabel||''));
+  const isFinal=animebIsFinalRanking(weekLabel);
+  const isLegacyFinal=rated===null && lineup===null && isFinal;
   if(!Number.isSafeInteger(publishedCount) || publishedCount<=0) return;
   const legacy=document.querySelector('.watch-status');
   const wrapper=document.querySelector('.watch-status-wrapper');
@@ -2793,15 +2837,15 @@ function animebMountRankingCoverage(status, publishedCount, weekLabel) {
     const rankingBase=document.createElement('span');rankingBase.className='ws-modern-denominator';
     rankingBase.textContent=' / '+rated;statement.append(rankingBase);
   }
-  hero.append(statement,text(rated!==null?'RATED THIS WEEK':'RANKED TITLES',
-    rated!==null?'今週の評価作品':'ランキング掲載作品'));
+  hero.append(statement,text(isFinal?'TITLES RANKED':rated!==null?'RATED THIS WEEK':'RANKED TITLES',
+    isFinal?'ランキング評価作品':rated!==null?'今週の評価作品':'ランキング掲載作品'));
   const divider=document.createElement('span');divider.className='ws-modern-separator';divider.setAttribute('aria-hidden','true');
   const line=document.createElement('span');line.className='ws-modern-lineup';
   // The old Watching count is shown under its OWN label, not as Current Lineup.
   const sideCount=lineup!==null?lineup:isLegacyFinal?completed:legacyWatching!==null?legacyWatching:legacyTotal;
   if(sideCount!==null){
-    line.append(count(sideCount),text(lineup!==null?'CURRENT LINEUP':isLegacyFinal?'COMPLETED':legacyWatching!==null?'WATCHING':'TOTAL (LEGACY)',
-      lineup!==null?'継続評価対象':isLegacyFinal?'完走作品':legacyWatching!==null?'視聴中（旧集計）':'合計（旧集計）'));
+    line.append(count(sideCount),text(lineup!==null?(isFinal?'FINAL LINEUP':'CURRENT LINEUP'):isLegacyFinal?'COMPLETED':legacyWatching!==null?'WATCHING':'TOTAL (LEGACY)',
+      lineup!==null?(isFinal?'最終評価対象':'継続評価対象'):isLegacyFinal?'完走作品':legacyWatching!==null?'視聴中（旧集計）':'合計（旧集計）'));
   }
   const chevron=document.createElement('span');chevron.className='ws-modern-chevron';chevron.setAttribute('aria-hidden','true');
   toggle.append(mark,hero);
@@ -2814,8 +2858,8 @@ function animebMountRankingCoverage(status, publishedCount, weekLabel) {
   const metrics=document.createElement('div');metrics.className='ws-modern-metrics';
   const kpis=[
     { en:'Season Pool', ja:'シーズン候補総数', n:seasonPool, key:'pool' },
-    { en:'Current Lineup', ja:'継続評価対象', n:lineup, key:'lineup' },
-    { en:'Rated This Week', ja:'今週の評価作品', n:rated, key:'rated' },
+    { en:isFinal?'Final Lineup':'Current Lineup', ja:isFinal?'最終評価対象':'継続評価対象', n:lineup, key:'lineup' },
+    { en:isFinal?'Titles Ranked':'Rated This Week', ja:isFinal?'ランキング評価作品':'今週の評価作品', n:rated, key:'rated' },
     ...(isLegacyFinal ? [
       {en:'Completed',ja:'完走作品',n:completed,key:'archive-completed'},
       {en:'Dropped',ja:'視聴中止',n:getCount(status?.droppedTotal),key:'archive-dropped'},
@@ -2837,7 +2881,7 @@ function animebMountRankingCoverage(status, publishedCount, weekLabel) {
       const ratio=(100*k.n/lineup).toFixed(1);
       box.append(text(`${ratio}% of lineup`,`対象の${ratio}%`,'ws-modern-metric-note'));
     } else if(k.key==='lineup') {
-      box.append(text('Includes weekly breaks','今週の放送休止を含む','ws-modern-metric-note'));
+      if(!isFinal)box.append(text('Includes weekly breaks','今週の放送休止を含む','ws-modern-metric-note'));
     }
     metrics.append(box);
   }
@@ -2856,6 +2900,10 @@ function animebMountRankingCoverage(status, publishedCount, weekLabel) {
     droppedTotalNew: ['Cumulative exclusions through LAST week; decisions made this week are not included.', '先週までに対象外になった作品の累計。今週の除外決定は含みません。'],
     eliminatedInPrelim: ['Titles eliminated in the preliminary selection. These are not regular-season drops.', 'プレリム選考で本戦進出を逃した作品数。本戦の視聴中止には含めません。']
   };
+  if(isFinal){
+    glossary.rated=['Titles Ranked is the recorded evaluation count for the final ranking. The TOP figure is the published ranking count.','ランキング評価作品は最終ランキング用に記録された評価作品数です。TOPの数字は掲載作品数です。'];
+    glossary.lineup=['Final Lineup is the recorded lineup at the final round. Inclusion does not imply that every broadcast has ended.','最終評価対象は最終ラウンド時点で記録された対象作品数です。すべての放送終了を意味するものではありません。'];
+  }
   const helpButton=(en,ja,cls='ws-modern-info')=>{
     const btn=document.createElement('button');btn.type='button';btn.className=cls;
     btn.setAttribute('aria-label',LANG()==='ja' ? ja:en);
@@ -2866,7 +2914,7 @@ function animebMountRankingCoverage(status, publishedCount, weekLabel) {
   helpTrigger.classList.add('ws-modern-help-toggle');helpTrigger.setAttribute('aria-expanded','false');
   helpBar.append(text('How to read these figures','この数値について','ws-modern-help-caption'),helpTrigger);
   const helpContent=document.createElement('div');helpContent.className='ws-modern-glossary';helpContent.hidden=true;
-  const modernGlossaryNames={rated:['Rated This Week','今週の評価作品'],lineup:['Current Lineup','継続評価対象'],pool:['Season Pool','シーズン候補総数'],dropped:isFall2026LegacyDrop?['Dropped Last Week','今週から評価対象外']:['Dropped This Week','今週からの対象外'],unrated:['Dropped (Unrated)','未評価での視聴中止'],seasonHalted:['Season Halted','シーズン中断'],back:['Back on List','復帰'],
+  const modernGlossaryNames={rated:isFinal?['Titles Ranked','ランキング評価作品']:['Rated This Week','今週の評価作品'],lineup:isFinal?['Final Lineup','最終評価対象']:['Current Lineup','継続評価対象'],pool:['Season Pool','シーズン候補総数'],dropped:isFall2026LegacyDrop?['Dropped Last Week','今週から評価対象外']:['Dropped This Week','今週からの対象外'],unrated:['Dropped (Unrated)','未評価での視聴中止'],seasonHalted:['Season Halted','シーズン中断'],back:['Back on List','復帰'],
     droppedLastWeek:['Dropped Last Week','今週から評価対象外'],
     decidedToDropThisWeek:['Decided to Drop This Week','今週の除外決定'],
     droppedTotalNew:['Dropped Total','先週までの除外累計'],
@@ -3704,7 +3752,7 @@ if (epRangeEl && data.meta.ep_range) {
         intro.append(label,content);
         document.querySelector('.sub-header')?.after(intro);
       }
-      intro.dataset.en=introEn;intro.dataset.ja=introJa;
+      intro.dataset.en=introEn;intro.dataset.ja=introJa;intro.dataset.animebFinal=String(animebIsFinalRanking(data.meta.week));
     }
     animebApplyWeeklyPresentation(data.meta);
 
