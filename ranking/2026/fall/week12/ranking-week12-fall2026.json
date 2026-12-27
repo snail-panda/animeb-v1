@@ -46,6 +46,307 @@
         "editorialLabelEn": "That Ain’t It",
         "editorialLabelJa": "期待外れ"
       }
+    },
+    "weekly_ranking_reference": {
+      "version": 1,
+      "entries": [
+        {
+          "rank": 1,
+          "title": "The Ramparts of Ice Season 2",
+          "trend": "up",
+          "episode": "ep.13",
+          "wrp_score": 9.5,
+          "score": 10,
+          "prev_rank": 6,
+          "status": "Final Ep.",
+          "jpTitle": "『氷の城壁』第2期",
+          "kv": "jouheki"
+        },
+        {
+          "rank": 2,
+          "title": "Chitose Is in the Ramune Bottle Part 2",
+          "trend": "down",
+          "episode": "ep.11",
+          "wrp_score": 9.3,
+          "score": 9,
+          "prev_rank": 1,
+          "status": "Final Ep.",
+          "jpTitle": "『千歳くんはラムネ瓶のなか』第2クール",
+          "kv": "chitose"
+        },
+        {
+          "rank": 3,
+          "title": "Even the Student Council Has Its Holes!",
+          "trend": "down",
+          "episode": "ep.12",
+          "wrp_score": 8.85,
+          "score": 8,
+          "prev_rank": 2,
+          "status": "Final Ep.",
+          "jpTitle": "生徒会にも穴はある！",
+          "kv": "seitokai"
+        },
+        {
+          "rank": 4,
+          "title": "Blue Box Season 2",
+          "trend": "up",
+          "episode": "ep.11",
+          "wrp_score": 8.1,
+          "score": 8,
+          "prev_rank": 18,
+          "status": "Cont.",
+          "jpTitle": "『アオのハコ』Season2",
+          "kv": "hako"
+        },
+        {
+          "rank": 5,
+          "title": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+          "trend": "up",
+          "episode": "ep.12",
+          "wrp_score": 8.05,
+          "score": 8,
+          "prev_rank": 8,
+          "status": "Cont.",
+          "jpTitle": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい",
+          "kv": "mezametara"
+        },
+        {
+          "rank": 6,
+          "title": "The Seven Knights of the Marronnier Kingdom",
+          "trend": "up",
+          "episode": "ep.12",
+          "wrp_score": 8,
+          "score": 8,
+          "prev_rank": 12,
+          "status": "Final Ep.",
+          "jpTitle": "マロニエ王国の七人の騎士",
+          "kv": "oukoku"
+        },
+        {
+          "rank": 7,
+          "title": "Hotel Inhumans Season 2",
+          "trend": "down",
+          "episode": "ep.12",
+          "wrp_score": 7.8,
+          "score": 7,
+          "prev_rank": 3,
+          "status": "Cont.",
+          "jpTitle": "『ホテル・インヒューマンズ』第2期",
+          "kv": "hotel"
+        },
+        {
+          "rank": 8,
+          "title": "Super Psychic Policeman Chojo",
+          "trend": "up",
+          "episode": "ep.12",
+          "wrp_score": 7.1,
+          "score": 7,
+          "prev_rank": 11,
+          "status": "Final Ep.",
+          "jpTitle": "超巡！超条先輩",
+          "kv": "choujou"
+        },
+        {
+          "rank": 9,
+          "title": "Tokyo Revengers: War of the Three Titan Arc",
+          "trend": "down",
+          "episode": "ep.13",
+          "wrp_score": 6.9,
+          "score": 6,
+          "prev_rank": 7,
+          "status": "Final Ep.",
+          "jpTitle": "『東京リベンジャーズ』三天戦争編",
+          "kv": "tokyo"
+        },
+        {
+          "rank": 10,
+          "title": "Full Clearing Another World under a Goddess with Zero Believers",
+          "trend": "up",
+          "episode": "ep.11",
+          "wrp_score": 6.5,
+          "score": 6,
+          "prev_rank": 14,
+          "status": "UR2",
+          "jpTitle": "信者ゼロの女神サマと始める異世界攻略",
+          "kv": "shinja"
+        },
+        {
+          "rank": 11,
+          "title": "Tetsuryou! Meet with Tetsudou Musume",
+          "trend": "down",
+          "episode": "ep.12",
+          "wrp_score": 5.85,
+          "score": 5,
+          "prev_rank": 5,
+          "status": "Final Ep.",
+          "jpTitle": "てつりょー！meet with 鉄道むすめ",
+          "kv": "tetsuryo"
+        },
+        {
+          "rank": 12,
+          "title": "#I'm Looking For a Zombie",
+          "trend": "up",
+          "episode": "ep.12",
+          "wrp_score": 5.8,
+          "score": 5,
+          "prev_rank": 13,
+          "status": "Final Ep.",
+          "jpTitle": "#ゾンビさがしてます",
+          "kv": "zombie"
+        },
+        {
+          "rank": 13,
+          "title": "Even Though I'm a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé",
+          "trend": "up",
+          "episode": "ep.12",
+          "wrp_score": 5.1,
+          "score": 5,
+          "prev_rank": 15,
+          "status": "Final Ep.",
+          "jpTitle": "弱気MAX令嬢なのに、辣腕婚約者様の賭けに乗ってしまった",
+          "kv": "max"
+        },
+        {
+          "rank": 14,
+          "title": "From Far Away",
+          "trend": "down",
+          "episode": "ep.12",
+          "wrp_score": 5,
+          "score": 5,
+          "prev_rank": 10,
+          "status": "Final Ep.",
+          "jpTitle": "彼方から",
+          "kv": "kanata"
+        },
+        {
+          "rank": 15,
+          "title": "So What's Wrong with Getting Reborn as a Goblin?",
+          "trend": "up",
+          "episode": "ep.12",
+          "wrp_score": 4.5,
+          "score": 4,
+          "prev_rank": 19,
+          "status": "Final Ep.",
+          "jpTitle": "転生ゴブリンだけど質問ある？",
+          "kv": "goblin"
+        },
+        {
+          "rank": 16,
+          "title": "The World's Strongest Witch",
+          "trend": "up",
+          "episode": "ep.12",
+          "wrp_score": 3.15,
+          "score": 3,
+          "prev_rank": 20,
+          "status": "Final Ep.",
+          "jpTitle": "世界最強の魔女、始めました",
+          "kv": "saikyou"
+        },
+        {
+          "rank": 17,
+          "title": "The Cold Sato-san is Only Sweet to Me",
+          "trend": "stay",
+          "episode": "ep.12",
+          "wrp_score": 3,
+          "score": 3,
+          "prev_rank": 17,
+          "status": "Final Ep.",
+          "jpTitle": "塩対応の佐藤さんが俺にだけ甘い",
+          "kv": "shiotaiou"
+        }
+      ]
+    },
+    "bottom_of_week": {
+      "count": 0,
+      "comment_source": "excel",
+      "comments": [],
+      "display": [
+        {
+          "title": "The Cold Sato-san is Only Sweet to Me",
+          "show_comment": true,
+          "show_review": true
+        },
+        {
+          "title": "The World's Strongest Witch",
+          "show_comment": true,
+          "show_review": true
+        },
+        {
+          "title": "So What's Wrong with Getting Reborn as a Goblin?",
+          "show_comment": true,
+          "show_review": true
+        },
+        {
+          "title": "From Far Away",
+          "show_comment": true,
+          "show_review": true
+        },
+        {
+          "title": "Even Though I'm a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé",
+          "show_comment": true,
+          "show_review": true
+        },
+        {
+          "title": "#I'm Looking For a Zombie",
+          "show_comment": true,
+          "show_review": true
+        },
+        {
+          "title": "Tetsuryou! Meet with Tetsudou Musume",
+          "show_comment": true,
+          "show_review": true
+        },
+        {
+          "title": "Full Clearing Another World under a Goddess with Zero Believers",
+          "show_comment": true,
+          "show_review": true
+        },
+        {
+          "title": "Tokyo Revengers: War of the Three Titan Arc",
+          "show_comment": true,
+          "show_review": true
+        },
+        {
+          "title": "Super Psychic Policeman Chojo",
+          "show_comment": true,
+          "show_review": true
+        },
+        {
+          "title": "Hotel Inhumans Season 2",
+          "show_comment": true,
+          "show_review": true
+        },
+        {
+          "title": "The Seven Knights of the Marronnier Kingdom",
+          "show_comment": true,
+          "show_review": true
+        },
+        {
+          "title": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+          "show_comment": true,
+          "show_review": true
+        },
+        {
+          "title": "Blue Box Season 2",
+          "show_comment": true,
+          "show_review": true
+        },
+        {
+          "title": "Even the Student Council Has Its Holes!",
+          "show_comment": true,
+          "show_review": true
+        },
+        {
+          "title": "Chitose Is in the Ramune Bottle Part 2",
+          "show_comment": true,
+          "show_review": true
+        },
+        {
+          "title": "The Ramparts of Ice Season 2",
+          "show_comment": true,
+          "show_review": true
+        }
+      ]
     }
   },
   "entries": [
