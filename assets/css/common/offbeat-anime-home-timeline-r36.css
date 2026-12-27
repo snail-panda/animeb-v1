@@ -34,3 +34,45 @@
     justify-content:flex-end!important;
   }
 }
+
+/* OFFBEAT Anime Top FINAL R2 — warm editorial completion accent. */
+#anime-top .n-season.ob-final-complete-r2 .ob-final-week-value-r2,
+#anime-top .n-season.ob-final-complete-r2 .ob-live-current-remaining .ob-live-remaining-value-r9{
+  color:#a05b47!important;
+}
+#anime-top .n-season.ob-final-complete-r2 .n-season-progress .n-progress-intro{
+  display:none!important;
+}
+#anime-top .n-season.ob-final-complete-r2 .ob-final-progress-label-r2{
+  flex:0 0 auto;color:#94523f;font:600 10px/1.15 'Abel',sans-serif;
+  letter-spacing:.075em;white-space:nowrap;
+}
+#anime-top .n-season.ob-final-complete-r2 .n-progress-count{color:#a05b47;}
+#anime-top .n-season.ob-final-current-r2 .ob-live-sow-strip>.ob-sow-lockup-r26.ob-sow-r29{
+  display:flex!important;align-items:center;justify-content:center;gap:clamp(10px,2vw,22px);
+  max-width:none!important;min-width:0;
+}
+#anime-top .n-season.ob-final-current-r2 .ob-live-sow-strip .ob-sow-r29-layout{
+  flex:1 1 490px;min-width:0;margin:0!important;
+}
+#anime-top .ob-final-round-stamp-r2{
+  display:inline-flex;flex:0 0 auto;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;box-sizing:border-box;padding:7px 9px 6px;margin:8px 7px;
+  border:3px double currentColor;border-radius:2px;color:#a05b47;opacity:.84;
+  transform:rotate(-9deg);white-space:nowrap;text-align:center;
+  font-family:'Barlow Condensed','Abel',sans-serif;letter-spacing:.085em;
+}
+#anime-top .ob-final-round-stamp-r2 small{font-size:10px;line-height:1.05;font-weight:500;}
+#anime-top .ob-final-round-stamp-r2 strong{font-size:19px;line-height:1.05;font-weight:700;}
+@media(max-width:850px){
+  #anime-top .n-season.ob-final-current-r2 .ob-live-sow-strip>.ob-sow-lockup-r26.ob-sow-r29{
+    flex-direction:column;align-items:center;gap:3px;
+  }
+  #anime-top .n-season.ob-final-current-r2 .ob-live-sow-strip .ob-sow-r29-layout{flex:0 1 auto;width:100%;}
+  #anime-top .ob-final-round-stamp-r2{align-self:flex-end;margin:3px 9px 6px;padding:4px 7px;transform:rotate(-7deg);}
+  #anime-top .ob-final-round-stamp-r2 small{font-size:8px;}
+  #anime-top .ob-final-round-stamp-r2 strong{font-size:14px;}
+}
+@media(max-width:690px){
+  #anime-top .n-season.ob-final-complete-r2 .ob-final-progress-label-r2{font-size:9px;}
+}
