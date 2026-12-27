@@ -63,7 +63,7 @@
       const planned = stage.slots.map(type => stage.id+':'+type).filter(key => !omit.has(key));
       if (!planned.length) continue;
       const publishedCount = planned.filter(key => pub.has(key)).length;
-      if (publishedCount !== planned.length) return {stage, publishedCount};
+      if (publishedCount !== planned.length) return {stage, publishedCount,missing:planned.filter(key=>!pub.has(key))};
     }
     return null;
   }
@@ -91,12 +91,14 @@
     }
     const next = nextStage(view.year,view.season);
     if (!next) {note.hidden=true;note.replaceChildren();return;}
-    const {stage,publishedCount} = next;
+    const {stage,publishedCount,missing} = next;
+    const finale=stage.id==='final'&&$('#animeLatest')?.dataset.obFinalRanking==='true';
     const label = make('div','ob-r33-upnext-label');
     label.append(make('strong','',tr('UP NEXT','次の特集')),
-                 make('span','',` · ${tr(stage.en,stage.ja)} / W${String(stage.week).padStart(2,'0')}`));
+                 make('span','',finale?tr(' · SEASON EDITORIAL',' · シーズン特集'):` · ${tr(stage.en,stage.ja)} / W${String(stage.week).padStart(2,'0')}`));
     note.className='ob-r33-upnext ob-r33-'+stage.id;
-    note.replaceChildren(label,make('p','ob-r33-upnext-copy',caption(stage,publishedCount)));
+    const finalCopy=missing.length===2?tr('Final Tier List & Recommendations coming soon.','最終ティアリスト・おすすめ作品を公開予定。'):missing[0]==='final:tier'?tr('Final Tier List coming soon.','最終ティアリストを公開予定。'):tr('Final Recommendations coming soon.','最終おすすめ作品を公開予定。');
+    note.replaceChildren(label,make('p','ob-r33-upnext-copy',finale?finalCopy:caption(stage,publishedCount)));
     note.hidden=false;
   }
   function scheduleUpdate() {
@@ -127,6 +129,7 @@
       const titleline=$('.ob-r29-titleline',panel);
       if(titleline) new MutationObserver(scheduleUpdate).observe(titleline,{childList:true,subtree:true,characterData:true});
       new MutationObserver(scheduleUpdate).observe(root,{attributes:true,attributeFilter:['data-ob-live-lang']});
+      const focus=$('#animeLatest');if(focus)new MutationObserver(scheduleUpdate).observe(focus,{attributes:true,attributeFilter:['data-ob-final-ranking']});
       window.addEventListener('storage',e=>{if(e.key==='animeb-weekly-lang')scheduleUpdate();});
       console.info('OFFBEAT R33: UP NEXT is derived from published editorial articles; R32 layout preserved.');
     } catch(err) {console.warn('OFFBEAT R33 safe skip:',err);}

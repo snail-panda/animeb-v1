@@ -105,7 +105,7 @@
     for(const label of (entry?.[1]?.weeks||[])){
       const m=/^Week\s+(\d{2})$/i.exec(label);if(m&&+m[1]<=12)weeks.add(+m[1]);
     }
-    return {year,season,weeks,latest:Math.max(0,...[...weeks].filter(x=>x>0))};
+    return {year,season,weeks,finalWeek:Number(/^Week\s+(\d{2})$/i.exec(entry?.[1]?.final||'')?.[1]||0),latest:Math.max(0,...[...weeks].filter(x=>x>0))};
   }
   function selectedSeason(){
     const h=$('.n-season-name h2');const raw=h?.querySelector('em')?.textContent.trim().toLowerCase();
@@ -516,23 +516,39 @@
     const para=el('p','ob-live-excerpt',i('公開済みのランキングから今週のひと言を読み込みます。','Reading the published This Week commentary…'));main.append(para);
     main.append(safeLink(weekHref(s,w),i('第'+fmt(w)+'週のランキングを見る','View Week '+fmt(w)+' Ranking'),'ob-live-cta'));
     const side=el('div','ob-live-side');const next=el('section','ob-live-next');
+    function showFinal(){
+      if(row.dataset.obFinalStory==='true')return;
+      row.dataset.obFinalStory='true';
+      const badge=el('span','ob-live-finale-badge',i('シーズンファイナル','SEASON FINALE'));
+      Object.assign(badge.style,{display:'inline-block',color:'#95533d',fontSize:'0.52em',fontWeight:'600',letterSpacing:'.045em',marginInlineStart:'.65em',whiteSpace:'nowrap',verticalAlign:'middle'});
+      main.querySelector('h3').append(badge);
+      main.querySelector('.ob-live-cta').textContent=i('最終ランキングを見る','View Final Ranking');
+      const order=['winter','spring','summer','fall'],idx=order.indexOf(s.season);
+      const season=order[(idx+1)%4],year=String(Number(s.year)+(idx===3?1:0)),future=specOf(year,season);
+      next.replaceChildren(el('small','ob-live-kicker',`NEXT · ${year} ${ja?seasons[season]:season.toUpperCase()}`));
+      const label=i('第00週 — 予選ランキング','Week 00 — Preliminary Ranking');
+      if(future.weeks.has(0))next.append(safeLink(weekHref(future,0),label));
+      else next.append(el('strong','',label));
+    }
     next.append(el('small','ob-live-kicker','NEXT'));
     const nextNo=w+1;
     if(nextNo<=12){next.append(el('strong','',w<6&&nextNo===6?i('ミッドシーズンまであと1週','MIDSEASON NEXT'):i(`次は第${fmt(nextNo)}週`,`WEEK ${fmt(nextNo)} AHEAD`)));
       next.append(el('p','',w<6&&nextNo===6?i('折り返し地点が近づいています。','Approaching the halfway checkpoint.'):i('次の週の公開を待っています。','The next published round will appear here.')));
     }else{next.append(el('strong','',i('シーズンファイナル','SEASON FINALE')));}
+    if(s.finalWeek===w)showFinal();
     side.append(next);
     const previous=el('section','ob-live-previous');previous.append(el('small','ob-live-kicker','PREVIOUS'));
     if(w>1){previous.append(safeLink(weekHref(s,w-1),i(`第${fmt(w-1)}週を振り返る`,`Revisit Week ${fmt(w-1)}`)));}else previous.append(safeLink(weekHref(s,0),i('予選を振り返る','Revisit Prelim')));
     side.append(previous);row.append(main,side);dom.append(row);
     try{
       const d=await fetchWeek(s,w);if(token!==sequence)return;
+      if(/\bfinal\b/i.test(String(d?.meta?.week||'')))showFinal();
       const p=snippet(textIntro(d),ja?154:245);
       para.textContent=p||i('今週のひと言はありません。','No This Week commentary available.');
       const status=d?.meta?.status;
       if(status){const facts=el('p','ob-live-story-status');facts.textContent=ja
-        ? `本戦開始時 ${status.initialSeasonPool??'—'}作品 · 現在の対象 ${status.currentLineup??'—'}作品 · 累計除外 ${status.droppedTotal??'—'}作品`
-        : `Opening ${status.initialSeasonPool??'—'} · Current lineup ${status.currentLineup??'—'} · Dropped total ${status.droppedTotal??'—'}`;
+        ? `本戦開始時 ${status.initialSeasonPool??'—'}作品 · ${row.dataset.obFinalStory==='true'?'最終対象':'現在の対象'} ${status.currentLineup??'—'}作品 · 累計除外 ${status.droppedTotal??'—'}作品`
+        : `Opening ${status.initialSeasonPool??'—'} · ${row.dataset.obFinalStory==='true'?'Final lineup':'Current lineup'} ${status.currentLineup??'—'} · Dropped total ${status.droppedTotal??'—'}`;
         main.insertBefore(facts,main.lastElementChild);}
       renderLineupStatus(status);
       try{const prev= w>1 ? await fetchWeek(s,w-1):null;if(token!==sequence)return;

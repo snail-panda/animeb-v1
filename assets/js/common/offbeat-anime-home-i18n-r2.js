@@ -198,7 +198,9 @@
   function apply() {
     const ja = language()==='ja';
     root.lang=ja?'ja':'en';
-    for(const [selector,value,part] of pair) plain(selector,value,part);
+    const final=find('#animeLatest')?.dataset.obFinalRanking==='true';
+    const finalLabels={'.anime09 .n-latest .n-block-top h2':'シーズン最終ランキング','.anime09 .n-rank-quote':'– 今シーズンは<br>どうだった？ –','.anime09 .n-rank-detail h3':'シーズン最終<br>アニメランキング'};
+    for(const [selector,value,part] of pair) plain(selector,final&&finalLabels[selector]?finalLabels[selector]:value,part);
     // Never overwrite or alter the original four approved English paragraphs.
     root.querySelectorAll('.n-journey-content p').forEach((p,i)=>{if(i<jpJourney.length)change(p,jpJourney[i],'html');});
     plain('.anime09 .n-word-sub','シーズン by シーズン ', 'lead');
@@ -245,9 +247,9 @@
       const n=(src.match(/WEEK\s*(\d+)/i)||[])[1]||week, t=timestamp(src);
       return (t||`${year}年${seasons[ss]}`)+` · 第${n}週`;
     });
-    dynamic(find('.anime09 .n-rank-overline'),()=>`${year}年${seasons[ss]} / 週間ランキング`);
+    dynamic(find('.anime09 .n-rank-overline'),()=>`${year}年${seasons[ss]} / ${final?'最終ランキング':'週間ランキング'}`);
     dynamic(find('.anime09 .n-rank-period'),s=>periodJP(s).replace(/\b\/\b/g,' / '));
-    dynamic(find('.anime09 .n-rank-open > span:first-child'),src=>`第${(src.match(/\d+/)||[])[0]||week}週を見る`);
+    dynamic(find('.anime09 .n-rank-open > span:first-child'),src=>final?'最終ランキングを見る':`第${(src.match(/\d+/)||[])[0]||week}週を見る`);
     dynamic(find('.anime09 #animeTier .n-feature-label'),()=>`${year}年${seasons[ss]}・その他の特集`);
     dynamic(find('.anime09 .n-prev-header em'),s=>seasonName(s));
     // The archive is populated asynchronously and can be rebuilt by filters.

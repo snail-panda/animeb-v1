@@ -99,8 +99,9 @@
  }
  function refresh(){
    if(!els.group)return;
-   const newHead=els.lead;newHead.replaceChildren(mk('b','',str('CURRENT ROUND','今週のランキング')),mk('span','',str('/ THE WEEKLY REPORT','/ 週間レポート')));
-   els.deck.textContent=str('The full Top 10, episode scores and reviews, weekly highlights—and much more.','トップ10全作品の評価・レビュー、今週のハイライトなど、さらに詳しい内容を掲載。');
+   const final=$('#animeLatest')?.dataset.obFinalRanking==='true';
+   const newHead=els.lead;newHead.replaceChildren(mk('b','',final?str('SEASON FINALE','シーズンファイナル'):str('CURRENT ROUND','今週のランキング')),mk('span','',final?str('/ THE FINAL REPORT','/ 最終レポート'):str('/ THE WEEKLY REPORT','/ 週間レポート')));
+   els.deck.textContent=final?str('Final standings, overall ratings, and closing reviews for the entire season.','シーズン全体の最終順位、総合評価、最終レビューを掲載。'):str('The full Top 10, episode scores and reviews, weekly highlights—and much more.','トップ10全作品の評価・レビュー、今週のハイライトなど、さらに詳しい内容を掲載。');
    applyEditorial();
  }
  function timelines(){
@@ -134,6 +135,7 @@
      // Existing i18n and live rerendering continue to own all primary content.
      // Only bilingual labels created by this addon are refreshed.
      new MutationObserver(()=>refresh()).observe(root,{attributes:true,attributeFilter:['data-ob-live-lang']});
+     new MutationObserver(()=>refresh()).observe($('#animeLatest'),{attributes:true,attributeFilter:['data-ob-final-ranking']});
      window.addEventListener('storage',e=>{if(e.key==='animeb-weekly-lang')refresh();});
      // Rare timeline rebuild (other archive/season navigation); no reflow loop.
      const host=$('.n-season-dashboard');if(host)new MutationObserver(()=>{if(host.querySelectorAll('.n-weeks>.ob-r29-week').length!==13)timelines();}).observe(host,{childList:true,subtree:true});

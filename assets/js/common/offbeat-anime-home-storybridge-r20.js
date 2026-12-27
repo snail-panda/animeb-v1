@@ -18,7 +18,7 @@
     const prev = story.querySelector('.ob-live-previous');
     const nextLabel = next?.querySelector('.ob-live-kicker');
     const prevLabel = prev?.querySelector('.ob-live-kicker');
-    if (nextLabel) {
+    if (nextLabel && !story.querySelector('[data-ob-final-story="true"]')) {
       const expected = week < 12 ? `NEXT · W${fmt(week+1)}` : 'NEXT';
       if (nextLabel.textContent !== expected) nextLabel.textContent = expected;
     }
