@@ -1,0 +1,39 @@
+/* Compact read-only title ledger; no second time-progress bar. */
+#anime-top .ob-lineup-progress {
+  box-sizing:border-box;grid-column:1/-1;grid-row:2;min-width:0;width:100%;
+  max-width:620px;align-self:center;margin:0;padding:6px 9px 5px;
+  background:#f2f3e7;border-block:1px solid #bcc9b1;color:#294b3b;
+  font:400 12px/1.25 "Barlow Condensed","Abel",sans-serif;
+}
+#anime-top .ob-lineup-progress *{box-sizing:border-box;min-width:0}
+#anime-top .ob-lineup-progress-top,
+#anime-top .ob-lineup-progress-foot{display:flex;align-items:baseline;justify-content:space-between;gap:3px 8px;flex-wrap:wrap}
+#anime-top .ob-lineup-progress-label{font-size:11px;font-weight:600;letter-spacing:.09em;white-space:nowrap}
+#anime-top .ob-lineup-progress-meta{display:flex;flex-wrap:wrap;gap:1px 9px;color:#687966;font-size:11px}
+#anime-top .ob-lineup-progress-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:5px 0 3px}
+#anime-top .ob-lineup-progress-cell{text-align:center;display:flex;flex-direction:column;gap:1px;align-items:center;justify-content:center;border-inline-start:1px solid #d2d9c8;padding:0 2px}
+#anime-top .ob-lineup-progress-cell:first-child{border:0}
+#anime-top .ob-lineup-progress-cell strong{font:600 clamp(22px,2.35vw,26px)/1 "EB Garamond",Georgia,serif;color:inherit;font-variant-numeric:tabular-nums}
+#anime-top .ob-lineup-progress-cell span{font:500 11px/1.2 "Barlow Condensed","Abel","Yu Gothic UI",sans-serif;white-space:normal;overflow-wrap:anywhere;color:inherit}
+#anime-top .ob-lineup-progress-cell.is-completed{color:#52785d}
+#anime-top .ob-lineup-progress-cell.is-ongoing{color:#506d8b}
+#anime-top .ob-lineup-progress-cell.is-dropped{color:#a25750}
+#anime-top .ob-lineup-progress-foot{font-size:10px;color:#687966;letter-spacing:.025em}
+#anime-top .ob-lineup-progress-foot span:last-child{margin-inline-start:auto}
+#anime-top.anime09.ob-live-r12 .n-season-13 .n-season-heading.ob-lineup-progress-ready>.n-season-chooser{grid-column:1/-1!important;grid-row:3!important}
+@media(min-width:1101px){
+  #anime-top .n-season-heading.ob-lineup-progress-ready>.ob-lineup-progress{grid-column:1;grid-row:2}
+  #anime-top.anime09.ob-live-r12 .n-season-13 .n-season-heading.ob-lineup-progress-ready>.n-season-chooser{grid-column:2!important;grid-row:2!important;align-self:center!important}
+}
+@media(max-width:1100px){
+  #anime-top .n-season-heading.ob-lineup-progress-ready>.ob-lineup-progress{max-width:none;margin-top:4px}
+}
+@media(max-width:690px){
+  #anime-top.anime09.ob-live-r12 .n-season-13 .n-season-heading.ob-lineup-progress-ready{row-gap:10px!important}
+  #anime-top .n-season-heading.ob-lineup-progress-ready>.ob-lineup-progress{margin-top:12px;padding:5px 6px 4px}
+  #anime-top .ob-lineup-progress-cell strong{font-size:23px}
+  #anime-top .ob-lineup-progress-cell span{font-size:11px}
+  #anime-top .ob-lineup-progress-meta{font-size:10.5px;gap:2px 6px}
+  #anime-top.anime09.ob-live-r12 .n-season-13 .n-season-heading.ob-lineup-progress-ready>.n-season-chooser{padding-top:3px!important}
+  #anime-top .n-season.ob-final-complete-r2 .ob-final-progress-label-r2{white-space:normal;line-height:1.15;max-width:107px}
+}

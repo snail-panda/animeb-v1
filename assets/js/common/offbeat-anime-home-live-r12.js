@@ -503,10 +503,112 @@
       refreshGenreOptions();update();
     },180);},true);
   }
+  // Compact season ledger; never alter official ranking/weekly JSON.
+  const lineupCount=v=>v!=null&&String(v).trim()!==''&&Number.isSafeInteger(Number(v))&&Number(v)>=0?Number(v):null;
+  const lineupKey=v=>String(v??'').normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
+  const finaleStatus=v=>/^final\s*ep(?:isode)?\.?$/i.test(String(v||'').trim());
+  function lineupProgress(data,final,periods,week){
+    const st=data?.meta?.status;
+    if(!st)return null;
+    const current=lineupCount(st.currentLineup),initial=lineupCount(st.initialSeasonPool),pool=lineupCount(st.seasonPool),dropped=lineupCount(st.droppedTotal),notAired=lineupCount(st.notAiredYet),halted=lineupCount(st.seasonHalted);
+    // Legacy counters are not equivalent to the modern Current Lineup.
+    if(current===null)return null;
+    const refs=reference(data), result={initial,pool,dropped,notAired,halted,lineup:current,completed:null,ongoing:null,final,week,postWeek:null};
+    if(!final){
+      const prior=lineupCount(st.completed);
+      if(prior===null||(!Array.isArray(data?.meta?.weekly_ranking_reference?.entries)&&current>0))return result;
+      const ended=new Set(refs.filter(r=>finaleStatus(r.status)).map(r=>lineupKey(r.kv||r.title)).filter(Boolean)).size;
+      // Normal completed counts are prior to this week; current lineup includes
+      // this week's finales. Cross-check the pool partition before combining.
+      const retained=pool!==null&&dropped!==null&&notAired!==null&&halted!==null?pool-dropped-notAired-halted:null;
+      if(retained===current+prior&&ended<=current){
+        result.lineup=retained;result.completed=prior+ended;result.ongoing=current-ended;
+      }else if(retained===current&&prior+ended<=current){
+        // Some schemas include earlier completions in the lineup.
+        result.completed=prior+ended;result.ongoing=current-result.completed;
+      }else if(prior===0&&ended<=current){
+        result.completed=ended;result.ongoing=current-ended;
+      }
+      return result;
+    }
+    // The Final 'completed' counter is a historical summary, not proof of an
+    // aired finale. Classify the actual ranked entries using explicit status
+    // and season-relative episode counts (including titles absent this week).
+    const ranked=(data.entries||[]).filter(r=>Number.isInteger(r.rank)&&r.rank>0);
+    const unique=new Set(ranked.map(r=>lineupKey(r.title)));
+    if(ranked.length!==current||unique.size!==current||unique.has('')||new Set(ranked.map(r=>r.rank)).size!==current)return result;
+    const finished=new Set(),pending=new Set();
+    for(const e of ranked){
+      const key=lineupKey(e.title), matches=refs.filter(r=>e.kv&&r.kv?e.kv===r.kv:lineupKey(r.title)===key);
+      const status=matches.length===1?matches[0].status:e.status;
+      const isFinal=finaleStatus(status),cont=/^cont(?:inued|inuing)?\.?$/i.test(String(status||'').trim());
+      const seenMatch=String(e.episode??'').match(/^(?:ep\.?\s*)?1\s*[-–—~〜～]\s*(\d+)$/i);
+      const seen=seenMatch?lineupCount(seenMatch[1]):null,total=lineupCount(e.episode_count);
+      const valid=seen!==null&&seen>0&&total!==null&&total>0&&seen<=total;
+      if((isFinal&&valid&&seen<total)||(cont&&valid&&seen===total))continue;
+      if(cont||(valid&&seen<total&&!isFinal))pending.add(key);
+      else if(isFinal||(valid&&seen===total))finished.add(key);
+    }
+    if(periods?.manifest?.officialFinal===week){
+      for(const round of periods.rounds||[]){
+        if(round.phase!=='postseason'||round.week<=week)continue;
+        result.postWeek=Math.max(result.postWeek||0,round.week);
+        for(const row of round.entries||[]){
+          const key=lineupKey(row.title);
+          if(unique.has(key)&&finaleStatus(row.status)){finished.add(key);pending.delete(key);}
+        }
+      }
+      // Only a matching complete-season roster can establish full completion.
+      const finalTitles=periods.complete?.entries;
+      if(!periods.warnings?.length&&periods.manifest.complete&&Array.isArray(finalTitles)&&finalTitles.length===current&&new Set(finalTitles.map(r=>lineupKey(r.title))).size===current&&finalTitles.every(r=>unique.has(lineupKey(r.title)))){
+        for(const key of unique)finished.add(key);
+        pending.clear();
+      }
+    }
+    if(finished.size+pending.size===current){result.completed=finished.size;result.ongoing=pending.size;}
+    return result;
+  }
+  function clearLineupProgress(){
+    const heading=$('.n-season-heading');
+    if(heading){heading.querySelector('#obLineupProgressR1')?.remove();heading.classList.remove('ob-lineup-progress-ready');}
+  }
+  function renderLineupProgress(s,data,final,periods){
+    const heading=$('.n-season-heading');
+    if(!heading)return;
+    const progress=lineupProgress(data,final,periods,s.latest);
+    if(!progress){clearLineupProgress();return;}
+    const {initial,pool,dropped,notAired,halted,lineup,completed,ongoing,postWeek}=progress;
+    let box=heading.querySelector('#obLineupProgressR1');
+    if(!box){box=el('section','ob-lineup-progress');box.id='obLineupProgressR1';heading.append(box);}
+    box.setAttribute('aria-label',i('作品の進捗','Lineup progress'));
+    const top=el('div','ob-lineup-progress-top');
+    const label=el('span','ob-lineup-progress-label',i('作品の進捗','LINEUP PROGRESS'));
+    const meta=el('span','ob-lineup-progress-meta');
+    if(initial!==null)meta.append(el('span','',i('初期候補 '+initial,'Initial pool '+initial)));
+    if(pool!==null&&initial!==null&&pool!==initial)meta.append(el('span','',i('候補総数 '+pool,'Pool '+pool)));
+    if(notAired>0)meta.append(el('span','',i('未放送 '+notAired,'Not yet aired '+notAired)));
+    if(halted>0)meta.append(el('span','',i('中断 '+halted,'Halted '+halted)));
+    top.append(label,meta);
+    const numbers=el('div','ob-lineup-progress-values');
+    const ongoingLabel=final?i('放送継続中','Still Airing'):i('未完了','Ongoing');
+    for(const [style,name,value] of [['lineup',i('評価対象','Lineup'),lineup],['completed',i('完走','Completed'),completed],['ongoing',ongoingLabel,ongoing],['dropped',i('対象外','Dropped'),dropped]]){
+      const cell=el('div','ob-lineup-progress-cell is-'+style);
+      cell.append(el('strong','',value??'—'),el('span','',name));numbers.append(cell);
+    }
+    const foot=el('div','ob-lineup-progress-foot');
+    if(postWeek)foot.append(el('span','',i('ポストシーズン W'+fmt(postWeek),'POSTSEASON W'+fmt(postWeek))));
+    else foot.append(el('span','',i('W'+fmt(s.latest)+' 時点','AS OF W'+fmt(s.latest))));
+    if(completed!==null&&lineup!==null)foot.append(el('span','',i(completed+'/'+lineup+'作品 完走',completed+'/'+lineup+' complete')));
+    else foot.append(el('span','',i('完走数未確認','Completion data unavailable')));
+    box.replaceChildren(top,numbers,foot);
+    heading.classList.add('ob-lineup-progress-ready');
+  }
+
   async function renderStory(s){
     const token=++sequence;const dom=$('#obLiveStoryR1');if(!dom)return;
     const w=s.latest;
     const ja=lang()==='ja';
+    clearLineupProgress();
     dom.replaceChildren();
     if(!w){dom.append(el('p','ob-live-muted',i('本戦の週間ランキングはまだ公開されていません。','The main-season weekly rankings have not yet been published.')));return;}
     const row=el('div','ob-live-editorial-grid');
@@ -540,9 +642,10 @@
     const previous=el('section','ob-live-previous');previous.append(el('small','ob-live-kicker','PREVIOUS'));
     if(w>1){previous.append(safeLink(weekHref(s,w-1),i(`第${fmt(w-1)}週を振り返る`,`Revisit Week ${fmt(w-1)}`)));}else previous.append(safeLink(weekHref(s,0),i('予選を振り返る','Revisit Prelim')));
     side.append(previous);row.append(main,side);dom.append(row);
-    let explicitlyContinuing=false;
+    let explicitlyContinuing=false,progressData=null;
     try{
       const d=await fetchWeek(s,w);if(token!==sequence)return;
+      progressData=d;
       explicitlyContinuing=reference(d).some(r=>/^cont\.?$/i.test(String(r.status||'').trim()));
       if(/\bfinal\b/i.test(String(d?.meta?.week||'')))showFinal();
       const p=snippet(textIntro(d),ja?154:245);
@@ -553,6 +656,7 @@
         : `Opening ${status.initialSeasonPool??'—'} · ${row.dataset.obFinalStory==='true'?'Final lineup':'Current lineup'} ${status.currentLineup??'—'} · Dropped total ${status.droppedTotal??'—'}`;
         main.insertBefore(facts,main.lastElementChild);}
       renderLineupStatus(status);
+      if(row.dataset.obFinalStory!=='true')renderLineupProgress(s,d,false,null);
       try{const prev= w>1 ? await fetchWeek(s,w-1):null;if(token!==sequence)return;
         if(prev){const lead=reference(prev)[0];if(lead){const text=el('p','ob-live-previous-winner',i('前週の首位：','Previous leader: ')+titleOf(lead));previous.append(text);}}
       }catch(_){}
@@ -561,6 +665,7 @@
     if(row.dataset.obFinalStory==='true'){
       const periods=await window.OFFBEAT_LINEUP_DATA_R52?.optionalPeriods?.({baseUrl:base,year:s.year,season:s.season});
       if(token!==sequence)return;
+      renderLineupProgress(s,progressData,true,periods);
       const rounds=periods?.rounds.filter(r=>r.phase==='postseason')||[];
       if(periods?.manifest.officialFinal===w&&rounds.length){
         const last=rounds.reduce((a,b)=>a.week>b.week?a:b);

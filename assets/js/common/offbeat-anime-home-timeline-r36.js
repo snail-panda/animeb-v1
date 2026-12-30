@@ -75,7 +75,7 @@
     let label=$('.ob-final-progress-label-r2');
     if(complete&&original){
       if(!label){label=document.createElement('span');label.className='ob-final-progress-label-r2';original.after(label);}
-      setText(label,language()==='ja'?'\u30b7\u30fc\u30ba\u30f3\u5b8c\u4e86':'SEASON COMPLETE');
+      setText(label,language()==='ja'?'公式ランキング終了':'OFFICIAL RANKING COMPLETE');
     }else if(label){label.remove();}
     const lockup=$('.ob-live-sow-strip .ob-sow-lockup-r26');
     let stamp=$('.ob-final-round-stamp-r2');
