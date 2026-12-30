@@ -81,9 +81,10 @@
     "Fall": {
       "weeks": [
         "Week 01",
-        "Week 06"
+        "Week 06",
+        "Week 12"
       ],
-      "final": null
+      "final": "Week 12"
     }
   }
 }

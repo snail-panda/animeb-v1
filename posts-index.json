@@ -1,8 +1,164 @@
 {
   "schemaVersion": 1,
   "format": "OFFBEAT Post Index",
-  "updatedAt": "2026-12-27T09:27:46.296Z",
+  "updatedAt": "2026-12-30T04:38:52.534Z",
   "posts": [
+    {
+      "id": "post:features/recommend/2026/fall/week12/index.html",
+      "category": "ANIME",
+      "type": "recommendation",
+      "year": 2026,
+      "season": "fall",
+      "week": "12",
+      "url": "features/recommend/2026/fall/week12/index.html",
+      "status": "published",
+      "published": {
+        "iso": "2026-12-29",
+        "display": "December 29, 2026"
+      },
+      "period": {
+        "display": ""
+      },
+      "topN": null,
+      "stage": "final",
+      "title": {
+        "display": "2026 FALL – End-of-Season Recommendations & Enjoyment Ranking!",
+        "html": "2026 <span class=\"title-season fall\">FALL</span> – <span class=\"title-final\">End-of-Season</span> <span class=\"title-recommendation\">Recommendations</span> &amp; <span class=\"title-enjoyment\">Enjoyment</span> Ranking!",
+        "en": "2026 FALL – End-of-Season Recommendations & Enjoyment Ranking!",
+        "ja": "2026年秋 – End-of-Season Recommendations & 満足度ランキング!"
+      },
+      "intro": {
+        "en": "With Fall 2026 now effectively behind us, it's time to look back on what was, quite frankly, one of the weakest anime seasons in recent memory. Even before the season began, expectations were remarkably low, and I shared that sentiment. Despite a handful of reliable sequels and potentially promising titles, my overall impression remained largely unchanged from the premiere weeks through the midpoint and all the way to the finale.\n\nOf course, credit should go to the few standout titles that managed to breathe some life into an otherwise underwhelming season. Still, putting together my 12 End-of-Season recommendations was anything but easy.\n\nAs for the “Enjoyment Ranking,” let's just say that enjoyment took on a rather different meaning this season. While a select few titles were genuinely enjoyable, others—scattered throughout the middle and lower tiers—provided entertainment for entirely different, and often unintended, reasons.\n\nSo here it is: my Final Tier List for Fall 2026, along with some hard-earned recommendations and a somewhat unconventional Enjoyment Ranking. With Winter 2027 just around the corner, let's hope the next season gives us a little more to celebrate.",
+        "ja": "2026年秋アニメも事実上その幕を閉じた今、率直に言って、近年まれに見る低調なシーズンを振り返る時が来てしまいました。放送開始前から世間の期待値は驚くほど低く、私自身もまったく同じ気持ちで、あまり使うのは本意ではない言葉ですが、”大凶作”、いや、”絶滅2分前”とでもいうしかないといったクールでした。安定感のある続編や期待を寄せられる作品がいくつかはありはしたものの、シーズン序盤から中盤、そして最後に至るまで、全体的な印象が大きく変わることはありませんでした。\n\nもちろん、そんな低調なシーズンに少しでも活気をもたらしてくれた、数少ない奮闘作品には敬意を表したいところです。それでも、最終的におすすめの12作品を絞り出すのは、決して容易なことではありませんでした。本当に絞って絞って、絞り粕を寄せ集めたかのようなものも混ざっているかも知れません。\n\nそして「Enjoyment Ranking」に関しては、今期は「楽しむ」という言葉が少々異なる意味合いを持っていたとだけ言っておきましょう。ある意味狂気的な楽しみかと・・・。心から楽しめた作品は限られていた一方、中位から下位にかけては、まったく別の、頭をまっさらに、真っ白にすることで楽しむことができた作品もちらほら見受けられました。それでも無理な作品もあったことは言わずもがな。\n\nそんなわけで、2026年秋アニメの最終ティアリスト、苦心の末に絞り出したおすすめ作品、そしていつもとはひと味違ったEnjoyment Rankingをお届けします。2027年冬アニメの開幕も目前に迫っていますが、次のシーズンにはもう少し喜ばしい話題が多いことを願いたいですね。",
+        "html": "With Fall 2026 now effectively behind us, it&#39;s time to look back on what was, quite frankly, one of the weakest anime seasons in recent memory. Even before the season began, expectations were remarkably low, and I shared that sentiment. Despite a handful of reliable sequels and potentially promising titles, my overall impression remained largely unchanged from the premiere weeks through the midpoint and all the way to the finale.<br><br>Of course, credit should go to the few standout titles that managed to breathe some life into an otherwise underwhelming season. Still, putting together my 12 End-of-Season recommendations was anything but easy.<br><br>As for the “Enjoyment Ranking,” let&#39;s just say that enjoyment took on a rather different meaning this season. While a select few titles were genuinely enjoyable, others—scattered throughout the middle and lower tiers—provided entertainment for entirely different, and often unintended, reasons.<br><br>So here it is: my Final Tier List for Fall 2026, along with some hard-earned recommendations and a somewhat unconventional Enjoyment Ranking. With Winter 2027 just around the corner, let&#39;s hope the next season gives us a little more to celebrate."
+      },
+      "image": {
+        "src": "images/key-visuals/2026/fall/lilly.webp",
+        "alt": "2026 fall anime recommendations thumbnail",
+        "wrapperClass": "post-image-mumu",
+        "wrapperStyle": ""
+      },
+      "labels": [
+        {
+          "text": "Ranking",
+          "className": "tag-label tag-ranking"
+        },
+        {
+          "text": "Featured",
+          "className": "tag-label tag-featured"
+        }
+      ],
+      "tags": [
+        "2026",
+        "fall",
+        "week12",
+        "final",
+        "anime",
+        "review",
+        "recommendation",
+        "enjoyment-ranking",
+        "recommend",
+        "osusume",
+        "victoria",
+        "mushoku",
+        "dara-san",
+        "polar-opposite",
+        "you and I",
+        "draw",
+        "kaikigumi",
+        "jaadugar",
+        "chainsmoking",
+        "supermarket",
+        "overshadowed",
+        "level 999",
+        "villager",
+        "dancing",
+        "bumpkin",
+        "tanya",
+        "rich girl",
+        "oh boy",
+        "love unseen",
+        "clear night sky",
+        "ghost",
+        "jan",
+        "iron",
+        "re:zero",
+        "tensei",
+        "caramelise",
+        "bookworm",
+        "ascendance",
+        "lara",
+        "livid",
+        "saintess",
+        "cat"
+      ],
+      "tagsRaw": "2026,fall,week12,final,anime,review,recommendation,enjoyment-ranking,recommend,osusume,victoria,mushoku,dara-san,polar-opposite,you and I,draw,kaikigumi,jaadugar,chainsmoking,supermarket,overshadowed,level 999,villager,dancing,bumpkin,tanya,rich girl,oh boy,love unseen,clear night sky,ghost,jan,iron,re:zero,tensei,caramelise,bookworm,ascendance,lara,livid,saintess,cat",
+      "originalCardHtml": "<div class=\"post-card\" data-tags=\"2026,fall,week12,final,anime,review,recommendation,enjoyment-ranking,recommend,osusume,victoria,mushoku,dara-san,polar-opposite,you and I,draw,kaikigumi,jaadugar,chainsmoking,supermarket,overshadowed,level 999,villager,dancing,bumpkin,tanya,rich girl,oh boy,love unseen,clear night sky,ghost,jan,iron,re:zero,tensei,caramelise,bookworm,ascendance,lara,livid,saintess,cat\">\n  <div class=\"post-image-mumu\"><a href=\"features/recommend/2026/fall/week12/index.html\"><img src=\"images/key-visuals/2026/fall/lilly.webp\" alt=\"2026 fall anime recommendations thumbnail\"></a></div>\n  <div class=\"post-details\"><div class=\"tag-container\"><span class=\"tag-label tag-ranking\">Ranking</span><span class=\"tag-label tag-featured\">Featured</span></div><h3 class=\"post-title\">2026 <span class=\"title-season fall\">FALL</span> – <span class=\"title-final\">End-of-Season</span> <span class=\"title-recommendation\">Recommendations</span> &amp; <span class=\"title-enjoyment\">Enjoyment</span> Ranking!</h3><p class=\"post-date\">December 29, 2026</p><p class=\"post-excerpt\">With Fall 2026 now effectively behind us, it&#39;s time to look back on what was, quite frankly, one of the weakest anime seasons in recent memory. Even before the season began, expectations were remarkably low, and I shared that sentiment. Despite a handful of reliable sequels and potentially promising titles, my overall impression remained largely unchanged from the premiere weeks through the midpoint and all the way to the finale.<br><br>Of course, credit should go to the few standout titles that managed to breathe some life into an otherwise underwhelming season. Still, putting together my 12 End-of-Season recommendations was anything but easy.<br><br>As for the “Enjoyment Ranking,” let&#39;s just say that enjoyment took on a rather different meaning this season. While a select few titles were genuinely enjoyable, others—scattered throughout the middle and lower tiers—provided entertainment for entirely different, and often unintended, reasons.<br><br>So here it is: my Final Tier List for Fall 2026, along with some hard-earned recommendations and a somewhat unconventional Enjoyment Ranking. With Winter 2027 just around the corner, let&#39;s hope the next season gives us a little more to celebrate.</p><a href=\"features/recommend/2026/fall/week12/index.html\" class=\"read-more\">Read More →</a></div>\n</div>",
+      "source": {
+        "kind": "recommend-studio"
+      }
+    },
+    {
+      "id": "post:tierlist/2026/fall/week12/tierlist.html",
+      "category": "ANIME",
+      "type": "tier",
+      "year": 2026,
+      "season": "fall",
+      "week": "12",
+      "url": "tierlist/2026/fall/week12/tierlist.html",
+      "status": "published",
+      "published": {
+        "iso": "2026-12-29",
+        "display": "December 29, 2026"
+      },
+      "period": {
+        "display": ""
+      },
+      "topN": null,
+      "stage": "final",
+      "title": {
+        "display": "2026 FALL – Season-Final Tier List: Fall 2026 Anime",
+        "html": "2026 <span class=\"title-season fall\">FALL</span> – <span class=\"title-final\">Season-Final</span> Tier List: Fall 2026 Anime",
+        "en": "2026 FALL – Season-Final Tier List: Fall 2026 Anime",
+        "ja": "2026年秋アニメ – 最終ティアリスト"
+      },
+      "intro": {
+        "en": "The season-final tier list for the Fall 2026 anime season, as of Week 12.",
+        "ja": "2026年秋アニメの第12週時点での最終ティアリストを掲載。",
+        "html": "The season-final tier list for the Fall 2026 anime season, as of Week 12."
+      },
+      "image": {
+        "src": "images/tier-lists/2026/fall/week12/tierlist-2026-fall-week12.png",
+        "alt": "2026 Fall Anime Tier List Thumbnail",
+        "wrapperClass": "post-image-mumu",
+        "wrapperStyle": ""
+      },
+      "labels": [
+        {
+          "text": "Ranking",
+          "className": "tag-label tag-ranking"
+        },
+        {
+          "text": "Misc",
+          "className": "tag-label tag-misc"
+        }
+      ],
+      "tags": [
+        "2026",
+        "fall",
+        "week12",
+        "final",
+        "anime",
+        "review",
+        "ranking",
+        "tierlist"
+      ],
+      "tagsRaw": "2026,fall,week12,final,anime,review,ranking,tierlist",
+      "source": {
+        "kind": "tier-studio"
+      },
+      "originalCardHtml": "<div class=\"post-card\" data-tags=\"2026,fall,week12,final,anime,review,ranking,tierlist\"><div class=\"post-image-mumu\"><a href=\"tierlist/2026/fall/week12/tierlist.html\"><img src=\"images/tier-lists/2026/fall/week12/tierlist-2026-fall-week12.png\" alt=\"2026 Fall Anime Tier List Thumbnail\"></a></div><div class=\"post-details\"><div class=\"tag-container\"><span class=\"tag-label tag-ranking\">Ranking</span><span class=\"tag-label tag-misc\">Misc</span></div><h3 class=\"post-title\">2026 <span class=\"title-season fall\">FALL</span> – <span class=\"title-final\">Season-Final</span> Tier List: Fall 2026 Anime</h3><p class=\"post-date\">December 29, 2026</p><p class=\"post-excerpt\">The season-final tier list for the Fall 2026 anime season, as of Week 12.</p><a href=\"tierlist/2026/fall/week12/tierlist.html\" class=\"read-more\">Read More →</a></div></div>"
+    },
     {
       "id": "post:ranking/2026/fall/week12/index.html",
       "category": "ANIME",
