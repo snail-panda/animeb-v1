@@ -152,7 +152,7 @@ function mountInteractiveTierBoard(data, year, season) {
       let weekly={},expected=[];
       try{const index=await readJSON('weekly-rankings.json');const list=index?.[year]?.[season[0].toUpperCase()+season.slice(1)]?.weeks||[];expected=[...new Set(list.map(x=>Number(String(x).match(/\d{1,2}/)?.[0])).filter(w=>Number.isInteger(w)&&w>=1&&w<=weekNumber))].sort((a,b)=>a-b);}catch(_){}
       let engine=window.OFFBEAT_LINEUP_DATA_R52;
-      if(!engine){try{await new Promise((resolve,reject)=>{const script=el('script');script.src=root+'assets/js/common/offbeat-lineup-data-r52.js?v=20261220-extrema';script.onload=resolve;script.onerror=reject;document.head.append(script);});engine=window.OFFBEAT_LINEUP_DATA_R52;}catch(_){}}
+      if(!engine){try{await new Promise((resolve,reject)=>{const script=el('script');script.src=root+'assets/js/common/offbeat-lineup-data-r52.js?v=20261230-periods-r1';script.onload=resolve;script.onerror=reject;document.head.append(script);});engine=window.OFFBEAT_LINEUP_DATA_R52;}catch(_){}}
       if(engine&&expected.length){await Promise.all(expected.map(async w=>{try{weekly[w]=await readJSON(engine.pathFor(year,season,w));}catch(_){}}));}
       const infos=(master?.entries||master?.items||[]).map(x=>x.info||x);
       // Reuse the Anime Home engine, with the broader Tier List catalog. Only
@@ -162,7 +162,8 @@ function mountInteractiveTierBoard(data, year, season) {
         const unique=new Map(),duplicates=new Set();for(const row of rows)for(const e of row.entries){const kv=String(e.imageId||'');if(!kv)continue;if(unique.has(kv))duplicates.add(kv);else unique.set(kv,{kv,title:e.title,jpTitle:e.jpTitle||''});}for(const kv of duplicates)unique.delete(kv);
         compiled=engine.compileSeason({seasonYear:Number(year),season,items:[...unique.values()]},weekly);
       }catch(e){console.warn('Tier performance unavailable',e);}}
-      return {infos,compiled,engine,weekly,expected};
+      const periods=await engine?.optionalPeriods?.({baseUrl:new URL(root,document.baseURI),year,season});
+      return {infos,compiled,engine,weekly,expected,periods};
     })();return detailDataPromise;
   }
   // Weekly drop decisions are independent of editorial tier placement. Only
@@ -328,6 +329,7 @@ function mountInteractiveTierBoard(data, year, season) {
     if(!d.compiled||d.expected.some(w=>!d.compiled.weeks.includes(w)))perf.append(el('p','live-tier-detail-note',tl('Some weekly data may be unavailable; no missing ratings are treated as zero.','一部の週間データを取得できていない可能性があります。欠損評価は0点として扱いません。')));
     if(d.compiled?.weeks.includes(weekNumber)){const link=el('a','live-tier-detail-ranking',tl(`View Week ${weekText(weekNumber)} Weekly Ranking`,`第${weekText(weekNumber)}週 ウィークリーランキングを見る`));link.href=root+`ranking/${year}/${season}/week${weekText(weekNumber)}/index.html`;perf.append(link);}
     detailBody.append(perf);
+    d.engine?.renderPeriodDetails?.(detailBody,d.periods,entry,weekNumber,tl('en','ja')==='ja');
   }
   function showPoster(entry,tier,card){
     clearActive();active=card;active?.classList.add('is-selected');

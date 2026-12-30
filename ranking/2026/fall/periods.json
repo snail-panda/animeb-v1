@@ -1,0 +1,12 @@
+{
+  "schema": "offbeat-periods-v1",
+  "season": "2026 Fall",
+  "preseason": [
+    0
+  ],
+  "postseason": [
+    13
+  ],
+  "complete": true,
+  "officialFinal": 12
+}

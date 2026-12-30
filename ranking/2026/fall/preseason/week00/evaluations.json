@@ -1,0 +1,112 @@
+{
+  "schema": "offbeat-episode-evaluations-v1",
+  "season": "2026 Fall",
+  "phase": "preseason",
+  "week": 0,
+  "entries": [
+    {
+      "title": "Even the Student Council Has Its Holes!",
+      "episode": "ep.1",
+      "wrp_score": 9.35,
+      "score": 9,
+      "cae": 7.8,
+      "status": "New"
+    },
+    {
+      "title": "The Ramparts of Ice Season 2",
+      "episode": "ep.1",
+      "wrp_score": 9.2,
+      "score": 9,
+      "cae": 8.4,
+      "status": "New"
+    },
+    {
+      "title": "The Apothecary Diaries Season 3",
+      "episode": "ep.49",
+      "wrp_score": 9,
+      "score": 9,
+      "cae": 8.4,
+      "status": "New"
+    },
+    {
+      "title": "The Seven Knights of the Marronnier Kingdom",
+      "episode": "ep.1",
+      "wrp_score": 8.9,
+      "score": 8,
+      "cae": 8.2,
+      "status": "New"
+    },
+    {
+      "title": "Romelia War Chronicle",
+      "episode": "ep.1",
+      "wrp_score": 8.45,
+      "score": 8,
+      "cae": 7.4,
+      "status": "New"
+    },
+    {
+      "title": "FX Fighter Kurumi-chan",
+      "episode": "ep.1",
+      "wrp_score": 7.6,
+      "score": 7,
+      "cae": 6.5,
+      "status": "New"
+    },
+    {
+      "title": "Aoki Denshou Welsh & Shedar",
+      "episode": "ep.1",
+      "wrp_score": 7.55,
+      "score": 7,
+      "cae": 6.75,
+      "status": "New"
+    },
+    {
+      "title": "Tokyo Revengers: War of the Three Titan Arc",
+      "episode": "ep.1",
+      "wrp_score": 7.5,
+      "score": 7,
+      "cae": 7.1,
+      "status": "New"
+    },
+    {
+      "title": "So What's Wrong with Getting Reborn as a Goblin?",
+      "episode": "ep.1",
+      "wrp_score": 7.45,
+      "score": 7,
+      "cae": 6.65,
+      "status": "New"
+    },
+    {
+      "title": "Vertex Force",
+      "episode": "ep.1",
+      "wrp_score": 7.3,
+      "score": 7,
+      "cae": 6.7,
+      "status": "New"
+    },
+    {
+      "title": "A Tale of the Secret Saint",
+      "episode": "ep.1",
+      "wrp_score": 6.55,
+      "score": 6,
+      "cae": 6.4,
+      "status": "New"
+    },
+    {
+      "title": "#I'm Looking For a Zombie",
+      "episode": "ep.1",
+      "wrp_score": 6.35,
+      "score": 6,
+      "cae": 6.3,
+      "status": "New"
+    },
+    {
+      "title": "Magic Repo Man: Dumped by My Party, I'll Cash In With a Cute Support Fairy to Become the Strongest!",
+      "episode": "ep.1",
+      "wrp_score": 6.25,
+      "score": 6,
+      "cae": 6.2,
+      "status": "New"
+    }
+  ]
+}

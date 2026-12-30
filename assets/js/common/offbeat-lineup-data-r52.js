@@ -104,8 +104,55 @@ async function loadPublishedSeason({baseUrl=document.baseURI,masterUrl=null,year
  const load=await Promise.all(numbers.map(async week=>{try{return [week,await fetchJSON(pathFor(year,season,week)),null];}catch(error){return [week,null,String(error)];}}));
  const missing=load.filter(([,v])=>!v).map(([week,,why])=>`Week ${week}: ${why}`);
  const compiled=compileSeason(master,Object.fromEntries(load.filter(([,v])=>v).map(([w,v])=>[w,v])));
- return {...compiled,warnings:[...compiled.warnings,...missing],missingWeeks:missing};
+ const periods=await optionalPeriods({baseUrl,year,season,fetchImpl});
+ return {...compiled,periods,warnings:[...compiled.warnings,...missing],missingWeeks:missing};
 }
+// Optional actual episode records outside the official weekly ranking.
+const periodSchema='offbeat-periods-v1';
+function seasonPath(year,season){return 'ranking/'+year+'/'+String(season).toLowerCase()+'/';}
+async function loadPeriods({baseUrl=document.baseURI,year,season,fetchImpl=fetch}={}){
+ const dir=seasonPath(year,season),label=year+' '+String(season).toLowerCase();
+ const read=async path=>{const r=await fetchImpl(new URL(dir+path,baseUrl),{cache:'no-store'});if(r.status===404)return null;if(!r.ok)throw Error('HTTP '+r.status+' '+path);return r.json();};
+ const m=await read('periods.json');if(!m)return null;
+ if(m.schema!==periodSchema||key(m.season)!==key(label)||!Number.isInteger(m.officialFinal)||m.officialFinal<1||!['preseason','postseason'].every(p=>Array.isArray(m[p])&&new Set(m[p]).size===m[p].length&&m[p].every(w=>Number.isInteger(w)&&w>=0&&w<=99&&(p!=='postseason'||w>m.officialFinal))))throw Error('Invalid season periods manifest');
+ const rounds=[],warnings=[];
+ for(const phase of ['preseason','postseason']){
+   const loaded=await Promise.all(m[phase].map(async week=>{try{
+     const w=String(week).padStart(2,'0'),d=await read(phase+'/week'+w+'/evaluations.json');
+     if(d?.schema!=='offbeat-episode-evaluations-v1'||key(d.season)!==key(label)||d.phase!==phase||d.week!==week||!Array.isArray(d.entries)||!d.entries.length)throw Error('Invalid evaluation file');
+     const ids=new Set();for(const r of d.entries){const id=key(r.title)+'|'+r.episode;if(!r.title||!/^ep\.\d+$/.test(r.episode)||!Number.isFinite(r.wrp_score)||r.wrp_score<0||r.wrp_score>11||!Number.isFinite(r.score)||!Number.isFinite(r.cae)||ids.has(id))throw Error('Invalid or duplicate evaluation: '+r.title);ids.add(id);}
+     return d;
+   }catch(e){warnings.push(phase+' W'+week+': '+e.message);return null;}}));
+   rounds.push(...loaded.filter(Boolean));
+ }
+ let complete=null;
+ if(m.complete){try{const d=await read('postseason/season-complete.json');if(d?.schema!=='offbeat-complete-season-v1'||key(d.season)!==key(label)||!Array.isArray(d.entries)||!d.entries.length||d.entries.some((r,i)=>r.rank!==i+1||!r.title||!Number.isFinite(r.wrp_score))||new Set(d.entries.map(r=>key(r.title))).size!==d.entries.length)throw Error('Invalid complete season file');complete=d;}catch(e){warnings.push(e.message);}}
+ return {manifest:m,rounds,complete,warnings};
+}
+function periodByTitle(periods,identity,throughWeek=Infinity){
+ const match=r=>[identity?.title,identity?.jpTitle].some(t=>t&&key(t)===key(r.title));
+ if(!periods||!identity)return {episodes:[],complete:null};
+ const latestAllowed=throughWeek>=periods.manifest.officialFinal;
+ const episodes=periods.rounds.filter(d=>d.phase==='preseason'?d.week<=throughWeek:latestAllowed).flatMap(d=>d.entries.filter(match).map(r=>({...r,phase:d.phase,week:d.week}))).sort((a,b)=>a.week-b.week);
+ const completion=latestAllowed?periods.complete?.entries.filter(match)||[]:[];
+ return {episodes,complete:completion.length===1?completion[0]:null};
+}
+function renderPeriodDetails(host,periods,identity,throughWeek,ja=false){
+ const {episodes,complete}=periodByTitle(periods,identity,throughWeek);
+ if(!episodes.length&&!complete)return;
+ const t=(en,jp)=>ja?jp:en;
+ const elem=(tag,txt)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=String(txt);return e;};
+ const section=elem('section');section.className='ob-periods-detail';section.style.cssText='margin-top:16px;padding:12px 0;border-top:1px solid currentColor;font-size:.92em;line-height:1.5;overflow-wrap:anywhere;';
+ section.append(elem('h4',t('Episode evaluations outside the official ranking','公式ランキング期間外の各話評価')));
+ if(episodes.length)section.append(elem('p',t('Preseason and postseason scores do not count toward official weekly rankings or their statistics.','プレ・ポストシーズンの評価は公式週間順位やその集計に含まれません。')));
+ const review=(parent,row)=>{const txt=(ja?row.review?.ja:row.review?.en)||'';if(!txt)return;const d=elem('details');d.append(elem('summary',t('Review','レビュー')));const p=elem('p',txt);p.style.whiteSpace='pre-wrap';d.append(p);parent.append(d);};
+ const breakdown=(parent,row,labels)=>{if(!row.breakdown)return;const d=elem('details');d.append(elem('summary',t('Score breakdown','評価の内訳')));const dl=elem('dl');for(const [k,v] of Object.entries(row.breakdown)){const term=elem('dt',labels[k]||k);term.style.display='inline';const val=elem('dd',v);val.style.cssText='display:inline;margin:0 14px 0 4px;font-weight:600';dl.append(term,val);}d.append(dl);if(row.breakdown_discrepancy)d.append(elem('p',t('Source total differs from the sum of the components. Published source values are preserved.','元データの合計と内訳の和に差があります。元の値を保持しています。')));parent.append(d);};
+ for(const r of episodes){const box=elem('div');box.style.cssText='margin:10px 0';box.append(elem('strong',(r.phase==='preseason'?t('Preseason','プレシーズン'):t('Postseason','ポストシーズン'))+' · W'+String(r.week).padStart(2,'0')+' · '+r.episode+(r.status==='Final Ep.'?' · '+t('Final episode','最終話'):'')),elem('div','WRP '+r.wrp_score.toFixed(2)+' · '+t('Score','評価')+' '+r.score+' · CAE '+r.cae));breakdown(box,r,{base_score:t('Base','基礎点'),animation:t('Animation','作画'),script:t('Script','脚本'),direction:t('Direction','演出'),charm:t('Charm','魅力'),overall:t('Overall','総合')});review(box,r);section.append(box);}
+ if(complete){const box=elem('div');box.style.cssText='border-top:1px solid currentColor;padding-top:10px;margin-top:12px';box.append(elem('h4',t('Complete Season Results','全話視聴完了後の集計')),elem('p',t('Separate from the official Final Ranking.','公式最終ランキングとは別の集計です。')),elem('strong','#'+complete.rank+' · WRP '+complete.wrp_score.toFixed(2)+' · '+t('Episodes','話数')+' '+complete.episode),elem('p',t('Score','評価')+' '+complete.score+' · '+t('Overall rating','総合評価')+' '+complete.overall_rating));breakdown(box,complete,{op:'OP',ed:'ED',acting:t('Acting','演技'),sound:t('Sound','音響'),'consistency/impact':t('Consistency / impact','一貫性・インパクト'),overall:t('Overall','総合'),total:t('Total','合計')});section.append(box);}
+ host.append(section);
+}
+async function optionalPeriods(params){try{return await loadPeriods(params);}catch(e){console.warn('OFFBEAT: period data unavailable',e);return null;}}
+
 // Main-season weekly WRP only; no PRELIM, no zero for absent weeks.
 const groups=['leading','contenders','chasing','struggling','lower','unrated','dropped','halted'];
 const tags=['in-form','rising','cooling','consistent','volatile','breakthrough','winner'];
@@ -154,5 +201,5 @@ function analyze(history,week){
  if(wins)features.push('winner');
  return {records,rated,n,mean,recent,previous,change,sd,wins,top3,best:n?Math.min(...ranked):null,group,scoreGroup,features,current,comparison};
 }
-global.OFFBEAT_LINEUP_DATA_R52=Object.freeze({compileSeason,loadPublishedSeason,pathFor,analyze,extremes,extremeClass,groups,tags});
+global.OFFBEAT_LINEUP_DATA_R52=Object.freeze({compileSeason,loadPublishedSeason,pathFor,analyze,extremes,extremeClass,groups,tags,loadPeriods,optionalPeriods,periodByTitle,renderPeriodDetails});
 })(window);

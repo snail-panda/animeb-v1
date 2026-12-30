@@ -68,7 +68,7 @@
       (async()=>{
         if (window.OFFBEAT_LINEUP_DATA_R52) return window.OFFBEAT_LINEUP_DATA_R52;
         await new Promise((resolve,reject) => {
-          const s = create('script');s.src=`${root}assets/js/common/offbeat-lineup-data-r52.js?v=20261220-extrema`;
+          const s = create('script');s.src=`${root}assets/js/common/offbeat-lineup-data-r52.js?v=20261230-periods-r1`;
           s.onload=resolve;s.onerror=()=>reject(new Error('Season performance data engine could not load'));
           document.head.append(s);
         });
@@ -94,7 +94,8 @@
     }));
     const available = Object.fromEntries(fetched.filter(([,data])=>data&&Array.isArray(data.entries)));
     const compiled = engine.compileSeason({seasonYear:Number(year),season,items:[...unique.values()]},available);
-    return {rec,enjoyment,editions,compiled,engine,missing:fetched.filter(([,v])=>!v).map(([w])=>w)};
+    const periods=await engine.optionalPeriods?.({baseUrl:new URL(root,document.baseURI),year,season});
+    return {rec,enjoyment,editions,compiled,engine,periods,missing:fetched.filter(([,v])=>!v).map(([w])=>w)};
   }
   const getData = () => dataPromise ||= loadSeason().catch(err => {dataPromise=null;throw err;});
 
@@ -243,7 +244,7 @@
       for(const chart of [svgChart(records,'wrp_score',t('Weekly WRP','週間WRP'),false),svgChart(records,'rank',t('Weekly rank','週間順位'),true)]) if(chart)charts.append(chart);
       if(charts.childElementCount)perf.append(charts);
     }
-    if(!records.length){perf.append(create('p','ob-rp-muted',t('No verified weekly ranking data available.','確認済みの週間ランキングデータがありません。')));return;}
+    if(!records.length){perf.append(create('p','ob-rp-muted',t('No verified weekly ranking data available.','確認済みの週間ランキングデータがありません。')));data.engine.renderPeriodDetails?.(content,data.periods,entry,lastWeek,t('en','ja')==='ja');return;}
     const table=create('table','ob-rp-table');
     const thead=create('thead'),hrow=create('tr');
     for(const label of [t('Week','週'),t('Rank / field','順位 / 評価数'),'WRP',t('Status','状態')]){const th=create('th','',label);th.scope='col';hrow.append(th);}thead.append(hrow);table.append(thead);
@@ -261,6 +262,7 @@
     table.append(tbody);const tableWrap=create('div','ob-rp-table-wrap');tableWrap.append(table);perf.append(tableWrap);
     perf.append(create('p','ob-rp-muted',t('Select a week to open its Weekly Ranking and reviews. Missing results are not treated as zero.','週を選ぶと、その週のランキングとレビューに移動します。未評価は0点として扱いません。')));
     if(data.missing.length)perf.append(create('p','ob-rp-muted',t('Some weekly files could not be loaded.','一部の週間ファイルを読み込めませんでした。')));
+    data.engine.renderPeriodDetails?.(content,data.periods,entry,lastWeek,t('en','ja')==='ja');
   }
 
   async function open(card,img) {

@@ -1,0 +1,88 @@
+{
+  "schema": "offbeat-episode-evaluations-v1",
+  "season": "2026 Fall",
+  "phase": "postseason",
+  "week": 13,
+  "entries": [
+    {
+      "title": "Hotel Inhumans Season 2",
+      "episode": "ep.13",
+      "wrp_score": 9.4,
+      "score": 9,
+      "cae": 8.1,
+      "status": "Final Ep.",
+      "review": {
+        "en": "Episode #13 (request #26): Birthday Song 4\n\"These past four episodes have been devoted to exploring how Ikuro came to work at Hotel Inhumans. There were moments when I wondered if the pacing was a little too slow, but that very unhurried approach made everything feel more real and allowed the emotional weight of the story to build gradually. I particularly appreciated how the relationship between Ikuro and the woman who raised him—the enemy of his biological parents—shaped who he was, and how, upon coming to terms with that past, he made a conscious decision to move forward. It also came across beautifully that he was saying goodbye not only to his former name but also to his former self and his friend.\n\nLooking back, I think the overarching theme of this season was Ikuro himself and his evolving relationship with Sara and Hotel Inhumans. From early on, Ikuro was involved in the stories through the piano. There were stories about mothers and women who could not become mothers saving lives, a farewell to a sister, and, just before this final arc, a story in which Sara saved a father in a case involving a baby, echoing Ikuro’s own experience. Even those connections seem to have been carefully planned. The overall narrative structure and composition were simply remarkable.\n\nAnd perhaps the title Birthday Song itself carries a deeper meaning. Discovering the true identity of his mother also meant discovering who he really was. By accepting that truth, he was able to be born anew. Perhaps it was a birthday song celebrating the beginning of his new life, while simultaneously bidding farewell to his past.\n\nWow… absolutely wonderful. This season of Hotel Inhumans was genuinely outstanding. Personally, the story about the single mother who worked at a hospital remains the highlight of the season, but I thoroughly enjoyed this series from beginning to end.\n\nTo everyone involved in the production, congratulations on a job extremely well done, and thank you so much!!\"",
+        "ja": "第13話 (request 26): バースデー・ソング4\n”なんともここ4話を使っての生朗がホテルインヒューマンズで働くようになるまでの流れを描いてきた。多少ペースがゆったり過ぎる？と感じる時もあったが、それが逆に生々しくもあったし、だからこそ積み重なって伝わってくる重さも増して行ったのだと思う。生朗と育ての母親（実の親の敵）との関係、そしてその中で生朗は形成されていったのだし、そのうえでこの先進んでいこうと改めて思い立てたのだ・・・ということも良かった。そこで名前だけでなく彼がかつての自分、友達にもさよならをしたのもちゃんと伝わってきた。このクールはきっとずっと生朗が、そして沙羅やホテルインヒューマンズとの関わりというのがテーマだったのだろう。序盤からピアノを通して生朗も関わっていたし、母親、母親になれない存在が命を救う話があったり姉との別れだったり、このアークに入る前に沙羅がい苦労の時と同じように赤子絡みの父親を救うというのもしっかり見せていてからの繋がりも計算の家だっただろうし、とにかく設計や構成が見事だった。そしてこのバースデーソングというのも母親の正体も知り、それは自分を知ることでもあり、それを受け入れたうえで新たな自分の誕生でもある・・・ということなのかな・・・。そこに踏み出していく自分に向けた門出のバースデーでもあり過去へのお別れでもあるという・・・。うーん、素晴らしいですね。本当に今期の本作は素晴らしかった。やはり個人的には病院での勤務をする母子家庭の話がピークだったけど、最初から最後まで楽しませて頂きました。制作に携わられたすべての皆様、本当にお疲れ様でした！そしてありがとうございました～！！”"
+      },
+      "breakdown": {
+        "base_score": 5,
+        "animation": 0.6,
+        "script": 0.7,
+        "direction": 0.75,
+        "charm": 0.65,
+        "overall": 1.7
+      }
+    },
+    {
+      "title": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+      "episode": "ep.13",
+      "wrp_score": 9.35,
+      "score": 9,
+      "cae": 7.6,
+      "status": "Final Ep.",
+      "review": {
+        "en": "Episode #13: Conclusion\n\"Of course, the individual episodes were enjoyable in their own right, but I think that was largely because this was one of the few series this season that took the time to flesh out its protagonist and meaningfully develop his relationships with the characters around him throughout the cour.\n\nHonestly, I’m still curious to see what becomes of the scientist, Chris, and Serena, so the ending did leave me feeling rather unsatisfied in that regard. Still, all things considered, I’d say it was pretty good.\n\nThe ending also hinted at the possibility of a sequel, which certainly got me excited about what might come next. I mean, just how many more characters are they planning to introduce…? Of course, that little tease may have been nothing more than a playful joke, so I’ll temper my expectations while keeping my hopes up.\n\nWell, well… I really did have a great time with this one! A big thank-you to everyone involved in the production!\"",
+        "ja": "第13話ː 決着\n”各話ももちろん良かったが、それはきっと今期の中で数少ない、『クールを通して主人公の人となり、またその周りにいるキャラとの関係性がしっかり築かれ、描かれた作品』だからだろう。正直、科学者の女性やクリスの今後、またセレナもどうなるのかも気になるので非常に消化不良ではあるが、まぁ良かったでしょう。そしてエンディングでの今後の続編の可能性の示唆も期待したい気持ちでいっぱいにさせるものだった。どんだけキャラが出てくるんだよ⋯って感じで、単にジョークでの匂わせに過ぎないのかも知れないので、話半分的に期待しておこうと思います。いやいやそれにしても楽しませてもらいました！お疲れ様でした！”"
+      },
+      "breakdown": {
+        "base_score": 5,
+        "animation": 0.65,
+        "script": 0.7,
+        "direction": 0.7,
+        "charm": 0.65,
+        "overall": 1.65
+      }
+    },
+    {
+      "title": "Blue Box Season 2",
+      "episode": "ep.12",
+      "wrp_score": 6.7,
+      "score": 6,
+      "cae": 6.95,
+      "status": "Final Ep.",
+      "review": {
+        "en": "Episode#12 (Total #37): My Boyfriend is…\n\"Come on, seriously… what was that? There was absolutely no excitement whatsoever. All that teasing of a possible romance between the guy with glasses and Ayame (the team manager) was left frustratingly unresolved in such a contrived manner. I mean, who would just give away carefully wrapped, handmade Valentine's chocolates to that upperclassman with the sideburns on a whim? Seriously… what an anticlimactic way to wrap up the cour. They also tried to squeeze in the transition to a new school year at the very end, setting the stage for a fresh start and presumably another round of romantic drama. It felt rather forced and a little too ambitious. That said, Chinatsu was maybe just a tiny bit cute. Enough with all the running already… Taiki, Chinatsu, just call out to each other, for crying out loud! Everything about this anime feels so minimalist, so intent on cutting corners, and so reliant on plot convenience that I imagine the manga must be considerably better\"",
+        "ja": "第12話（通算で第37話）ː 「私の彼氏は」\n”いやいや、ナニコレ⋯マジで盛り上がらない。そしてメガネくんと菖蒲（あやめ／マネ）との匂わせも超中途半端にご都合で有耶無耶⋯っていうかあんな手作りのしっかり包装したヴァレンタインチョコものをその場のノリであの鬢髪パイセンにあげる？いやいや・・・やりなんとも歯切れの悪いクールの幕引き。まぁ学年も変わって次にフレッシュな感じで、またごタツキそうな再スタートを予感させてってのも最後に無理くり突っ込んできた感じが微妙に欲張りすぎでした。ただ、本当にすこーしだけチナツが可愛かったかも。走りすぎだよ⋯タイキもチナツも、声掛けろよ。アニメがとにかくミニマル省エネご都合過ぎるんで、きっとマンガは大分マシなんだろうな・・・。”"
+      },
+      "breakdown": {
+        "base_score": 5,
+        "animation": 0.6,
+        "script": 0.5,
+        "direction": 0.5,
+        "charm": 0.25,
+        "overall": -0.15
+      }
+    },
+    {
+      "title": "Full Clearing Another World under a Goddess with Zero Believers",
+      "episode": "ep.12",
+      "wrp_score": 6.15,
+      "score": 6,
+      "cae": 5.95,
+      "status": "Final Ep.",
+      "review": {
+        "en": "Episode #12: Makoto Takatsuki Makes His Decision\n\"I still can't bring myself to hate this show, but boy, was it rough. What's the deal with the Demon Lord? And what about those guys trying to resurrect him? The Saint suddenly getting all lovey-dovey? And once again, I'm left wondering what purpose our dear goddess even serves… I suspect the source material is considerably better than this. There was probably nowhere near enough runtime to do it justice, not to mention the budget… What a shame.\"",
+        "ja": "第12話ː 高月マコト、決意する\n”それでも憎めないが、かなり酷い。魔王って？それを蘇らせようとしている奴らも何？聖女がデレ？そしてやはり女神サマの存在意義が⋯。多分だけど、原作はもっとマシなんじゃないかな？尺が足りなすぎるのだろう、そして予算も⋯。残念ですね。”"
+      },
+      "breakdown": {
+        "base_score": 5,
+        "animation": 0.45,
+        "script": 0.4,
+        "direction": 0.45,
+        "charm": 0.25,
+        "overall": -0.4
+      }
+    }
+  ]
+}

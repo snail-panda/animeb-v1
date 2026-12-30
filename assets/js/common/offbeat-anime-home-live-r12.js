@@ -540,8 +540,10 @@
     const previous=el('section','ob-live-previous');previous.append(el('small','ob-live-kicker','PREVIOUS'));
     if(w>1){previous.append(safeLink(weekHref(s,w-1),i(`第${fmt(w-1)}週を振り返る`,`Revisit Week ${fmt(w-1)}`)));}else previous.append(safeLink(weekHref(s,0),i('予選を振り返る','Revisit Prelim')));
     side.append(previous);row.append(main,side);dom.append(row);
+    let explicitlyContinuing=false;
     try{
       const d=await fetchWeek(s,w);if(token!==sequence)return;
+      explicitlyContinuing=reference(d).some(r=>/^cont\.?$/i.test(String(r.status||'').trim()));
       if(/\bfinal\b/i.test(String(d?.meta?.week||'')))showFinal();
       const p=snippet(textIntro(d),ja?154:245);
       para.textContent=p||i('今週のひと言はありません。','No This Week commentary available.');
@@ -555,6 +557,33 @@
         if(prev){const lead=reference(prev)[0];if(lead){const text=el('p','ob-live-previous-winner',i('前週の首位：','Previous leader: ')+titleOf(lead));previous.append(text);}}
       }catch(_){}
     }catch(err){if(token===sequence)para.textContent=i('今週の情報を取得できませんでした。','This Week data could not be loaded.');}
+    // Only change the story card, not the official latest week, chart or navigation.
+    if(row.dataset.obFinalStory==='true'){
+      const periods=await window.OFFBEAT_LINEUP_DATA_R52?.optionalPeriods?.({baseUrl:base,year:s.year,season:s.season});
+      if(token!==sequence)return;
+      const rounds=periods?.rounds.filter(r=>r.phase==='postseason')||[];
+      if(periods?.manifest.officialFinal===w&&rounds.length){
+        const last=rounds.reduce((a,b)=>a.week>b.week?a:b);
+        const gap=last.week-w;
+        const done=!!periods.complete&&!periods.warnings.length&&rounds.length===periods.manifest.postseason.length;
+        const seasonName=ja?s.year+'年'+seasons[s.season]:s.season[0].toUpperCase()+s.season.slice(1)+' '+s.year;
+        const endings=new Set(last.entries.filter(r=>r.status==='Final Ep.').map(r=>r.title)).size;
+        const elapsed=gap===1?'Last week':gap===2?'Two weeks ago':gap+' weeks earlier';
+        const elapsedJa=gap===1?'先週':gap===2?'先々週':gap+'週前';
+        main.querySelector('.ob-live-kicker').textContent='NOW · '+(ja?seasonName:seasonName.toUpperCase())+' · POSTSEASON W'+fmt(last.week);
+        const badge=main.querySelector('.ob-live-finale-badge');if(badge)badge.textContent=i('ポストシーズン','POSTSEASON');
+        para.textContent=i(
+          elapsedJa+'、'+seasonName+'の公式週間ランキングが終了しました。'+(endings?'今回、'+endings+'作品の最終話を評価しました。':'今回、'+last.entries.length+'作品の追加評価を記録しました。')+(done?'これでランキング対象作品の評価がすべて完了しました。全話視聴後の集計と各作品の評価履歴を更新しました。':'期間外の評価を作品別履歴に追加しました。')+'公式ランキングの結果は変更していません。',
+          elapsed+', the official '+seasonName+' weekly rankings came to a close. '+(endings?'This week, the '+(endings===1?'finale of one remaining title was':'finales of '+endings+' remaining titles were')+' evaluated.':last.entries.length+' additional episode evaluations have been recorded.')+(done?' All titles in the ranked lineup have now completed their evaluations. The completed-season results and individual title histories have been updated.':' The additional results are recorded in the individual title histories.')+' The official ranking remains unchanged.');
+        const status=main.querySelector('.ob-live-story-status');if(status)status.remove();
+        const finalLink=main.querySelector('.ob-live-cta');if(finalLink)finalLink.textContent=i('公式最終ランキングを見る','View Official Final Ranking');
+        if(done)main.append(safeLink(new URL('ranking/'+s.year+'/'+s.season+'/postseason/index.html',base).href,i('全話視聴後の集計を見る','View Complete Season Results'),'ob-live-cta'));
+        else {next.replaceChildren(el('small','ob-live-kicker','NEXT'),el('strong','',i('ポストシーズンの評価','Postseason evaluations')),el('p','',i('残りの評価が完了次第、集計を更新します。','The completed-season results will follow when the remaining evaluations are finished.')));}
+        previous.replaceChildren(el('small','ob-live-kicker','PREVIOUS · W'+fmt(w)),safeLink(weekHref(s,w),i('公式最終ランキング','Official Final Ranking')));
+      }else if(explicitlyContinuing&&!periods?.complete){
+        next.replaceChildren(el('small','ob-live-kicker','NEXT'),el('strong','',i('ポストシーズンの振り返り','Postseason follow-up')),el('p','',i('公式週間ランキングは終了しましたが、残りのエピソードは引き続き評価します。','The official weekly rankings have ended, but the remaining episodes will still be evaluated.')));
+      }
+    }
     if($('#obLivePulseR1')?.open)renderTrend(s);
   }
   function renderLineupStatus(status){const bar=$('#obLiveLineupStatusR1');if(!bar)return;

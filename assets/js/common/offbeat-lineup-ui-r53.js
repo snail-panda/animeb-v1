@@ -311,6 +311,7 @@ function renderPerformance(){
  if(a.n){const charts=node('div','ob-r95-charts');charts.append(chart(a,'score'),chart(a,'rank'));panel.append(charts);}
  const table=node('table','ob-r95-history');const thead=node('thead'),hr=node('tr');for(const name of [l('週','Week'),l('順位 / 評価数','Rank / field'),'WRP',l('状態','Status')])hr.append(node('th','',name));thead.append(hr);table.append(thead);const tbody=node('tbody');
  for(let w=1;w<=currentWeek();w++){const r=a.records.find(x=>x.week===w),tr=node('tr');const status=!r?l('データなし','Data missing'):r.dropDecidedThisWeek?l('ドロップ決定','Drop decided'):r.droppedAfterWeek!=null?l('ドロップ','Dropped'):r.broadcast?.status==='no_air'?l('放送なし','No air'):r.broadcast?.status==='season_halted'?l('中断','Halted'):r.rank!=null?l('評価済み','Rated'):l('評価記録なし','No rating recorded');const rankClass=engine.extremeClass(r?.rank,ex.bestRank,ex.worstRank),scoreClass=engine.extremeClass(r?.wrp_score,ex.highestWRP,ex.lowestWRP);tr.append(node('td','',weekName(w)),node('td',rankClass,r?.rank!=null?'#'+r.rank+(r.participantCount?' / '+r.participantCount:''):'—'),node('td',r?.rank!=null?scoreClass:'',wrpText(r?.wrp_score)),node('td','',status));tbody.append(tr);}table.append(tbody);panel.append(table);
+ engine.renderPeriodDetails?.(panel,season.periods,season.histories[overlay.dataset.obLineupKv],currentWeek(),overlay.lang==='ja');
 }
 
 translate();
