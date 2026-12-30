@@ -27,7 +27,17 @@ function compileSeason(master,weeklyByWeek){
   if(!Number.isInteger(week)||week<1||week>12){warnings.push('Skipped invalid week: '+number);continue;}
   if(!raw?.meta||!Array.isArray(raw.entries)){warnings.push('Invalid weekly JSON at Week '+week);continue;}
   const m=safeWeek(raw.meta.week);
-  if(m!==week){warnings.push('Week label mismatch at Week '+week);continue;}
+  // Week 12 Final JSON stores season totals in entries and the actual
+  // weekly results in weekly_ranking_reference. Never use the season totals.
+  const finalWeek12=week===12&&key(raw.meta.week)==='week final';
+  if(finalWeek12){
+   const reference=raw.meta.weekly_ranking_reference;
+   const ref=reference?.entries;
+   const valid=reference?.version===1&&Array.isArray(ref)&&ref.length>0&&
+     ref.every((row,i)=>Number.isInteger(row?.rank)&&row.rank===i+1&&
+       Number.isFinite(row?.wrp_score)&&row.wrp_score>=0&&row.wrp_score<=10);
+   if(!valid){warnings.push('Invalid final weekly ranking reference at Week '+week);continue;}
+  }else if(m!==week){warnings.push('Week label mismatch at Week '+week);continue;}
   if(seasonName && key(raw.meta.season)!==key(seasonName)){
    warnings.push('Season label mismatch at Week '+week);continue;
   }
