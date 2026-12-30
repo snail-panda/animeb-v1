@@ -583,23 +583,33 @@
     box.setAttribute('aria-label',i('作品の進捗','Lineup progress'));
     const top=el('div','ob-lineup-progress-top');
     const label=el('span','ob-lineup-progress-label',i('作品の進捗','LINEUP PROGRESS'));
+    const period=el('span','ob-lineup-progress-period',postWeek?i('ポストシーズン W'+fmt(postWeek),'POSTSEASON W'+fmt(postWeek)):i('W'+fmt(s.latest)+' 時点','W'+fmt(s.latest)));
     const meta=el('span','ob-lineup-progress-meta');
-    if(initial!==null)meta.append(el('span','',i('初期候補 '+initial,'Initial pool '+initial)));
-    if(pool!==null&&initial!==null&&pool!==initial)meta.append(el('span','',i('候補総数 '+pool,'Pool '+pool)));
-    if(notAired>0)meta.append(el('span','',i('未放送 '+notAired,'Not yet aired '+notAired)));
-    if(halted>0)meta.append(el('span','',i('中断 '+halted,'Halted '+halted)));
-    top.append(label,meta);
+    function countMeta(name,value){
+      const item=el('span','ob-lineup-progress-meta-item');
+      item.append(el('span','',name),el('b','',String(value)));
+      meta.append(item);
+    }
+    if(initial!==null)countMeta(i('初期候補','Initial pool'),initial);
+    if(pool!==null&&initial!==null&&pool!==initial)countMeta(i('候補総数','Pool'),pool);
+    if(notAired>0)countMeta(i('未放送','Not yet aired'),notAired);
+    if(halted>0)countMeta(i('中断','Halted'),halted);
+    top.append(label,period);
+    if(meta.children.length)top.append(meta);
     const numbers=el('div','ob-lineup-progress-values');
     const ongoingLabel=final?i('放送継続中','Still Airing'):i('未完了','Ongoing');
     for(const [style,name,value] of [['lineup',i('評価対象','Lineup'),lineup],['completed',i('完走','Completed'),completed],['ongoing',ongoingLabel,ongoing],['dropped',i('対象外','Dropped'),dropped]]){
       const cell=el('div','ob-lineup-progress-cell is-'+style);
       cell.append(el('strong','',value??'—'),el('span','',name));numbers.append(cell);
     }
-    const foot=el('div','ob-lineup-progress-foot');
-    if(postWeek)foot.append(el('span','',i('ポストシーズン W'+fmt(postWeek),'POSTSEASON W'+fmt(postWeek))));
-    else foot.append(el('span','',i('W'+fmt(s.latest)+' 時点','AS OF W'+fmt(s.latest))));
-    if(completed!==null&&lineup!==null)foot.append(el('span','',i(completed+'/'+lineup+'作品 完走',completed+'/'+lineup+' complete')));
-    else foot.append(el('span','',i('完走数未確認','Completion data unavailable')));
+    const allComplete=final&&lineup>0&&completed===lineup&&ongoing===0&&!(notAired>0);
+    const foot=el('div','ob-lineup-progress-foot'+(allComplete?' is-complete':''));
+    if(completed!==null&&lineup!==null){
+      const summary=el('span','ob-lineup-progress-summary');
+      summary.append(el('b','',completed+'/'+lineup),el('span','',i('作品 完走','complete')));
+      foot.append(summary);
+      if(allComplete)foot.append(el('span','ob-lineup-progress-complete',i('全作品完走','ALL TITLES COMPLETED')));
+    }else foot.append(el('span','ob-lineup-progress-summary',i('完走数未確認','Completion data unavailable')));
     box.replaceChildren(top,numbers,foot);
     heading.classList.add('ob-lineup-progress-ready');
   }
