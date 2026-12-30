@@ -577,7 +577,17 @@
           elapsed+', the official '+seasonName+' weekly rankings came to a close. '+(endings?'This week, the '+(endings===1?'finale of one remaining title was':'finales of '+endings+' remaining titles were')+' evaluated.':last.entries.length+' additional episode evaluations have been recorded.')+(done?' All titles in the ranked lineup have now completed their evaluations. The completed-season results and individual title histories have been updated.':' The additional results are recorded in the individual title histories.')+' The official ranking remains unchanged.');
         const status=main.querySelector('.ob-live-story-status');if(status)status.remove();
         const finalLink=main.querySelector('.ob-live-cta');if(finalLink)finalLink.textContent=i('公式最終ランキングを見る','View Official Final Ranking');
-        if(done)main.append(safeLink(new URL('ranking/'+s.year+'/'+s.season+'/postseason/index.html',base).href,i('全話視聴後の集計を見る','View Complete Season Results'),'ob-live-cta'));
+        if(done){
+          const actions=el('div','ob-postseason-actions');
+          Object.assign(actions.style,{display:'flex',flexWrap:'wrap',gap:'10px',alignItems:'stretch',marginTop:'16px'});
+          const completeLink=safeLink(new URL('ranking/'+s.year+'/'+s.season+'/postseason/index.html',base).href,i('全話視聴後の集計を見る','View Complete Season Results')+' →','ob-live-cta ob-postseason-primary');
+          const styleLink=(link,primary)=>{
+            Object.assign(link.style,{display:'inline-flex',alignItems:'center',justifyContent:'center',boxSizing:'border-box',minHeight:'40px',maxWidth:'100%',padding:'8px 12px',margin:'0',border:primary?'1px solid #355c43':'1px solid #889989',borderRadius:'3px',background:primary?'#355c43':'transparent',color:primary?'#fffdf2':'#31563e',textDecoration:'none',whiteSpace:'normal',textAlign:'center',fontSize:'13px',lineHeight:'1.25'});
+          };
+          styleLink(completeLink,true);actions.append(completeLink);
+          if(finalLink){styleLink(finalLink,false);actions.append(finalLink);}
+          main.append(actions);
+        }
         else {next.replaceChildren(el('small','ob-live-kicker','NEXT'),el('strong','',i('ポストシーズンの評価','Postseason evaluations')),el('p','',i('残りの評価が完了次第、集計を更新します。','The completed-season results will follow when the remaining evaluations are finished.')));}
         previous.replaceChildren(el('small','ob-live-kicker','PREVIOUS · W'+fmt(w)),safeLink(weekHref(s,w),i('公式最終ランキング','Official Final Ranking')));
       }else if(explicitlyContinuing&&!periods?.complete){
