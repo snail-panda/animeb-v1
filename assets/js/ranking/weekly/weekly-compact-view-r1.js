@@ -141,6 +141,7 @@
     const data = source._animebEntry;
     const row = el('div', 'awc-row');
     row.dataset.rank = String(data.rank ?? (index + 1));
+    if(source._animebFinalPending&&source.id)row.id=source.id+'-compact';
     const rank = el('div', 'awc-rank');
     const special = typeof data.rank === 'string' && !/^\d+$/.test(data.rank.trim());
     const specialKey = String(data.rank ?? '').toLowerCase().trim();
@@ -196,7 +197,14 @@
     const wrp = el('span','awc-metric awc-wrp');
     wrp.append(el('span','awc-metric-caption', String(document.body.dataset.animebFinalWeek) === 'true' ? 'F-WRP' : 'WRP'),el('strong','awc-metric-value',points(data.wrp_score)));
     const rating = el('span','awc-metric awc-total');
-    rating.append(el('span','awc-metric-caption',label('TOTAL','総合')),el('strong','awc-metric-value',total(data.score ?? data.overall_rating)));
+    const pendingFinal=source._animebFinalPending;
+    if(pendingFinal){
+      rating.classList.add('awc-final-pending');
+      if(pendingFinal.hasRating)rating.append(el('strong','awc-metric-value',total(data.score ?? data.overall_rating)));
+      rating.append(el('strong','awc-final-pending-label',pendingFinal.hasRating?label('FINALE PENDING','最終話未評価'):label('PENDING','未確定')));
+      if(pendingFinal.episode)ep.textContent='Ep. '+pendingFinal.episode.seen+'/'+pendingFinal.episode.total;
+      rating.title=label('Finale pending at official cutoff','公式Final時点で最終話未評価');
+    }else rating.append(el('span','awc-metric-caption',label('TOTAL','総合')),el('strong','awc-metric-value',total(data.score ?? data.overall_rating)));
     meta.append(ep,wrp,rating);
 
     const originalReview = source.querySelector('.review-tag');

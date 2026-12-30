@@ -2774,7 +2774,94 @@ function animebApplyWeeklyPresentation(meta) {
 }
 
 // v4.29 - Design A. The current season/week header, entries, and score columns are untouched.
-function animebMountRankingCoverage(status, publishedCount, weekLabel) {
+// Official Final is a frozen cutoff, not the later completed-season results.
+// Infer only from explicit continuation or a season-relative recorded range / known total.
+function animebFinalProgress(data){
+  if(!animebIsFinalRanking(data?.meta?.week)||!Array.isArray(data?.entries))return null;
+  const reference=Array.isArray(data.meta.weekly_ranking_reference?.entries)?data.meta.weekly_ranking_reference.entries:[];
+  const ranked=data.entries.map((entry,index)=>({entry,index})).filter(({entry})=>Number.isInteger(entry?.rank)&&entry.rank>0);
+  const pending=[],finished=[],unknown=[];
+  const positiveInteger=x=>/^\d+$/.test(String(x??'').trim())&&Number(x)>0&&Number.isSafeInteger(Number(x))?Number(x):null;
+  for(const item of ranked){
+    const {entry}=item;const refs=reference.filter(r=>entry.kv&&r.kv?String(r.kv)===String(entry.kv):animebDropKey(r.title)===animebDropKey(entry.title));
+    const status=refs.length===1?String(refs[0].status??'').trim():String(entry.status??'').trim();
+    const explicitFinal=/^final\s*ep(?:isode)?\.?$/i.test(status);
+    const explicitCont=/^cont(?:inued|inuing)?\.?$/i.test(status);
+    const m=String(entry.episode??'').trim().match(/^(?:ep\.?\s*)?1\s*[-–—~〜～]\s*(\d+)$/i);
+    const seen=m?positiveInteger(m[1]):null;
+    const total=positiveInteger(entry.episode_count);
+    const score=entry.score ?? entry.overall_rating;
+    const hasRating=score!==null&&score!==undefined&&String(score).trim()!==''&&Number.isFinite(Number(score));
+    const evidence=seen!==null&&total!==null&&seen<=total;
+    // Conflicting explicit status and known range must not create a false flag.
+    if((explicitFinal&&evidence&&seen<total)||(explicitCont&&evidence&&seen===total)){unknown.push(item);continue;}
+    if(explicitCont||(evidence&&seen<total&&!explicitFinal)){
+      const progress=evidence?{seen,total}:null;
+      pending.push({...item,progress,hasRating});continue;
+    }
+    if(hasRating&&(explicitFinal||(evidence&&seen===total))){finished.push(item);continue;}
+    unknown.push(item);
+  }
+  const lineup=Number(data.meta.status?.currentLineup);
+  const allAccounted=Number.isInteger(lineup)&&lineup===ranked.length&&unknown.length===0&&new Set(ranked.map(x=>x.entry.rank)).size===ranked.length;
+  return {pending,finished,unknown,allAccounted,rankedCount:ranked.length};
+}
+function animebMountFinalPending(progress,clones){
+  if(!progress?.pending.length)return;
+  const toggle=document.querySelector('.ws-modern-toggle'),detail=document.querySelector('.ws-modern-details');
+  const total=progress.pending.length;
+  if(toggle){
+    const spacer=document.createElement('span');spacer.className='ws-modern-separator ws-final-pending-separator';spacer.setAttribute('aria-hidden','true');
+    const stat=document.createElement('span');stat.className='ws-modern-lineup ws-final-pending-summary';
+    const count=document.createElement('strong');count.textContent=String(total);
+    stat.append(count,animebDropText(progress.allAccounted?'FINALES PENDING':'KNOWN PENDING',progress.allAccounted?'最終話未評価':'確認済み未評価'));
+    const arrow=toggle.querySelector('.ws-modern-chevron');if(arrow){arrow.before(spacer,stat);}else toggle.append(spacer,stat);
+    toggle.classList.add('ws-has-final-pending');
+  }
+  let thumbs=null;
+  if(detail){
+    const group=document.createElement('section');group.className='ws-modern-group animeb-drop-status-group animeb-final-pending-group';
+    const head=document.createElement('div');head.className='animeb-drop-status-header';
+    const title=animebDropText('FINALES PENDING AT OFFICIAL FINAL','公式Final時点で最終話未評価','ws-modern-group-title');
+    const count=document.createElement('strong');count.textContent=String(total);
+    head.append(title,count);group.append(head);
+    const description=document.createElement('p');description.className='animeb-final-pending-explainer';
+    description.append(animebDropText('These titles still had episodes to evaluate at the official cutoff. Their final overall ratings may be pending. Later postseason results are separate.','公式Final時点で残りのエピソードがあった作品です。総合評価は未確定の場合があります。後日のポストシーズン評価とは別の記録です。'));
+    group.append(description);
+    thumbs=document.createElement('div');thumbs.className='animeb-drop-status-thumbs';group.append(thumbs);
+    const help=detail.querySelector('.ws-modern-helpbar');if(help)detail.insertBefore(group,help);else detail.append(group);
+  }
+  for(const {entry,index,progress:episode,hasRating} of progress.pending){
+    const clone=clones[index];if(!clone)continue;
+    // Store UI-only metadata for Compact; the source JSON object is untouched.
+    clone._animebFinalPending={episode,hasRating};
+    const id=clone.id||'animeb-final-pending-ranked-'+index;clone.id=id;clone.classList.add('animeb-entry-final-pending');
+    const score=clone.querySelector('.score');
+    if(score){
+      score.classList.add('animeb-final-pending-score');
+      if(!hasRating)score.replaceChildren();
+      const badge=animebDropText('PENDING','未確定','animeb-final-pending-badge');
+      if(hasRating) {badge.dataset.en='FINALE PENDING';badge.dataset.ja='最終話未評価';badge.textContent=animebWeeklyLang==='ja'?badge.dataset.ja:badge.dataset.en;}
+      score.append(badge);
+      if(episode)score.append(animebDropText(episode.seen+'/'+episode.total+' EP',episode.seen+'/'+episode.total+'話','animeb-final-pending-episodes'));
+      score.title='Finale pending at official cutoff / 公式Final時点で最終話未評価';
+    }
+    if(thumbs){
+      const link=document.createElement('a');link.className='animeb-drop-status-link';link.href='#'+id;
+      link.append(animebDropPortrait(entry,true,''),animebDropText(entry.title,entry.jpTitle||entry.title,'animeb-drop-status-name'));
+      if(episode)link.append(animebDropText(episode.seen+'/'+episode.total+' EP',episode.seen+'/'+episode.total+'話','animeb-final-pending-mini-ep'));
+      link.addEventListener('click',event=>{
+        if(!document.body.classList.contains('animeb-weekly-compact-mode'))return;
+        const target=document.getElementById(id+'-compact');
+        if(target){event.preventDefault();target.scrollIntoView({block:'start'});}
+      });
+      thumbs.append(link);
+    }
+  }
+  animebRefreshDropLanguage();
+}
+
+function animebMountRankingCoverage(status, publishedCount, weekLabel, finalProgress=null) {
   const getCount = value => {
     if(value === undefined || value === null || String(value).trim() === '') return null;
     const n=Number(value);
@@ -2960,7 +3047,9 @@ function animebMountRankingCoverage(status, publishedCount, weekLabel) {
       : text('Archived counters only; no new metrics have been inferred from Watching.',
         '旧記録にある数値のみを表示。Watchingから新しい指標は推定していません。'));
   detail.append(note);
+  const cutoffKnown=isFinal&&finalProgress?.allAccounted&&finalProgress.pending.length>0;
   const descriptions={
+    ...(cutoffKnown?{completed:['Completed episode evaluations at the official cutoff. Original completed counter: '+completed+' (stored as supplied).','公式Final時点で全話評価済みの作品数。元のcompleted集計値：'+completed+'（元データは保持）。']}:{}),
     seasonHalted:glossary.seasonHalted,
     droppedThisWeekUnrated:glossary.unrated,
     droppedThisWeek:isFall2026LegacyDrop?glossary.droppedLastWeek:glossary.dropped,
@@ -3002,7 +3091,7 @@ function animebMountRankingCoverage(status, publishedCount, weekLabel) {
         });
         label.append(hint);
       }
-      row.append(pict,label,count(getCount(status[key])));grid.append(row);
+      row.append(pict,label,count(key==='completed'&&cutoffKnown?finalProgress.finished.length:getCount(status[key])));grid.append(row);
     }
     section.append(grid);detail.insertBefore(section,helpBar);
   };
@@ -3023,7 +3112,7 @@ function animebMountRankingCoverage(status, publishedCount, weekLabel) {
     ['seasonHalted','Season Halted','シーズン中断','ws-glyph-halted']
   ]);
   if(!isLegacyFinal) group('SEASON · HISTORY','シーズン・累計',[
-    ['completed','Completed (recorded)','完走作品（旧記録）','icon-completed'],
+    ['completed',cutoffKnown?'Completed at cutoff':'Completed (recorded)',cutoffKnown?'公式Final時点で全話評価済み':'完走作品（旧記録）','icon-completed'],
     ...(hasNewPrelimCounts?[]:[
       ['droppedTotal',hasNewDropCounts?'Dropped Total':'Total Dropped',hasNewDropCounts?'先週までの除外累計':'視聴中止累計','icon-trash']
     ]),
@@ -3464,7 +3553,7 @@ function animebMountNoAirTitles(data){
 }
 function animebRefreshDropLanguage(){
   document.querySelectorAll('.animeb-bottom-week').forEach(el=>el.dataset.animebBottomLang=animebWeeklyLang);
-  document.querySelectorAll('.animeb-dropped-titles [data-en][data-ja], .animeb-drop-status-group [data-en][data-ja], .animeb-drop-more-notice [data-en][data-ja], .animeb-bottom-week [data-en][data-ja], .animeb-extra-reference-rank[data-en][data-ja], .animeb-extra-last-label[data-en][data-ja]').forEach(el=>{
+  document.querySelectorAll('.animeb-dropped-titles [data-en][data-ja], .animeb-drop-status-group [data-en][data-ja], .animeb-drop-more-notice [data-en][data-ja], .animeb-bottom-week [data-en][data-ja], .animeb-extra-reference-rank[data-en][data-ja], .animeb-extra-last-label[data-en][data-ja], .animeb-final-pending-score [data-en][data-ja]').forEach(el=>{
     el.textContent=animebWeeklyLang==='ja'?el.dataset.ja:el.dataset.en;
   });
 }
@@ -4050,9 +4139,11 @@ if (reviewAnchor) {
     updateWatchStatus(data.meta.status);
     // v4.39: All weeks use modern styling. Historical missing counters stay undefined;
     // only counters actually present in JSON receive labels and values.
-    animebMountRankingCoverage(data.meta.status, Array.isArray(data.entries) ? data.entries.filter(e => typeof e.rank === "number").length : 0, data.meta.week);
+    const finalProgress=animebFinalProgress(data);
+    animebMountRankingCoverage(data.meta.status, Array.isArray(data.entries) ? data.entries.filter(e => typeof e.rank === "number").length : 0, data.meta.week, finalProgress);
     animebMountDroppedTitles(data, clones);
     animebMountNoAirTitles(data);
+    animebMountFinalPending(finalProgress,clones);
     animebMountBottomOfWeek(data);
     animebSetupKeyVisualViewer();
     animebApplyWeeklyLanguage();
