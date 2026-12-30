@@ -20,7 +20,7 @@ h1{font:600 clamp(32px,5.4vw,52px)/1.05 Georgia,'Yu Mincho',serif;letter-spacing
 .final-link,.jump-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:650;font-size:13px;border:1px solid #8b9c85;padding:9px 13px;min-height:39px;border-radius:3px;color:var(--green)}.jump-link{background:var(--green);border-color:var(--green);color:#fffdf2}
 .final-link:hover,.language:hover{background:#e7eddf}.jump-link:hover{background:#274834}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #9b7049;outline-offset:3px}
 section{margin-bottom:35px;scroll-margin-top:15px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;padding:0 0 11px;margin:0 0 12px;border-bottom:1px solid #b9c7b5}
-h2{font:600 clamp(24px,3vw,32px)/1.1 Georgia,'Yu Mincho',serif;letter-spacing:-.025em;margin:0}.count{font-size:12px;white-space:nowrap;color:var(--muted);font-weight:600}
+h2{font:600 clamp(24px,3vw,32px)/1.1 Georgia,'Yu Mincho',serif;letter-spacing:-.025em;margin:0}.section-note{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 15px;max-width:760px}.count{font-size:12px;white-space:nowrap;color:var(--muted);font-weight:600}
 .post-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .post-card,.result-row{border:1px solid var(--line);border-radius:5px;background:var(--card);min-width:0}
 .post-card{display:grid;grid-template-columns:clamp(80px,11vw,110px) minmax(0,1fr);gap:13px;padding:13px;align-content:start}
@@ -78,17 +78,33 @@ function disclosures(row){const box=el('div',null,'disclosures');
  const review=ja?row.review?.ja:row.review?.en;if(review){const d=el('details');d.append(el('summary',t('Review','レビュー')),el('p',review));box.append(d);}return box;}
 function heading(title,count){const head=el('div',null,'section-head');head.append(el('h2',title),el('span',count,'count'));return head;}
 function draw(){document.documentElement.lang=ja?'ja':'en';$('toggle').textContent=ja?'English':'日本語';$('home').textContent=t('Anime Top','アニメトップ');$('heading').textContent=t('Complete Season Results','全話視聴完了後の集計');
- $('intro').textContent=t('All episode evaluations are complete. These results are separate from the official Final Ranking; postseason scores do not affect official weekly standings or S.O.W.','全話視聴・評価完了後の集計です。公式最終ランキングとは別であり、ポストシーズンの評価は公式週間順位・S.O.W.には含まれません。');
+ $('intro').textContent=t('Episode evaluations beyond the official ranking period, and results after all rated titles have finished.','公式ランキング期間終了後のエピソード評価と、全評価対象作品の視聴完了後の集計です。');
  $('jump').textContent=t('All rated titles ↓','全作品の集計へ ↓');$('final').textContent=t('Official Final Ranking ↗','公式最終ランキング ↗');if(!data)return;
  const {m,rounds,complete,year,season}=data;const jpSeason={winter:'冬',spring:'春',summer:'夏',fall:'秋'};
+ const cutoff='Week '+String(m.officialFinal).padStart(2,'0');
+ $('intro').textContent=t(
+  'The official weekly rankings ended in '+cutoff+', but some titles in the ranked lineup still had episodes left to air. The postseason section below covers those remaining episodes. '+(complete?'The complete-season ranking incorporates these additional evaluations and presents the final scores and standings after all rated titles have been fully evaluated.':'Once all remaining evaluations are complete, the complete-season ranking will incorporate them and show the final scores and standings.')+' Neither the official Final Ranking nor the S.O.W. results are affected.',
+  '公式週間ランキングは'+cutoff+'で終了しましたが、評価対象作品の中には、当時まだ最終話まで放送されていない作品がありました。以下のポストシーズンでは、その後に放送された残りのエピソードの評価を掲載しています。'+(complete?'さらに、それらの評価を反映した全話視聴・評価完了後の順位とスコアを掲載しています。':'残りの評価がすべて完了次第、それらを反映した順位とスコアを掲載します。')+'公式最終ランキングおよびS.O.W.の結果に変更はありません。');
+
  $('season').textContent=ja?year+'年'+jpSeason[season]+' · ポストシーズン':m.season+' · POSTSEASON';$('final').href='../week'+String(m.officialFinal).padStart(2,'0')+'/index.html';$('jump').hidden=!complete;
  document.title=t('OFFBEAT · '+m.season+' Complete Season Results','OFFBEAT · '+year+'年'+jpSeason[season]+' 全話視聴完了後の集計');
  const root=$('content');root.replaceChildren();root.removeAttribute('role');
- for(const round of rounds){const section=el('section');section.append(heading(t('Postseason','ポストシーズン')+' · W'+String(round.week).padStart(2,'0'),round.entries.length+t(' titles','作品')));const grid=el('div',null,'post-grid');
+ for(const round of rounds){
+  const section=el('section'),titles=new Set(round.entries.map(r=>key(r.title))).size;
+  const allFinal=round.entries.length>0&&round.entries.every(r=>r.status==='Final Ep.');
+  section.append(heading(t('Postseason','ポストシーズン')+' · W'+String(round.week).padStart(2,'0'),titles+t(titles===1?' title':' titles','作品')));
+  section.append(el('p',allFinal?t(
+   'Finale evaluations for '+(titles===1?'one title':titles+' titles')+' that had not finished airing when the official rankings ended in '+cutoff+'.',
+   cutoff+'の公式最終ランキング時点で放送が終了していなかった'+titles+'作品の、今週の最終話評価です。'
+  ):t(
+   'Additional episode evaluations for titles that continued airing beyond the official Final Ranking in '+cutoff+'.',
+   cutoff+'の公式最終ランキング終了後も放送が続いた作品の、今週の追加エピソード評価です。'
+  ),'section-note'));
+  const grid=el('div',null,'post-grid');
   for(const row of round.entries){const card=el('article',null,'post-card'),body=names(row);body.append(el('p',(ja?'第'+String(row.episode).replace(/^ep\./i,'')+'話':row.episode)+(row.status==='Final Ep.'?t(' · Finale',' · 最終話'):''),'episode'),points(row,false),disclosures(row));card.append(cover(row),body);grid.append(card);}section.append(grid);root.append(section);}
  if(complete){const section=el('section');section.id='season-results';section.append(heading(t('Complete Season Ranking','全評価対象作品・全話視聴後'),complete.entries.length+t(' rated titles','作品')));const list=el('div',null,'results-list');
   for(const row of complete.entries){const card=el('article',null,'result-row'),rank=el('div',null,'rank');rank.append(el('span',String(row.rank).padStart(2,'0')),el('span',t('RANK','順位'),'rank-label'));const body=names(row);body.append(el('p',t('Ep. '+row.episode,row.episode+'話'),'episode'),disclosures(row));card.append(rank,cover(row),body,points(row,true));list.append(card);}section.append(list);root.append(section);
- }else{ $('intro').textContent=t('Postseason evaluations are separate from the official Final Ranking. Complete-season results will appear when available.','ポストシーズンの評価は公式最終ランキングとは別です。全話視聴完了後の集計は準備ができ次第表示します。');root.append(el('p',t('Complete season results are not yet available.','全話視聴後の集計はまだありません。'),'note'));}
+ }else{ root.append(el('p',t('Complete season results are not yet available.','全話視聴後の集計はまだありません。'),'note'));}
 }
 $('toggle').onclick=()=>{ja=!ja;try{localStorage.setItem('animeb-weekly-lang',ja?'ja':'en');}catch(_){}draw();};
 (async()=>{try{const m=await load('../periods.json');const match=String(m.season||'').match(/^(\d{4})\s+(winter|spring|summer|fall)$/i);if(m.schema!=='offbeat-periods-v1'||!match||!Array.isArray(m.postseason)||!Number.isInteger(m.officialFinal))throw Error('Invalid periods manifest');
