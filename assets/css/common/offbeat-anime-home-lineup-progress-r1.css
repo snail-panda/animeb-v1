@@ -7,11 +7,11 @@
 }
 #anime-top .ob-lineup-progress *{box-sizing:border-box;min-width:0}
 #anime-top .ob-lineup-progress-top{display:flex;align-items:baseline;justify-content:flex-start;gap:3px 10px;flex-wrap:wrap}
-#anime-top .ob-lineup-progress-label{font-size:12px;font-weight:700;letter-spacing:.065em;white-space:nowrap}
-#anime-top .ob-lineup-progress-period{font-size:12px;font-weight:600;letter-spacing:.035em;color:#97634c;border-inline-start:1px solid #c4cbb8;padding-inline-start:9px;white-space:nowrap}
+#anime-top .ob-lineup-progress-label{font-size:12px;font-weight:500;letter-spacing:.055em;white-space:nowrap}
+#anime-top .ob-lineup-progress-period{font-size:12px;font-weight:500;letter-spacing:.035em;color:#97634c;border-inline-start:1px solid #c4cbb8;padding-inline-start:9px;white-space:nowrap}
 #anime-top .ob-lineup-progress-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 9px;color:#526650;font-size:12px;border-inline-start:1px solid #c4cbb8;padding-inline-start:9px}
 #anime-top .ob-lineup-progress-meta-item{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap}
-#anime-top .ob-lineup-progress-meta-item b{color:#304e3c;font-size:13px;font-weight:700}
+#anime-top .ob-lineup-progress-meta-item b{color:#304e3c;font-size:13px;font-weight:500}
 #anime-top .ob-lineup-progress-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:7px 0 6px}
 #anime-top .ob-lineup-progress-cell{text-align:center;display:flex;flex-direction:column;gap:1px;align-items:center;justify-content:center;border-inline-start:1px solid #d2d9c8;padding:0 2px}
 #anime-top .ob-lineup-progress-cell:first-child{border:0}
@@ -20,11 +20,11 @@
 #anime-top .ob-lineup-progress-cell.is-completed{color:#52785d}
 #anime-top .ob-lineup-progress-cell.is-ongoing{color:#506d8b}
 #anime-top .ob-lineup-progress-cell.is-dropped{color:#a25750}
-#anime-top .ob-lineup-progress-foot{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 9px;padding:4px 6px;border-top:1px solid #d8ddce;font-size:12px;color:#526650;letter-spacing:.02em}
+#anime-top .ob-lineup-progress-foot{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 9px;margin-inline:-10px;margin-bottom:-6px;padding:3px 10px 4px;border-top:1px solid #d8ddce;background:transparent;font-size:12px;color:#526650;letter-spacing:.02em}
 #anime-top .ob-lineup-progress-summary{display:inline-flex;align-items:baseline;gap:4px;font-size:12px}
-#anime-top .ob-lineup-progress-summary b{font-size:14px;font-weight:700;color:#34533f;font-variant-numeric:tabular-nums}
-#anime-top .ob-lineup-progress-foot.is-complete{background:#e3ead5;border-top-color:#c4d0ba;color:#395b42}
-#anime-top .ob-lineup-progress-complete{padding-inline-start:9px;border-inline-start:1px solid #b8c8ad;font-size:12px;font-weight:700;letter-spacing:.065em;white-space:nowrap;color:#395b42}
+#anime-top .ob-lineup-progress-summary b{font-size:13px;font-weight:500;color:#34533f;font-variant-numeric:tabular-nums}
+#anime-top .ob-lineup-progress-foot.is-complete{background:#ebeee0;border-top-color:#d6decd;color:#526650}
+#anime-top .ob-lineup-progress-complete{padding-inline-start:9px;border-inline-start:1px solid #cbd3c1;font-size:12px;font-weight:500;letter-spacing:.035em;white-space:nowrap;color:#526650}
 #anime-top.anime09.ob-live-r12 .n-season-13 .n-season-heading.ob-lineup-progress-ready>.n-season-chooser{grid-column:1/-1!important;grid-row:3!important}
 @media(min-width:1101px){
   #anime-top .n-season-heading.ob-lineup-progress-ready>.ob-lineup-progress{grid-column:1;grid-row:2}
@@ -42,6 +42,7 @@
   #anime-top .ob-lineup-progress-label,#anime-top .ob-lineup-progress-period,#anime-top .ob-lineup-progress-meta{font-size:11.5px}
   #anime-top .ob-lineup-progress-period,#anime-top .ob-lineup-progress-meta{padding-inline-start:6px}
   #anime-top .ob-lineup-progress-meta{gap:2px 6px}
+  #anime-top .ob-lineup-progress-foot{margin-inline:-7px;margin-bottom:-5px;padding:3px 7px 4px}
   #anime-top .ob-lineup-progress-complete{font-size:11.5px}
   #anime-top.anime09.ob-live-r12 .n-season-13 .n-season-heading.ob-lineup-progress-ready>.n-season-chooser{padding-top:3px!important}
   #anime-top .n-season.ob-final-complete-r2 .ob-final-progress-label-r2{white-space:normal;line-height:1.15;max-width:107px}
