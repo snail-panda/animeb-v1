@@ -9,7 +9,7 @@
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:#e7eadc;color:var(--ink);font:15px/1.52 system-ui,-apple-system,'Segoe UI',sans-serif}
 a{color:inherit}button{font:inherit;cursor:pointer}
-header{background:#f9f8ed;border-bottom:1px solid #bdcab8;display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:8px max(16px,calc((100% - 1060px)/2))}
+header{position:sticky;top:0;z-index:20;background:#f9f8ed;border-bottom:1px solid #bdcab8;display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:8px max(16px,calc((100% - 1060px)/2))}
 .brand{font:900 27px/1 Georgia,serif;letter-spacing:-.055em;text-decoration:none}.language{display:inline-flex;align-items:center;gap:2px;padding:3px;background:rgba(247,240,252,.96);border:1px solid #dfcbea;border-radius:18px;box-shadow:0 2px 8px rgba(75,43,98,.10);font-family:'Fira Sans','Yu Gothic UI',sans-serif;white-space:nowrap}
 .language button{appearance:none;border:0;background:transparent;border-radius:14px;color:#7d678e;font:600 11px/1.25 'Fira Sans','Yu Gothic UI',sans-serif;padding:4px 10px;min-height:27px;cursor:pointer}
 .language button.selected{background:#78549b;color:#fff}.language button:focus-visible{outline:2px solid #55347b;outline-offset:2px}
@@ -21,8 +21,8 @@ h1{font:600 clamp(32px,5.4vw,52px)/1.05 Georgia,'Yu Mincho',serif;letter-spacing
 .mast-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .final-link,.jump-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:650;font-size:13px;border:1px solid #8b9c85;padding:9px 13px;min-height:39px;border-radius:3px;color:var(--green)}.jump-link{background:var(--green);border-color:var(--green);color:#fffdf2}
 .final-link:hover{background:#e7eddf}.jump-link:hover{background:#274834}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #9b7049;outline-offset:3px}
-section{margin-bottom:35px;scroll-margin-top:15px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;padding:0 0 11px;margin:0 0 12px;border-bottom:1px solid #b9c7b5}
-h2{font:600 clamp(24px,3vw,32px)/1.1 Georgia,'Yu Mincho',serif;letter-spacing:-.025em;margin:0}.section-note{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 15px;max-width:760px}.count{font-size:12px;white-space:nowrap;color:var(--muted);font-weight:600}
+section{margin-bottom:35px;scroll-margin-top:70px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;padding:0 0 11px;margin:0 0 12px;border-bottom:1px solid #b9c7b5}
+h2{font:600 clamp(24px,3vw,32px)/1.1 Georgia,'Yu Mincho',serif;letter-spacing:-.025em;margin:0}.section-note{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 15px;max-width:760px}.ranking-metric{font-size:12px;color:var(--muted);margin:-7px 0 15px;line-height:1.45}.count{font-size:12px;white-space:nowrap;color:var(--muted);font-weight:600}
 .post-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .post-card,.result-row{border:1px solid var(--line);border-radius:5px;background:var(--card);min-width:0}
 .post-card{display:grid;grid-template-columns:clamp(80px,11vw,110px) minmax(0,1fr);gap:13px;padding:13px;align-content:start}
@@ -36,18 +36,18 @@ h2{font:600 clamp(24px,3vw,32px)/1.1 Georgia,'Yu Mincho',serif;letter-spacing:-.
 .point:first-child{border:0}.point strong{font:700 clamp(18px,2.3vw,24px)/1.1 Georgia,serif;white-space:nowrap;color:var(--ink)}.point:first-child strong{color:#36734d}.point small{font:650 9px/1.2 system-ui;color:var(--muted);white-space:normal}
 .post-card .points{margin:3px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 0}
 .post-card .point strong{font-size:clamp(17px,2.2vw,21px)}
-.result-row{display:grid;grid-template-columns:48px 90px minmax(0,1fr) minmax(176px,218px);gap:14px;align-items:start;padding:14px;margin-bottom:8px}
+.result-row{display:grid;grid-template-columns:48px 90px minmax(0,1fr) minmax(196px,236px);gap:14px;align-items:start;padding:14px;margin-bottom:8px}
 .rank{font:700 36px/1 Georgia,serif;letter-spacing:-.045em;color:#7a8976;text-align:center;align-self:start;margin-top:6px}
 .result-row:nth-child(1) .rank{color:#a57a30}.result-row:nth-child(2) .rank{color:#929b98}.result-row:nth-child(3) .rank{color:#a77354}
 .rank .rank-label{display:block;font:600 9px/1.6 system-ui;letter-spacing:.08em;color:var(--muted)}
-.result-row .cover{width:100%;max-width:90px}.result-row .points{padding:5px 0;align-self:center;border:1px solid #dce2d2;border-radius:3px;background:#f0f3e8}
-.disclosures{display:flex;flex-direction:column;gap:5px;margin-top:8px}.disclosures details{min-width:0}.disclosures summary{font-size:12px;font-weight:650;color:var(--green);cursor:pointer;padding:5px 0;width:fit-content}
+.result-row .cover{width:100%;max-width:90px}.result-row .points{gap:0;padding:5px 0;align-self:center;border:1px solid #dce2d2;border-radius:3px;background:#f0f3e8}
+.result-row .point{padding-inline:4px}.result-row .point strong{font-size:clamp(18px,2vw,23px);font-weight:600}.disclosures{display:flex;flex-direction:column;gap:5px;margin-top:8px}.disclosures details{min-width:0}.disclosures summary{font-size:12px;font-weight:650;color:var(--green);cursor:pointer;padding:5px 0;width:fit-content}
 .disclosures details[open]{border-top:1px solid var(--line);padding-top:4px}.disclosures details p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin:6px 0}
 .breakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px 0}
 .breakdown div{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:4px 6px;background:#edeee2;border-radius:3px;font-size:11px;color:var(--muted)}.breakdown div strong{font-variant-numeric:tabular-nums;color:var(--ink)}
 .warning{font-size:11px!important;color:#925337}.note{font-size:13px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:11px;margin:20px 0 30px}
 @media(max-width:820px){.result-row{grid-template-columns:38px 76px minmax(0,1fr);gap:10px;padding:12px}.result-row .points{grid-column:3;grid-row:2;margin-top:-5px;align-self:start}.result-row .cover{grid-row:1/3}.result-row .rank{grid-row:1/3;font-size:31px}.result-row .title{font-size:18px}}
-@media(max-width:620px){main{width:calc(100% - 16px);margin:14px auto;padding:19px 12px 28px}.mast{padding-bottom:18px;margin-bottom:23px}.mast-actions{gap:8px}.mast-actions a{min-height:42px}.post-grid{grid-template-columns:1fr;gap:9px}.post-card{grid-template-columns:90px minmax(0,1fr);gap:12px;padding:10px}.result-row{grid-template-columns:31px 64px minmax(0,1fr);gap:8px;padding:10px 7px}.result-row .rank{font-size:27px}.result-row .title{font-size:16px}.result-row .point strong{font-size:19px}.result-row .point small{font-size:8px}.result-row .points{gap:0}.breakdown{grid-template-columns:1fr}.alt{font-size:10px}}
+@media(max-width:620px){main{width:calc(100% - 16px);margin:14px auto;padding:19px 12px 28px}.mast{padding-bottom:18px;margin-bottom:23px}.mast-actions{gap:8px}.mast-actions a{min-height:42px}.post-grid{grid-template-columns:1fr;gap:9px}.post-card{grid-template-columns:90px minmax(0,1fr);gap:12px;padding:10px}.result-row{grid-template-columns:31px 64px minmax(0,1fr);gap:8px;padding:10px 7px}.result-row .rank{font-size:27px}.result-row .title{font-size:16px}.result-row .point strong{font-size:clamp(14px,4.3vw,19px)}.result-row .point{padding-inline:2px}.result-row .point small{font-size:8px}.result-row .points{gap:0}.breakdown{grid-template-columns:1fr}.alt{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
@@ -104,7 +104,14 @@ function draw(){document.documentElement.lang=ja?'ja':'en';for(const [id,active]
   ),'section-note'));
   const grid=el('div',null,'post-grid');
   for(const row of round.entries){const card=el('article',null,'post-card'),body=names(row);body.append(el('p',(ja?'第'+String(row.episode).replace(/^ep\./i,'')+'話':row.episode)+(row.status==='Final Ep.'?t(' · Finale',' · 最終話'):''),'episode'),points(row,false),disclosures(row));card.append(cover(row),body);grid.append(card);}section.append(grid);root.append(section);}
- if(complete){const section=el('section');section.id='season-results';section.append(heading(t('Complete Season Ranking','全評価対象作品・全話視聴後'),complete.entries.length+t(' rated titles','作品')));const list=el('div',null,'results-list');
+ if(complete){const section=el('section');section.id='season-results';section.append(heading(t('Complete Season Ranking','全評価対象作品・全話視聴後'),complete.entries.length+t(' rated titles','作品')));
+  const postseasonTitles=new Set(rounds.flatMap(r=>r.entries.map(e=>key(e.title)))).size;
+  section.append(el('p',t(
+   'This ranking reflects the full-season evaluations of all '+complete.entries.length+' rated titles, including '+(postseasonTitles===1?'the one title':'the '+postseasonTitles+' titles')+' evaluated after '+cutoff+'. It is the complete-season result, separate from the official '+cutoff+' Final Ranking and the S.O.W. results for the 12-week competition, which remain unchanged.',
+   '上記のポストシーズン'+postseasonTitles+'作品の追加評価を含む、全評価対象'+complete.entries.length+'作品の全話視聴・評価完了後の順位とスコアです。'+cutoff+'で確定した公式最終ランキングおよび12週間のS.O.W.の結果とは別の集計であり、それらの公式結果に変更はありません。'
+  ),'section-note'));
+  section.append(el('p',t('WRP = Weekly Ranking Point · Full-season scores shown below.','WRP＝週間ランキングポイント（以下は全話評価後のシーズン集計値）。'),'ranking-metric'));
+  const list=el('div',null,'results-list');
   for(const row of complete.entries){const card=el('article',null,'result-row'),rank=el('div',null,'rank');rank.append(el('span',String(row.rank).padStart(2,'0')),el('span',t('RANK','順位'),'rank-label'));const body=names(row);body.append(el('p',t('Ep. '+row.episode,row.episode+'話'),'episode'),disclosures(row));card.append(rank,cover(row),body,points(row,true));list.append(card);}section.append(list);root.append(section);
  }else{ root.append(el('p',t('Complete season results are not yet available.','全話視聴後の集計はまだありません。'),'note'));}
 }
