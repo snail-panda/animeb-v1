@@ -1,16 +1,37 @@
 /* S.O.W. Fantasy — twelve-round season core, R2.5. Pure computations; no DOM or localStorage. */
 (function(global){'use strict';
- function normalizePublishedWeek(raw,expectedWeek){
+ // Final is an alias only when the same season's official index announces it.
+ function publishedFinalWeek(index,maxRounds=12){
+  const label=String(index?.final??'').trim();
+  const m=label.match(/^week\s+(\d{1,2})$/i);
+  if(!m||!Array.isArray(index?.weeks))return null;
+  const n=Number(m[1]);
+  return n>=1&&n<=maxRounds&&index.weeks.some(x=>{const w=String(x).trim().match(/^week\s+(\d{1,2})$/i);return w&&Number(w[1])===n;})?n:null;
+ }
+ function normalizePublishedWeek(raw,expectedWeek,officialFinalWeek=null,maxRounds=12){
   if(!raw||!raw.meta||!raw.meta.weekly_ranking_reference||!Array.isArray(raw.meta.weekly_ranking_reference.entries))throw Error('Missing full ranking reference');
-  const match=String(raw.meta.week||'').match(/\d+/),wk=match?Number(match[0]):NaN;
-  if(wk!==expectedWeek)throw Error('Wrong ranking week');
+  if(!Number.isInteger(expectedWeek)||expectedWeek<1||expectedWeek>maxRounds)throw Error('Outside official competition');
+  const label=String(raw.meta.week||'').trim();
+  const match=label.match(/^week\s+(\d{1,2})$/i),wk=match?Number(match[1]):NaN;
+  const alias=/^(?:week\s+)?final$/i.test(label);
+  const officialFinal=expectedWeek===officialFinalWeek;
+  if(wk!==expectedWeek&&!(alias&&officialFinal))throw Error('Wrong ranking week');
   const input=raw.meta.weekly_ranking_reference.entries;
-  const declared=Number(raw.meta.status?.ratedThisWeek??input.length);
-  if(!Number.isInteger(declared)||declared<1||input.length!==declared)throw Error('Incomplete weekly ranking reference');
+  const seasonCount=Number(raw.meta.status?.ratedThisWeek??input.length);
+  if(!Number.isInteger(seasonCount)||seasonCount<1||!input.length)throw Error('Incomplete weekly ranking reference');
+  const aggregate=officialFinal&&(alias||raw.meta.presentation?.seasonSatisfaction!=null);
+  if(input.length!==seasonCount){
+   // Final page reports the whole season count; use its explicitly supplied weekly reference.
+   // The season standings must corroborate the roster, never supply weekly ranks or WRP.
+   if(!aggregate||input.length>seasonCount||!Array.isArray(raw.entries)||raw.entries.length!==seasonCount)throw Error('Incomplete weekly ranking reference');
+   const roster=new Set(raw.entries.map(e=>e?.kv));
+   if(roster.size!==seasonCount||[...roster].some(id=>typeof id!=='string'||!id)||input.some(e=>!roster.has(e?.kv)))throw Error('Final weekly reference outside season roster');
+  }
+  const declared=input.length;
   const seen=new Set();
   const entries=input.map(e=>{
-   const r=Number(e.rank),wrp=Number(e.wrp_score),id=String(e.kv||'');
-   if(!id||!Number.isInteger(r)||r<1||r>declared||!Number.isFinite(wrp)||seen.has(id))throw Error('Invalid ranking entry');
+   const r=Number(e.rank),wrp=Number(e.wrp_score),id=e.kv;
+   if(typeof id!=='string'||!id||e.wrp_score==null||e.wrp_score===''||!Number.isInteger(r)||r<1||r>declared||!Number.isFinite(wrp)||seen.has(id))throw Error('Invalid ranking entry');
    seen.add(id);return {id,title:e.title||id,ja:e.jpTitle||e.title||id,r,wrp};
   }).sort((a,b)=>a.r-b.r);
   for(let i=0;i<entries.length;i++)if(entries[i].r!==i+1)throw Error('Non-consecutive ranking');
@@ -83,5 +104,5 @@
   const bonus=highest<=3?o.t3:highest<=5?o.t5:highest<=10?o.t10:0;
   return {w:week.w,total:total+bonus,bonus,bonusType,pieces};
  }
- global.SOWFantasyCoreR25=Object.freeze({score,normalizePublishedWeek,situation});
+ global.SOWFantasyCoreR25=Object.freeze({score,normalizePublishedWeek,publishedFinalWeek,situation});
 })(window);

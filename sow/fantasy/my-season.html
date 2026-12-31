@@ -682,7 +682,7 @@ html[lang=ja] #sowCommissioner .admin-facts dt,html[lang=ja] #sowCommissioner .a
 <section class="panel" id="matchRecord"><div class="eyebrow">04 / THE MATCH RECORD</div><h2>Round by round.</h2><p class="section-note">週間順位はその週の勝負。総合順位はそこまでの積み重ね。比較相手は<strong>23の事前固定テストチーム</strong>。上のリーグ表で編成を確認できます。実在の参加者ではありません。</p><div id="comparison"></div><details class="r34-fold"><summary>Compare scoring rules</summary><div id="scoringAudit" class="scoring-audit" aria-live="polite"></div></details><p class="footnote">現行方式の基礎得点は <strong>Points Lab v0.3と同一</strong>（WRP 3.0、順位点20、作品数補正4、枠・Captain・D大穴倍率）。チーム成績ボーナスは新試算（旧ABC方式とは異なります）。今表示している補欠・Dropped猶予は現行の試験ルールで、正式決定ではありません。補欠のCaptain倍率は適用しません（試験案）。</p></section><section class="panel journal" id="journal"><div class="eyebrow">05 / BEYOND THE SCORE</div><h2 data-r352-ja="数字の向こうにあるシーズン。">The season, between the numbers.</h2><p class="section-note" data-r352-ja="得点が動いた理由、リーグ内での変化、直近の成績を、選択した週まで振り返ります。">Explore what drove your score, how your team fared against its rivals, and recent results through the selected week.</p><div id="journalBody" aria-live="polite"></div><p class="journal-caveat" data-r352-ja="※ 対象外決定は公開された週間ランキングJSONの meta.drop_decisions を参照。W05『#ゾンビさがしてます』と『アオのハコ』、W06『転生ゴブリンだけど質問ある？』の休止は個別確認した記録です。欠場理由が未確認のときは未確認として扱い、自動補欠は起用しません。比較相手は固定仮想チーム。補欠・In-Between・正式交代は未確定です。">Drop decisions use the published weekly ranking JSON (meta.drop_decisions). The W05 hiatuses of #Zombie Sagashitemasu and Blue Box, and the W06 hiatus of the Goblin title were individually verified. Unverified absences do not trigger automatic substitution. Rivals are fixed simulated teams; backup, multi-group and permanent replacement rules remain provisional.</p></section></div></main><footer class="footer"><span>S.O.W. FANTASY · R3.4 · 24-TEAM TEST</span><a id="r356Lab" href="lab.html" hidden>OPEN POINTS LAB v0.3</a></footer></div>
 <script src="r34-language.js?v=1"></script>
 <script src="season-config-r25.js?v=r27"></script>
-<script src="season-core-r25.js?v=r25"></script>
+<script src="season-core-r25.js?v=final-r1"></script>
 <script src="season-roles-r26.js?v=r26"></script>
 <script src="league-seeds-r27.js?v=r27"></script>
 <script src="season-classification-r30.js?v=1"></script>
@@ -1176,7 +1176,9 @@ async function refreshPublishedRounds(){
   const response=await fetch(SEASON_CONFIG.indexUrl,{cache:'no-cache'});
   if(!response.ok)throw Error('Index HTTP '+response.status);
   const index=await response.json();
-  const published=index?.[String(SEASON_CONFIG.year)]?.[SEASON_CONFIG.season]?.weeks;
+  const indexSeason=index?.[String(SEASON_CONFIG.year)]?.[SEASON_CONFIG.season];
+  const published=indexSeason?.weeks;
+  const officialFinal=window.SOWFantasyCoreR25.publishedFinalWeek(indexSeason,SEASON_CONFIG.rounds);
   if(!Array.isArray(published))throw Error('Season index unavailable');
   const announced=new Set(published.map(x=>Number(String(x).match(/\d+/)?.[0])).filter(Number.isFinite));
   let added=0;
@@ -1186,7 +1188,7 @@ async function refreshPublishedRounds(){
    const weekResponse=await fetch(url,{cache:'no-cache'});
    if(!weekResponse.ok)throw Error('W'+week+' HTTP '+weekResponse.status);
    const raw=await weekResponse.json();
-   const parsed=window.SOWFantasyCoreR25.normalizePublishedWeek(raw,week);
+   const parsed=window.SOWFantasyCoreR25.normalizePublishedWeek(raw,week,officialFinal,SEASON_CONFIG.rounds);
    // Explicit title-level evidence only; an absent ranking or a count alone is not a hiatus.
    const broadcast=raw.meta?.broadcast_status;
    const ratedIds=new Set(parsed.week.entries.map(e=>e.id));
