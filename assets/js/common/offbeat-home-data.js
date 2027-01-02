@@ -4,17 +4,31 @@
  'use strict';
   // Post Index v4.3: structured ledger; old HTML no longer required for publishing.
   // Unknown/special routes stay preserved in the ledger but are not yet drawn in Anime Archive.
-  function fromPostIndex(data){
+  function featureState(list){
+ const ordered=list.filter(p=>p.status==='published'&&p.published?.iso&&p.url).sort((a,b)=>b.published.iso.localeCompare(a.published.iso));
+ const first=ordered.find(x=>['ranking','annual','postseason','recommendation','tier'].includes(x.type));
+ if(!first)return {limit:3};
+ const prelim=first.type==='ranking'&&first.season==='winter'&&Number(first.week)===0;
+ const year=Number(first.year)-(prelim?1:0);
+ const fallEnd=first.season==='fall'&&(first.stage==='final'||Number(first.week)>=12||first.type==='postseason');
+ const annual=ordered.find(p=>p.type==='annual'&&p.url==='anime/annual/'+year+'/index.html');
+ const winter=ordered.find(p=>p.type==='ranking'&&p.url==='ranking/'+(year+1)+'/winter/week00/index.html');
+ const closing=fallEnd||first.type==='annual'||prelim;
+ return {limit:closing?5:3,year,annual,winter,closing};
+}
+function fromPostIndex(data){
     if(data?.schemaVersion!==1||!Array.isArray(data.posts))throw Error('invalid post index schema');
     const list=[];
+    window.obRecentLimit=featureState(data.posts).limit;
     for(const e of data.posts){
+      if(e.status&&e.status!=='published')continue;
       const p=readPath(e.url||'');if(!p)continue;
       const rawImg=String(e.image?.src||'');let image='';
       if(rawImg){try{const u=new URL(rawImg,base);if(u.origin===base.origin&&u.pathname.startsWith(base.pathname))image=u.href;}catch{}}
       const title=String(e.title?.display||'');
       const intro=String(e.intro?.en||e.intro?.ja||'');
       const entry=create(p,{title,date:String(e.published?.iso||''),image,intro});
-       entry.intro_en=String(e.intro?.en||'');
+       entry.title_ja=String(e.title?.ja||"");entry.intro_en=String(e.intro?.en||'');
        entry.intro_ja=String(e.intro?.ja||'');
       entry.period=String(e.period?.display||'');
       entry.episodes=String(e.episodes?.display||'');
@@ -39,9 +53,14 @@
  const fmt=n=>String(n).padStart(2,'0');
  const nice=s=>s[0].toUpperCase()+s.slice(1);
  const allowed=/^(ranking|tierlist|features\/recommend)\/(\d{4})\/(winter|spring|summer|fall)\/week(\d{2})\/(?:index|tierlist)\.html$/i;
- function readPath(href){try{const u=new URL(href,base);if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname))return null;const rel=u.pathname.slice(base.pathname.length),m=rel.match(allowed);return m?{rel,kind:m[1],year:m[2],season:m[3].toLowerCase(),week:m[4]}:null;}catch{return null;}}
- const type=p=>p.kind==='ranking'?'ranking':p.kind==='tierlist'?'tier':'recommendation';
- const key=p=>Number(p.year)*1000+order[p.season]*100+Number(p.week);
+ function readPath(href){
+ const a=/^anime\/annual\/(\d{4})\/index\.html$/.exec(href);
+ if(a)return {rel:href,kind:'annual',year:a[1],season:'annual',week:''};
+ const ps=/^ranking\/(\d{4})\/(winter|spring|summer|fall)\/postseason\/index\.html$/.exec(href);
+ if(ps)return {rel:href,kind:'postseason',year:ps[1],season:ps[2],week:''};
+ try{const u=new URL(href,base);if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname))return null;const rel=u.pathname.slice(base.pathname.length),m=rel.match(allowed);return m?{rel,kind:m[1],year:m[2],season:m[3].toLowerCase(),week:m[4]}:null;}catch{return null;}}
+ const type=p=>['annual','postseason'].includes(p.kind)?p.kind:p.kind==='ranking'?'ranking':p.kind==='tierlist'?'tier':'recommendation';
+ const key=p=>Number(p.year)*1000+(order[p.season]??4)*100+(p.kind==="postseason"?15:Number(p.week));
  const dateOf=s=>{const n=Date.parse(s||'');return Number.isFinite(n)?new Date(n).toISOString().slice(0,10):''};
  function create(p,info={}){return {...p,category:'ANIME',type:type(p),url:new URL(p.rel,base).href,title:p.kind==='ranking'?`${p.year} ${nice(p.season)} — ${p.week==='00'?'Preliminary Ranking, Week 00':'Weekly Anime Ranking, Week '+p.week}`:(info.title||`${p.year} ${nice(p.season)} — ${type(p)==='tier'?'Tier List':'Recommendations'}`),date:info.date||'',image:info.image||'',intro:info.intro||'',excerpt:info.intro||'',originalTitle:info.title||''};}
  function fromLegacy(html){const doc=new DOMParser().parseFromString(html,'text/html'),list=[];doc.querySelectorAll('.post-card').forEach(card=>{
@@ -64,7 +83,7 @@
    const fixLinks=()=>{document.querySelectorAll('#greenNav a').forEach(a=>{if(a.textContent.trim()==='RANKING')a.href=latest.url;});};fixLinks();window.addEventListener('hashchange',()=>requestAnimationFrame(fixLinks));
    document.querySelectorAll('.n-contents a').forEach(a=>{if(a.getAttribute('href')?.includes('/ranking/2026/fall/week03/'))a.href=latest.url;});
  }
- function render(){renderRecent('#recentPosts',posts.slice(0,5));if(typeof nRenderRecent==='function')nRenderRecent();if(typeof renderAnime==='function')renderAnime(document.querySelector('[data-filter][aria-pressed="true"]')?.dataset.filter||'all');updateMenu();}
+ function render(){renderRecent('#recentPosts',posts.slice(0,window.obRecentLimit||3));if(typeof nRenderRecent==='function')nRenderRecent();if(typeof renderAnime==='function')renderAnime(document.querySelector('[data-filter][aria-pressed="true"]')?.dataset.filter||'all');updateMenu();}
  async function load(){const results=await Promise.allSettled([
     fetch(new URL('posts-index.json',base),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('post index '+r.status);return r.json()}),
     fetch(new URL('weekly-rankings.json',base),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('manifest '+r.status);return r.json()})
@@ -73,7 +92,7 @@
  const map=new Map();for(const p of manifest)map.set(p.rel,p);for(const p of indexed)map.set(p.rel,{...map.get(p.rel),...p});const items=[...map.values()];
  if(!items.length){for(const selector of ['#recentPosts','#animeRecentPosts','#animeArchive']){const node=document.querySelector(selector);if(node)node.textContent='Published posts are temporarily unavailable.';}return;}
  items.sort((a,b)=>{if(!a.date||!b.date)return key(b)-key(a);return Date.parse(b.date)-Date.parse(a.date)||key(b)-key(a);});posts.splice(0,posts.length,...items);
- for(const name of Object.keys(archiveEntries))delete archiveEntries[name];for(const p of items)archiveEntries[[p.type,p.year,p.season,p.week].join('|')]=p.url;
+ for(const name of Object.keys(archiveEntries))delete archiveEntries[name];for(const p of items)if(p.week)archiveEntries[[p.type,p.year,p.season,p.week].join('|')]=p.url;
  // Only the final round needs its cumulative period; use actual published JSON.
  const last=items.filter(p=>p.type==='ranking'&&p.week!=='00').sort((a,b)=>key(b)-key(a))[0];
  if(last&&(last.week==='12'||last.isFinal)){

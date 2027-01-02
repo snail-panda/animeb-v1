@@ -1,8 +1,110 @@
 {
   "schemaVersion": 1,
   "format": "OFFBEAT Post Index",
-  "updatedAt": "2026-12-30T04:38:52.534Z",
+  "updatedAt": "2027-01-02T08:45:00.000Z",
   "posts": [
+    {
+      "id": "post:anime/annual/2026/index.html",
+      "category": "ANIME",
+      "type": "annual",
+      "year": 2026,
+      "season": null,
+      "week": null,
+      "url": "anime/annual/2026/index.html",
+      "status": "published",
+      "published": {
+        "iso": "2027-01-02",
+        "display": "January 2, 2027"
+      },
+      "period": {
+        "display": ""
+      },
+      "stage": "annual",
+      "topN": 20,
+      "title": {
+        "en": "My Top 20 Anime of 2026",
+        "ja": "2026年アニメ年間ベスト20",
+        "display": "My Top 20 Anime of 2026",
+        "html": "My Top 20 Anime of 2026"
+      },
+      "intro": {
+        "en": "My 20 favorites across all four seasons, plus ten more titles in the East–West Banzuke.",
+        "ja": "冬から秋まで、心に残った20作品を発表。東西番付には、今年の冥力士10人が勢ぞろい。",
+        "html": "My 20 favorites across all four seasons, plus ten more titles in the East–West Banzuke."
+      },
+      "image": {
+        "src": "anime/annual/2026/cover.webp",
+        "alt": "My Top 20 Anime of 2026",
+        "wrapperClass": "post-image",
+        "wrapperStyle": ""
+      },
+      "labels": [
+        {
+          "text": "Annual Review",
+          "className": "tag-label"
+        }
+      ],
+      "tags": [
+        "2026",
+        "Annual Review"
+      ],
+      "tagsRaw": "2026,Annual Review",
+      "originalCardHtml": "<article class=\"post-card\" data-tags=\"2026,Annual Review\"><div class=\"post-image\"><a href=\"anime/annual/2026/index.html\"><img src=\"anime/annual/2026/cover.webp\" alt=\"My Top 20 Anime of 2026\"></a></div><div class=\"post-content\"><span class=\"tag-label\">Annual Review</span><h2 class=\"post-title\">My Top 20 Anime of 2026</h2><p class=\"post-date\">January 2, 2027</p><p class=\"post-excerpt\">My 20 favorites across all four seasons, plus ten more titles in the East–West Banzuke.</p><a class=\"read-more\" href=\"anime/annual/2026/index.html\">Read more</a></div></article>",
+      "source": {
+        "kind": "postcard-4.4"
+      }
+    },
+    {
+      "id": "post:ranking/2026/fall/postseason/index.html",
+      "category": "ANIME",
+      "type": "postseason",
+      "year": 2026,
+      "season": "fall",
+      "week": null,
+      "url": "ranking/2026/fall/postseason/index.html",
+      "status": "published",
+      "published": {
+        "iso": "2027-01-02",
+        "display": "January 2, 2027"
+      },
+      "period": {
+        "display": ""
+      },
+      "stage": "postseason",
+      "topN": null,
+      "title": {
+        "en": "Fall 2026 — Postseason Results",
+        "ja": "2026年秋アニメ 全話視聴後の集計",
+        "display": "Fall 2026 — Postseason Results",
+        "html": "Fall 2026 — Postseason Results"
+      },
+      "intro": {
+        "en": "The remaining episodes are in. Here are the completed season results and individual ratings.",
+        "ja": "最終週のあとに放送されたエピソードも含め、全話視聴後の集計と作品別の評価をまとめました。",
+        "html": "The remaining episodes are in. Here are the completed season results and individual ratings."
+      },
+      "image": {
+        "src": "images/key-visuals/2026/fall/seitokai.webp",
+        "alt": "Fall 2026 — Postseason Results",
+        "wrapperClass": "post-image",
+        "wrapperStyle": ""
+      },
+      "labels": [
+        {
+          "text": "Postseason",
+          "className": "tag-label"
+        }
+      ],
+      "tags": [
+        "2026",
+        "Postseason"
+      ],
+      "tagsRaw": "2026,Postseason",
+      "originalCardHtml": "<article class=\"post-card\" data-tags=\"2026,Postseason\"><div class=\"post-image\"><a href=\"ranking/2026/fall/postseason/index.html\"><img src=\"images/key-visuals/2026/fall/seitokai.webp\" alt=\"Fall 2026 — Postseason Results\"></a></div><div class=\"post-content\"><span class=\"tag-label\">Postseason</span><h2 class=\"post-title\">Fall 2026 — Postseason Results</h2><p class=\"post-date\">January 2, 2027</p><p class=\"post-excerpt\">The remaining episodes are in. Here are the completed season results and individual ratings.</p><a class=\"read-more\" href=\"ranking/2026/fall/postseason/index.html\">Read more</a></div></article>",
+      "source": {
+        "kind": "postcard-4.4"
+      }
+    },
     {
       "id": "post:features/recommend/2026/fall/week12/index.html",
       "category": "ANIME",

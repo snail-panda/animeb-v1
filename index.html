@@ -1867,7 +1867,14 @@ main[data-view="language"] .offbeat-language-launch .offbeat-language-descriptio
   main[data-view="language"] .offbeat-language-launch .offbeat-language-description{font-size:16px}
 }
 </style>
-</head>
+<style>
+#anime-top .n-archive-filters .filters{flex-wrap:wrap}
+#anime-top .n-atype-annual{background:#365647;color:#fff9e7}
+#anime-top .n-atype-postseason{background:#eee3ce;color:#684529}
+#anime-top #obLiveUpdatesListR4:not([hidden]){position:static;max-height:none;height:auto;overflow:visible}
+#anime-top #obLiveUpdatesR2{height:auto;max-height:none;overflow:visible}
+#animeArchive [data-type="annual"] .thumb img{object-position:75% center}
+</style></head>
 <body>
 <div class="site">
 <header class="global">
@@ -2048,7 +2055,7 @@ main[data-view="language"] .offbeat-language-launch .offbeat-language-descriptio
 <section aria-label="Anime posts archive" class="n-archive" id="animeArticles">
 <div class="n-archive-heading"><div><small>EXPLORE THE BACK CATALOGUE</small><h2>Posts &amp; Archive</h2></div><span>Choose a season or a post type.</span></div>
 <div class="n-archive-filters"><div aria-label="Filter by season" class="n-season-filters"><button aria-pressed="true" class="h-season-btn is-selected" data-season-filter="all" type="button">ALL SEASONS</button><button aria-pressed="false" class="h-season-btn" data-season-filter="2026-fall" type="button">2026 FALL</button><button aria-pressed="false" class="h-season-btn" data-season-filter="2026-summer" type="button">2026 SUMMER</button></div>
-<div aria-label="Filter by article type" class="filters"><button aria-pressed="true" class="filter-button" data-filter="all">ALL POSTS</button><button aria-pressed="false" class="filter-button" data-filter="ranking">RANKINGS</button><button aria-pressed="false" class="filter-button" data-filter="tier">TIER LISTS</button><button aria-pressed="false" class="filter-button" data-filter="recommendation">RECOMMENDATIONS</button></div>
+<div aria-label="Filter by article type" class="filters"><button aria-pressed="true" class="filter-button" data-filter="all">ALL POSTS</button><button aria-pressed="false" class="filter-button" data-filter="ranking">RANKINGS</button><button aria-pressed="false" class="filter-button" data-filter="tier">TIER LISTS</button><button aria-pressed="false" class="filter-button" data-filter="recommendation">RECOMMENDATIONS</button><button class="filter-button" aria-pressed="false" data-filter="annual">ANNUAL REVIEW</button><button class="filter-button" aria-pressed="false" data-filter="postseason">POSTSEASON</button></div>
 </div>
 <div class="n-index-filters" aria-label="Independent archive filters">
   <label for="offbeatArchiveYearFilter">YEAR <select id="offbeatArchiveYearFilter"><option value="all">ALL YEARS</option></select></label>
@@ -2127,7 +2134,7 @@ const $=(s,root=document)=>root.querySelector(s);
 function displayDate(s){if(!s)return '—';return new Date(`${s}T12:00:00Z`).toLocaleDateString('en-US',{month:'short',day:'2-digit',year:'numeric',timeZone:'UTC'}).toUpperCase();}
 function el(name,cls,text){const item=document.createElement(name);if(cls)item.className=cls;if(text!==undefined)item.textContent=text;return item;}
 function makePostRow(post){
- const li=el('li');li.append(el('span','post-date',displayDate(post.date)),el('span','post-cat',post.category+' / '+(post.type==='tier'?'TIER':post.type==='ranking'?'RANKING':'PICKS')));
+ const li=el('li');li.append(el('span','post-date',displayDate(post.date)),el('span','post-cat',post.category+' / '+(post.type==='annual'?'ANNUAL REVIEW':post.type==='postseason'?'POSTSEASON':post.type==='tier'?'TIER':post.type==='ranking'?'RANKING':'PICKS')));
  const a=el('a','post-name',post.title);a.href=post.url;li.append(a);return li;
 }
 function renderRecent(selector,items){const list=$(selector);if(!list)return;list.replaceChildren(...items.map(makePostRow));}
@@ -2164,7 +2171,7 @@ function makeCard(post,featured=false){
  const body=el('div','card-body');
  const match=post.url.match(/\/(20\d\d)\/(winter|spring|summer|fall)\//i);
  const seasonText=match?match[1]+' '+match[2].toUpperCase():'';
- const typeText=post.type==='ranking'?'RANKING':post.type==='tier'?'TIER LIST':'RECOMMENDATIONS';
+ const typeText=post.type==='annual'?'ANNUAL REVIEW':post.type==='postseason'?'POSTSEASON':post.type==='ranking'?'RANKING':post.type==='annual'?'ANNUAL REVIEW':post.type==='postseason'?'POSTSEASON':post.type==='tier'?'TIER LIST':'RECOMMENDATIONS';
  const categories=el('div','n-archive-categories');
  categories.append(el('span','n-atype n-atype-'+post.type,typeText));
  if(seasonText)categories.append(el('span','n-aseason n-aseason-'+(match?match[2].toLowerCase():'other'),seasonText));
@@ -2206,7 +2213,8 @@ function renderAnime(filter='all'){
  if(!data.length)container.append(el('p','callout','No published entries in this preview yet.'));
 }
 function setupFilters(){document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
- const value=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));renderAnime(value);
+ const value=button.dataset.filter;
+ if(value==='annual'){const select=document.getElementById('offbeatArchiveSeasonFilter');if(select)select.value='all';document.querySelectorAll('[data-season-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.seasonFilter==='all')))}document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));renderAnime(value);
  }));}
 function setupArchive(){
  const type=$('#archiveType'),season=$('#archiveSeason'),week=$('#archiveWeek'),go=$('#archiveGo'),result=$('#archiveResult');if(!go)return;
@@ -2226,7 +2234,7 @@ function setupMenu(){const button=$('#menuToggle'),drawer=$('#menuDrawer');if(!b
  document.addEventListener('click',e=>{if(!drawer.hidden&&!drawer.contains(e.target)&&!button.contains(e.target))close();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 }
-document.addEventListener('DOMContentLoaded',()=>{setupMenu();setupArchive();renderRecent('#recentPosts',posts.slice(0,5));renderRecent('#animeRecentPosts',posts.slice(0,4));renderAnime();setupFilters();});
+document.addEventListener('DOMContentLoaded',()=>{setupMenu();setupArchive();renderRecent('#recentPosts',posts.slice(0,window.obRecentLimit||3));renderRecent('#animeRecentPosts',posts.slice(0,4));renderAnime();setupFilters();});
 </script><script>
 function switchView(){
  const raw=(location.hash||'#home').slice(1);
@@ -2256,11 +2264,11 @@ document.addEventListener('DOMContentLoaded',()=>{const jump=document.querySelec
 /* Study 09: Presentation only, using the site's existing mock post dataset. */
 function nRenderRecent(){
  const ul=document.getElementById('animeRecentPosts');if(!ul||typeof posts==='undefined')return;
- const entries=posts.slice(0,5);ul.replaceChildren();
+ const entries=posts.slice(0,window.obRecentLimit||3);ul.replaceChildren();
  entries.forEach(post=>{
   const li=document.createElement('li');
   const date=document.createElement('span');date.className='post-date';date.textContent=displayDate(post.date);
-  const cat=document.createElement('span');cat.className='post-cat n-post-cat-'+post.type;cat.textContent=post.type==='tier'?'TIER LIST':post.type==='ranking'?'RANKING':'PICKS';
+  const cat=document.createElement('span');cat.className='post-cat n-post-cat-'+post.type;cat.textContent=post.type==='annual'?'ANNUAL REVIEW':post.type==='postseason'?'POSTSEASON':post.type==='tier'?'TIER LIST':post.type==='ranking'?'RANKING':'PICKS';
   const title=document.createElement('a');title.className='post-name';title.href=post.url;title.textContent=post.title;
   li.append(date,cat,title);ul.append(li);
  });
@@ -2316,7 +2324,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   });
 })();
 </script>
-<script defer="True" src="assets/js/common/offbeat-home-data.js?v=20261227-final-r1"></script><script id="offbeat-postindex-facets-r2d">
+<script defer="True" src="assets/js/common/offbeat-home-data.js?v=annual8"></script><script id="offbeat-postindex-facets-r2d">
 function offbeatSyncIndexFilters(){
   const year=document.getElementById('offbeatArchiveYearFilter');
   const season=document.getElementById('offbeatArchiveSeasonFilter');
@@ -2355,11 +2363,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   <script defer src="assets/js/common/offbeat-week-peek-discovery-r15.js?v=15"></script>
 <script defer src="assets/js/common/offbeat-lineup-data-r52.js?v=20261230-periods-r1"></script>
 <script defer src="assets/js/common/offbeat-season-experience-r3.js?v=95"></script>
-<script defer src="assets/js/common/offbeat-anime-home-i18n-r2.js?v=20261227-final-r1"></script>
+<script defer src="assets/js/common/offbeat-anime-home-i18n-r2.js?v=annual8"></script>
 <script defer src="assets/js/common/season-explorer-r16.js?v=17"></script>
 <script defer src="assets/js/common/season-explorer-r20.js?v=25"></script>
 <script defer src="assets/js/common/offbeat-sow-about-r1.js?v=2"></script>
-<script defer src="assets/js/common/offbeat-anime-home-live-r12.js?v=20261230-lineup-r2"></script>
+<script defer src="assets/js/common/offbeat-anime-home-live-r12.js?v=annual8"></script>
 <script defer src="assets/js/common/offbeat-anime-home-live-r12-repair3.js?v=3"></script>
 <script defer src="assets/js/common/offbeat-anime-home-live-r12-repair4.js?v=4"></script>
 <script defer src="assets/js/common/offbeat-anime-home-live-r12-repair5.js?v=5"></script>

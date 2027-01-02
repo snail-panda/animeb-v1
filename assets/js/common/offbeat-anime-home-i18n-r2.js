@@ -117,6 +117,8 @@
     ['.anime09 .n-season-filters [data-season-filter="2026-summer"]','2026年夏'],
     ['.anime09 .filters [data-filter="all"]','すべての投稿'],
     ['.anime09 .filters [data-filter="ranking"]','ランキング'],
+    ['.anime09 .filters [data-filter="annual"]','年間特集'],
+    ['.anime09 .filters [data-filter="postseason"]','ポストシーズン'],
     ['.anime09 .filters [data-filter="tier"]','ティアリスト'],
     ['.anime09 .filters [data-filter="recommendation"]','おすすめ'],
     ['.anime09 .n-legacy','以前のサイトを見る'],
@@ -253,7 +255,7 @@
     dynamic(find('.anime09 #animeTier .n-feature-label'),()=>`${year}年${seasons[ss]}・その他の特集`);
     dynamic(find('.anime09 .n-prev-header em'),s=>seasonName(s));
     // The archive is populated asynchronously and can be rebuilt by filters.
-    root.querySelectorAll('#animeRecentPosts .post-cat, #animeArchive .n-atype, #animeSearchResults small').forEach(el=>dynamic(el,s=>s.replace(/\bTIER LIST\b/gi,'ティアリスト').replace(/\bRANKING\b/gi,'ランキング').replace(/\bRECOMMENDATIONS\b/gi,'おすすめ').replace(/\bPICKS\b/gi,'おすすめ')));
+    root.querySelectorAll('#animeRecentPosts .post-cat, #animeArchive .n-atype, #animeSearchResults small').forEach(el=>dynamic(el,s=>s.replace(/ANNUAL REVIEW/g,'年間特集').replace(/POSTSEASON/g,'ポストシーズン').replace(/\bTIER LIST\b/gi,'ティアリスト').replace(/\bRANKING\b/gi,'ランキング').replace(/\bRECOMMENDATIONS\b/gi,'おすすめ').replace(/\bPICKS\b/gi,'おすすめ')));
     root.querySelectorAll('#animeArchive .n-aseason').forEach(el=>dynamic(el,seasonName));
     root.querySelectorAll('#animeArchive .n-published').forEach(el=>dynamic(el,s=>'公開：'+(timestamp(s)||s.replace(/^Published\s*/i,''))));
     root.querySelectorAll('#animeArchive .n-aperiod').forEach(el=>dynamic(el,periodJP));
@@ -271,6 +273,8 @@
       if(lbl)change(el,lbl);
     });
     root.querySelectorAll('#animeArchive .n-archive-row h3 a,#animeRecentPosts .post-name').forEach(el=>{
+      const extra=typeof posts!=='undefined'&&posts.find(p=>p.url===el.href&&['annual','postseason'].includes(p.type));
+      if(extra&&extra.title_ja){dynamic(el,()=>extra.title_ja);return;}
       dynamic(el,s=>seasonName(s).replace(/Weekly Anime(?: Final)? Ranking/gi,'週間アニメランキング').replace(/Preliminary Ranking/gi,'予選ランキング').replace(/Midseason Recommendations/gi,'ミッドシーズンのおすすめ作品').replace(/Enjoyment Ranking/gi,'満足度ランキング').replace(/\bWeek\s*0?(\d+)\b/gi,'第$1週'));
     });
     bilingualArchiveIntros();

@@ -7,6 +7,20 @@
   const root=document.querySelector('#anime-top.anime09');
   if(!root || root.dataset.obLiveR5) return;
   const base=new URL('./',document.baseURI);
+  function featureState(list){
+ const ordered=list.filter(p=>p.status==='published'&&p.published?.iso&&p.url).sort((a,b)=>b.published.iso.localeCompare(a.published.iso));
+ const first=ordered.find(x=>['ranking','annual','postseason','recommendation','tier'].includes(x.type));
+ if(!first)return {limit:3};
+ const prelim=first.type==='ranking'&&first.season==='winter'&&Number(first.week)===0;
+ const year=Number(first.year)-(prelim?1:0);
+ const fallEnd=first.season==='fall'&&(first.stage==='final'||Number(first.week)>=12||first.type==='postseason');
+ const annual=ordered.find(p=>p.type==='annual'&&p.url==='anime/annual/'+year+'/index.html');
+ const winter=ordered.find(p=>p.type==='ranking'&&p.url==='ranking/'+(year+1)+'/winter/week00/index.html');
+ const closing=fallEnd||first.type==='annual'||prelim;
+ return {limit:closing?5:3,year,annual,winter,closing};
+}
+const indexRequest=fetch(new URL('posts-index.json',base),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const featurePlan=indexRequest.then(d=>featureState(d?.posts||[]));
   const manifestPath=new URL('weekly-rankings.json',base);
   const $=(selector,context=root)=>context.querySelector(selector);
   const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=String(text);return x;};
@@ -212,13 +226,13 @@
     const more=bilingual(el('button','ob-live-updates-cta'),'最近の更新を見る ＋','RECENT UPDATES ＋');
     more.type='button';more.setAttribute('aria-controls','obLiveUpdatesListR4');more.setAttribute('aria-expanded','false');
     const feed=el('div','ob-live-updates-list');feed.id='obLiveUpdatesListR4';feed.hidden=true;
-    const toggleUpdates=(state)=>{feed.hidden=!state;more.setAttribute('aria-expanded',String(state));more.textContent=i(state?'最近の更新を閉じる −':'最近の更新を見る ＋',state?'CLOSE UPDATES −':'RECENT UPDATES ＋');};
+    const toggleUpdates=(state)=>{feed.hidden=!state;more.setAttribute('aria-expanded',String(state));bilingual(more,state?'最近の更新を閉じる −':'最近の更新を見る ＋',state?'CLOSE UPDATES −':'RECENT UPDATES ＋');};
     more.addEventListener('click',()=>toggleUpdates(feed.hidden));
-    document.addEventListener('click',e=>{if(!updates.contains(e.target))toggleUpdates(false);});
+    toggleUpdates(true);
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!feed.hidden){toggleUpdates(false);more.focus();}});
     const updatesHeader=el('div','ob-live-updates-header');updatesHeader.append(newest,ticker,more);updates.append(updatesHeader,feed);old.after(updates);
     feed.append(el('p','ob-live-muted',i('更新情報を読み込み中…','Loading recent updates…')));
-    fetch(new URL('posts-index.json',base)).then(r=>r.ok?r.json():null).then(d=>{
+    indexRequest.then(d=>{
       if(!d)return;
       const posts=(d.posts||[]).filter(x=>x.status==='published'&&x.url&&x.published?.iso)
          .sort((a,b)=>String(b.published.iso).localeCompare(String(a.published.iso)));
@@ -226,14 +240,14 @@
       // Newest post link is contextual, while 'recent updates' always goes to the full archive.
       const p=posts[0],postHref=escURL(p.url);
       ticker.textContent=String(p.title?.display||p.title?.en||i('新しい投稿','New post'));
-      if(postHref){ticker.replaceWith(safeLink(postHref,ticker.textContent,'ob-live-updates-text'));}
+      if(postHref){ticker.replaceWith(bilingual(safeLink(postHref,ticker.textContent,'ob-live-updates-text'),p.title?.ja||ticker.textContent,p.title?.en||ticker.textContent));}
       feed.replaceChildren();
-      posts.slice(0,5).forEach(item=>{
+      posts.slice(0,featureState(posts).limit).forEach(item=>{
         const href=escURL(item.url);if(!href)return;
         const row=safeLink(href,'','ob-live-update-link');
         const date=String(item.published.iso||'');
         const kind=String(item.type||'post').toLowerCase();
-        const names={ranking:['ランキング','RANKING'],tier:['Tier List','TIER LIST'],note:['ノート','NOTE'],recommendation:['おすすめ','RECOMMENDATION']};
+        const names={annual:['年間特集','ANNUAL REVIEW'],postseason:['ポストシーズン','POSTSEASON'],ranking:['ランキング','RANKING'],tier:['Tier List','TIER LIST'],note:['ノート','NOTE'],recommendation:['おすすめ','RECOMMENDATION']};
         const cat=names[kind]||['投稿','POST'];
         const meta=el('span','ob-live-update-meta');
         const dateNode=el('small','ob-live-update-date',displayPostDate(date));dateNode.dataset.obLiveDate=date;
@@ -707,6 +721,28 @@
         previous.replaceChildren(el('small','ob-live-kicker','PREVIOUS · W'+fmt(w)),safeLink(weekHref(s,w),i('公式最終ランキング','Official Final Ranking')));
       }else if(explicitlyContinuing&&!periods?.complete){
         next.replaceChildren(el('small','ob-live-kicker','NEXT'),el('strong','',i('ポストシーズンの振り返り','Postseason follow-up')),el('p','',i('公式週間ランキングは終了しましたが、残りのエピソードは引き続き評価します。','The official weekly rankings have ended, but the remaining episodes will still be evaluated.')));
+      }
+    }
+    const f=await featurePlan;
+    if(token!==sequence)return;
+    if(f.closing && Number(s.year)===f.year && s.season==='fall' && row.dataset.obFinalStory==='true'){
+      const annual=f.annual, winter=f.winter;
+      const title=p=>p.title?.[ja?'ja':'en']||p.title?.display;
+      const link=(p,label,cls)=>safeLink(new URL(p.url,base).href,label,cls||'');
+      const y=f.year;
+      if(winter||annual){
+        const current=winter||annual;
+        const prior=main.querySelector('.ob-postseason-primary');
+        main.replaceChildren(el('small','ob-live-kicker',winter?'NOW · '+(y+1)+' WINTER · W00':'NOW · '+y+' · ANNUAL REVIEW'),
+          el('h3','',title(current)),el('p','ob-live-excerpt',snippet(current.intro?.[ja?'ja':'en']||'',ja?154:245)),
+          link(current,winter?i('冬の予選ランキングを見る','View Preliminary Ranking'):i('年間ベスト20と東西番付を見る','Explore the Top 20 & Banzuke'),'ob-live-cta'));
+        previous.replaceChildren(el('small','ob-live-kicker','PREVIOUS'));
+        if(winter&&annual)previous.append(link(annual,title(annual)));
+        else if(prior)previous.append(safeLink(prior.href,i('秋の全話視聴後の集計','Fall Postseason Results')));
+        else previous.append(safeLink(weekHref(s,w),i('秋の最終ランキング','Fall Final Ranking')));
+        next.replaceChildren(el('small','ob-live-kicker','NEXT · '+(y+1)+' WINTER'),el('strong','',winter?i('第01週 — 週間ランキング','Week 01 — Weekly Ranking'):i('第00週 — 予選ランキング','Week 00 — Preliminary Ranking')));
+      }else if(!next.textContent.match(/postseason|ポストシーズン/i)){
+        next.replaceChildren(el('small','ob-live-kicker','NEXT · '+y),el('strong','',i(y+'年アニメ年間ベスト20','My Top 20 Anime of '+y)));
       }
     }
     if($('#obLivePulseR1')?.open)renderTrend(s);
